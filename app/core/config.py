@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
+from urllib.parse import quote_plus
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -82,11 +83,13 @@ class Settings(BaseSettings):
     @property
     def effective_database_url(self) -> str:
         """Return explicit DATABASE_URL or construct one from Postgres components."""
-        if self.database_url:
+        if self.database_url and "[YOUR-DATABASE-PASSWORD]" not in self.database_url:
             return self.database_url
+        encoded_pw = quote_plus(self.postgres_password)
+        ssl_suffix = "?sslmode=require" if "supabase.com" in self.postgres_host else ""
         return (
-            f"postgresql+psycopg2://{self.postgres_user}:{self.postgres_password}"
-            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+            f"postgresql+psycopg2://{self.postgres_user}:{encoded_pw}"
+            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}{ssl_suffix}"
         )
 
     def ensure_directories(self) -> None:
