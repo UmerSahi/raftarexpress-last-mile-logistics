@@ -1,0 +1,168 @@
+{
+  "eta": {
+    "train_rows": 140929,
+    "test_rows": 35233,
+    "model_comparison": [
+      {
+        "model": "OSRM Baseline",
+        "mae_min": 19.439,
+        "rmse_min": 21.128,
+        "within_5min_pct": 0.74
+      },
+      {
+        "model": "Linear Regression",
+        "mae_min": 3.583,
+        "rmse_min": 5.17,
+        "within_5min_pct": 77.43
+      },
+      {
+        "model": "LightGBM",
+        "mae_min": 3.052,
+        "rmse_min": 4.339,
+        "within_5min_pct": 83.93
+      },
+      {
+        "model": "XGBoost",
+        "mae_min": 3.058,
+        "rmse_min": 4.327,
+        "within_5min_pct": 83.68
+      }
+    ],
+    "quantile_calibration": {
+      "empirical_le_p10_pct": 10.13,
+      "empirical_le_p50_pct": 46.08,
+      "empirical_le_p90_pct": 83.23,
+      "interval_80pct_coverage": 73.1,
+      "mean_interval_width_min": 8.25
+    },
+    "sample_customer_ranges": [
+      {
+        "actual_min": 30.7,
+        "p50_min": 32.5,
+        "p90_min": 35.6,
+        "customer_range_msg": "35\u201340 min",
+        "confidence_level": "High"
+      },
+      {
+        "actual_min": 30.4,
+        "p50_min": 26.2,
+        "p90_min": 30.2,
+        "customer_range_msg": "25\u201335 min",
+        "confidence_level": "High"
+      },
+      {
+        "actual_min": 31.7,
+        "p50_min": 29.2,
+        "p90_min": 35.4,
+        "customer_range_msg": "30\u201340 min",
+        "confidence_level": "High"
+      },
+      {
+        "actual_min": 29.1,
+        "p50_min": 29.1,
+        "p90_min": 33.0,
+        "customer_range_msg": "30\u201335 min",
+        "confidence_level": "High"
+      },
+      {
+        "actual_min": 23.4,
+        "p50_min": 24.9,
+        "p90_min": 28.9,
+        "customer_range_msg": "25\u201330 min",
+        "confidence_level": "High"
+      }
+    ],
+    "live_update_example": {
+      "p50_min": 24.1,
+      "p90_min": 30.3,
+      "customer_range_msg": "25\u201335 min",
+      "confidence_level": "High"
+    }
+  },
+  "demand_forecast": {
+    "h3_cells_forecasted": 80,
+    "train_rows": 86400,
+    "test_rows": 26880,
+    "wape_comparison": {
+      "overall": {
+        "rows": 26880,
+        "seasonal_naive_wape_pct": 49.34,
+        "lightgbm_wape_pct": 40.44
+      },
+      "ramadan": {
+        "rows": 26880,
+        "seasonal_naive_wape_pct": 49.34,
+        "lightgbm_wape_pct": 40.44
+      },
+      "sale_days": {
+        "rows": 3840,
+        "seasonal_naive_wape_pct": 41.93,
+        "lightgbm_wape_pct": 42.12
+      },
+      "rain_days": {
+        "rows": 1920,
+        "seasonal_naive_wape_pct": 48.15,
+        "lightgbm_wape_pct": 37.06
+      }
+    }
+  },
+  "cod_risk": {
+    "train_cod_orders": 112351,
+    "test_cod_orders": 28088,
+    "positive_rate_pct": 4.95,
+    "scale_pos_weight": 21.28,
+    "pr_auc": 0.0868,
+    "roc_auc": 0.6545,
+    "recall_at_top_10_pct": 0.2167,
+    "top_shap_features": [
+      {
+        "feature": "segment_code",
+        "mean_abs_shap": 0.6552
+      },
+      {
+        "feature": "order_value_pkr",
+        "mean_abs_shap": 0.1434
+      },
+      {
+        "feature": "rider_hist_util",
+        "mean_abs_shap": 0.1011
+      },
+      {
+        "feature": "prep_time_min",
+        "mean_abs_shap": 0.0949
+      },
+      {
+        "feature": "hub_code",
+        "mean_abs_shap": 0.0853
+      },
+      {
+        "feature": "hour",
+        "mean_abs_shap": 0.0772
+      },
+      {
+        "feature": "estimated_duration_min",
+        "mean_abs_shap": 0.049
+      },
+      {
+        "feature": "day_of_week",
+        "mean_abs_shap": 0.0446
+      }
+    ],
+    "risk_tier_distribution": {
+      "Low": 25303,
+      "Medium": 2776,
+      "High": 9,
+      "Critical": 0
+    }
+  },
+  "prep_time": {
+    "prep_mae_min": 2.017,
+    "mean_actual_prep_min": 18.76,
+    "naive_dispatch_wait_min": 12.24,
+    "jit_dispatch_wait_min": 1.57,
+    "wait_saved_per_order_min": 10.67,
+    "wait_reduction_pct": 87.17,
+    "projected_daily_hours_saved_at_25k_orders": 4445.8,
+    "mean_food_hold_after_ready_min": 0.6
+  }
+}

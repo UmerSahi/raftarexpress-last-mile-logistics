@@ -321,7 +321,7 @@ def extract_lahore_landmarks(
         }
         for category, tags in tag_map.items():
             try:
-                gdf = ox.features_from_bbox(bbox=bbox, tags=tags)
+                gdf = ox.features_from_bbox(bbox=bbox, tags=tags)  # type: ignore[arg-type]
                 if gdf.empty:
                     continue
                 gdf = gdf.to_crs(settings.lahore_crs_geo)
