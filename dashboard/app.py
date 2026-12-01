@@ -105,8 +105,12 @@ if section == "1. Executive Overview":
     ref_rate = 100.0 * cod_sub["cod_refused"].mean() if not cod_sub.empty else 0.0
     c4.metric("COD Refusal Rate", f"{ref_rate:.2f}%")
 
-    daily = filtered.groupby(filtered["order_timestamp"].dt.date, as_index=False)["order_id"].count()
-    daily.columns = ["date", "orders"]
+    daily = (
+        filtered.assign(date=filtered["order_timestamp"].dt.date)
+        .groupby("date", as_index=False)["order_id"]
+        .count()
+        .rename(columns={"order_id": "orders"})
+    )
     fig = px.line(daily, x="date", y="orders", title="Daily Order Volume")
     st.plotly_chart(fig, use_container_width=True)
 
@@ -115,8 +119,12 @@ elif section == "2. Order Distribution":
     fig = px.bar(by_area, x="area_name", y="order_id", title="Orders by Lahore Area", labels={"order_id": "Orders"})
     st.plotly_chart(fig, use_container_width=True)
 
-    hourly = filtered.groupby(filtered["order_timestamp"].dt.hour, as_index=False)["order_id"].count()
-    hourly.columns = ["hour", "orders"]
+    hourly = (
+        filtered.assign(hour=filtered["order_timestamp"].dt.hour)
+        .groupby("hour", as_index=False)["order_id"]
+        .count()
+        .rename(columns={"order_id": "orders"})
+    )
     st.plotly_chart(px.bar(hourly, x="hour", y="orders", title="Hourly Order Distribution (PKT)"), use_container_width=True)
 
 elif section == "3. Geospatial Heatmaps":
