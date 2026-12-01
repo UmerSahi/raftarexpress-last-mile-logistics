@@ -268,6 +268,7 @@ class GeminiAddressParser(AddressParserProvider):
 
 
 def get_address_parser() -> AddressParserProvider:
+    """Return configured address parser (LLM if configured, otherwise deterministic)."""
     """Return configured address parser (Gemini/OpenAI if configured, otherwise deterministic)."""
     settings = get_settings()
     if settings.llm_provider == "gemini" and settings.llm_api_key:

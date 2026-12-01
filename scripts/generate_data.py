@@ -14,15 +14,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate synthetic RaftarExpress data.")
     parser.add_argument(
         "--mode",
-        choices=["development", "production", "representative"],
+        choices=["development", "supabase_free", "representative", "production"],
         default=settings.generation_mode,
-        help="development (7d x 500), representative (60d x 2500 = 150k), or production (60d x 25000 = 1.5M)",
+        help="development (7d x 500), supabase_free (60d x 2000 ~130k, <120MB in PostGIS), representative (60d x 2500 = ~163k), or production (60d x 25000 = 1.5M+)",
     )
     parser.add_argument("--seed", type=int, default=settings.random_seed)
     args = parser.parse_args()
 
     if args.mode == "production":
         daily, days, riders = settings.prod_daily_orders, settings.prod_days, settings.prod_riders
+    elif args.mode == "supabase_free":
+        daily, days, riders = 2000, 60, 800
     elif args.mode == "representative":
         daily, days, riders = 2500, 60, 800
     else:
