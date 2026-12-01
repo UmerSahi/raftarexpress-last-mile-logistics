@@ -22,13 +22,13 @@ from typing import Any
 import httpx
 import networkx as nx
 import numpy as np
+from scipy.spatial import cKDTree
 
 from app.core.config import get_settings
 from app.core.exceptions import RoutingError, UnreachableRouteError
 from app.core.logging import get_logger
 from app.geospatial.road_network import (
     load_road_network,
-    nearest_network_node,
     validate_coordinates,
 )
 
@@ -192,6 +192,8 @@ class NetworkXRoutingBackend(RoutingBackend):
 
     def __init__(self, graph: nx.MultiDiGraph | None = None) -> None:
         self._graph = graph
+        self._kdtree: cKDTree | None = None
+        self._node_ids: list[int] = []
 
     @property
     def graph(self) -> nx.MultiDiGraph:
@@ -199,11 +201,24 @@ class NetworkXRoutingBackend(RoutingBackend):
             self._graph = load_road_network()
         return self._graph
 
+    def _nearest_node(self, lat: float, lon: float) -> int:
+        """O(log N) cached cKDTree nearest-node lookup."""
+        if self._kdtree is None:
+            coords = []
+            node_ids = []
+            for nid, data in self.graph.nodes(data=True):
+                node_ids.append(nid)
+                coords.append((float(data["y"]), float(data["x"])))
+            self._node_ids = node_ids
+            self._kdtree = cKDTree(np.asarray(coords, dtype=np.float64))
+        _, idx = self._kdtree.query([lat, lon])
+        return int(self._node_ids[int(idx)])
+
     def route(self, origin: tuple[float, float], destination: tuple[float, float]) -> RouteResult:
         validate_coordinates(*origin)
         validate_coordinates(*destination)
-        orig_node = nearest_network_node(self.graph, origin[0], origin[1])
-        dest_node = nearest_network_node(self.graph, destination[0], destination[1])
+        orig_node = self._nearest_node(origin[0], origin[1])
+        dest_node = self._nearest_node(destination[0], destination[1])
 
         try:
             path = nx.shortest_path(self.graph, orig_node, dest_node, weight="travel_time")
