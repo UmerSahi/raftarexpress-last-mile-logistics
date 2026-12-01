@@ -147,9 +147,29 @@ mypy app scripts
 
 ---
 
-## 6. Documentation Index
+## 6. Operations Console Screenshots
+
+### 1. Dispatch Overview (60-Day KPIs, Peak Curves, Area SLA & Hub Board)
+![Dispatch Overview](docs/screenshots/01_dispatch_overview.jpg)
+
+### 2. H3 Spatial Maps (Res 8 Heatmaps & Priority Hotspots)
+![H3 Spatial Maps](docs/screenshots/02_h3_spatial_maps.jpg)
+
+### 3. Route Engine (Live Lahore Road Routing)
+![Route Engine](docs/screenshots/03_route_engine.jpg)
+
+### 4. Address Intelligence (Pakistani Parser, Geocoder & 200-Address Benchmark)
+![Address Intelligence](docs/screenshots/04_address_intelligence.png)
+
+### 5. ML & Forecasting — Day 2 (ETA, Quantile Calibration, 24h WAPE, COD SHAP & Prep-Time)
+![ML & Forecasting](docs/screenshots/05_ml_forecasting_day2.png)
+
+---
+
+## 7. Documentation Index
 - [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md)
 - [ASSUMPTIONS.md](ASSUMPTIONS.md)
 - [reports/EDA_INSIGHTS.md](reports/EDA_INSIGHTS.md)
+- [reports/DAY2_EVALUATION_REPORT.md](reports/DAY2_EVALUATION_REPORT.md)
