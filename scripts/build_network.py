@@ -102,7 +102,7 @@ def run_straight_vs_road_analysis(n_pairs: int = 550, seed: int = 42) -> dict:
     plt.close(fig)
 
     # 3. Geographic Folium Visualization of High-Detour Corridors
-    m = folium.Map(location=[31.5204, 74.3587], zoom_start=11, tiles="CartoDB positron")
+    m = folium.Map(location=[31.5204, 74.3587], zoom_start=11, tiles="OpenStreetMap")
     high_detour = df.sort_values("detour_ratio", ascending=False).head(50)
     for _, row in high_detour.iterrows():
         folium.PolyLine(

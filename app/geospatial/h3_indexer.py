@@ -151,7 +151,7 @@ def generate_h3_heatmap_html(
     color_scheme: tuple[str, str] = ("#ffffcc", "#bd0026"),
 ) -> Path:
     """Generate a standalone interactive Folium H3 choropleth HTML map."""
-    m = folium.Map(location=[31.5204, 74.3587], zoom_start=11, tiles="CartoDB positron")
+    m = folium.Map(location=[31.5204, 74.3587], zoom_start=11, tiles="OpenStreetMap")
 
     title_html = (
         f'<div style="position: fixed; top: 10px; left: 50px; z-index: 9999; '
