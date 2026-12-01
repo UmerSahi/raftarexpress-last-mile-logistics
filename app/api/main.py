@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from fastapi import Depends, FastAPI
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.dependencies import get_routing_engine
@@ -28,8 +28,34 @@ app.include_router(analytics.router)
 _FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 if _FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(_FRONTEND_DIR)), name="static")
-if (settings.reports_dir / "maps").exists():
-    app.mount("/maps", StaticFiles(directory=str(settings.reports_dir / "maps")), name="maps")
+
+_MAP_SPECS: dict[str, tuple[str, str]] = {
+    "h3_order_density.html": ("orders_count", "RaftarExpress Lahore Order Density (H3 Res 8)"),
+    "h3_rider_distribution.html": ("available_riders", "RaftarExpress Rider Distribution (H3 Res 8)"),
+    "h3_failure_density.html": ("failure_rate", "Delivery Failure Rate Density (H3 Res 8)"),
+    "h3_cod_refusal_density.html": ("cod_refusal_rate", "COD Refusal Rate Density (H3 Res 8)"),
+    "h3_delivery_duration.html": ("avg_delivery_min", "Average Delivery Duration (min) (H3 Res 8)"),
+    "h3_supply_demand.html": ("supply_demand_ratio", "Rider Supply-to-Demand Ratio (H3 Res 8)"),
+}
+
+
+@app.get("/maps/{map_filename}", include_in_schema=False)
+def serve_h3_map(map_filename: str) -> HTMLResponse:
+    """Serve H3 heatmap HTML, generating on-demand from h3_cell_metrics.csv if absent."""
+    if map_filename not in _MAP_SPECS:
+        raise HTTPException(status_code=404, detail="Map layer not found.")
+    map_path = settings.reports_dir / "maps" / map_filename
+    if not map_path.exists():
+        import pandas as pd
+
+        from app.geospatial.h3_indexer import generate_h3_heatmap_html
+
+        csv_path = settings.reports_dir / "metrics" / "h3_cell_metrics.csv"
+        if not csv_path.exists():
+            raise HTTPException(status_code=404, detail="H3 metrics CSV not found.")
+        col, title = _MAP_SPECS[map_filename]
+        generate_h3_heatmap_html(pd.read_csv(csv_path), col, title, map_path)
+    return HTMLResponse(content=map_path.read_text(encoding="utf-8"))
 
 
 @app.get("/", include_in_schema=False)
