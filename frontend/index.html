@@ -82,6 +82,40 @@
             </div>
           </div>
 
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Daily Order Volume (60-Day Window)</h2>
+                <span class="panel-hint">Includes weekends, Ramadan &amp; sale days</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-daily"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Hourly Order Curve (PKT)</h2>
+                <span class="panel-hint">Lunch (11–14) &amp; Dinner (18–22) peaks</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-hourly"></canvas></div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Delivery Duration by Area (Mean vs P90)</h2>
+                <span class="panel-hint">Minutes</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-area-dur"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>COD Refusal Rate by Customer Segment</h2>
+                <span class="panel-hint">% of COD orders</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-cod-seg"></canvas></div>
+            </div>
+          </div>
+
           <div class="split-grid">
             <div class="panel">
               <div class="panel-head">
@@ -229,6 +263,40 @@
 
         <!-- VIEW 5: ML & FORECASTING (DAY 2) -->
         <section class="view" id="view-models">
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>ETA Model MAE Comparison (Minutes)</h2>
+                <span class="panel-hint">Lower is better · Temporal Holdout</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-eta-mae"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Quantile ETA Calibration (Target vs Empirical)</h2>
+                <span class="panel-hint">% of deliveries &le; quantile</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-eta-cal"></canvas></div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>24h H3 Demand Forecast WAPE (%)</h2>
+                <span class="panel-hint">Seasonal Naive vs LightGBM</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-wape"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>COD Refusal Risk — Top SHAP Drivers</h2>
+                <span class="panel-hint">Mean |SHAP value|</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-shap"></canvas></div>
+            </div>
+          </div>
+
           <div class="split-grid">
             <div class="panel">
               <div class="panel-head">
@@ -297,6 +365,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

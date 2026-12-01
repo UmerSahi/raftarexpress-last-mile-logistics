@@ -23,6 +23,23 @@ const VIEW_TITLES = {
 
 let routeMap = null;
 let routeLayer = null;
+const chartRegistry = {};
+
+function renderChart(id, config) {
+  if (chartRegistry[id]) chartRegistry[id].destroy();
+  const canvas = document.getElementById(id);
+  if (!canvas || typeof Chart === "undefined") return;
+  chartRegistry[id] = new Chart(canvas, config);
+}
+
+function chartGridColors() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  return {
+    tick: dark ? "#9b9f96" : "#5a5e58",
+    grid: dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)",
+    ink: dark ? "#ece9e1" : "#181a18",
+  };
+}
 
 function switchView(viewId) {
   document.querySelectorAll(".nav-item").forEach((b) => {
@@ -78,16 +95,108 @@ async function loadHealth() {
 }
 
 async function loadOverview() {
-  const [ordRes, perfRes, ridRes, hotRes] = await Promise.all([
+  const [ordRes, perfRes, ridRes, hotRes, seriesRes] = await Promise.all([
     fetch("/analytics/orders").then((r) => r.json()),
     fetch("/analytics/delivery-performance").then((r) => r.json()),
     fetch("/analytics/rider-utilisation").then((r) => r.json()),
     fetch("/analytics/hotspots?min_orders=30").then((r) => r.json()),
+    fetch("/analytics/series").then((r) => r.json()),
   ]);
 
   const ord = ordRes.data;
   const perf = perfRes.data;
   const rid = ridRes.data;
+  const series = seriesRes.data;
+  const c = chartGridColors();
+
+  renderChart("chart-daily", {
+    type: "line",
+    data: {
+      labels: series.daily.map((d) => d.date.slice(5)),
+      datasets: [{
+        label: "Orders",
+        data: series.daily.map((d) => d.orders),
+        borderColor: "#181a18",
+        backgroundColor: "rgba(24,26,24,0.08)",
+        borderWidth: 2,
+        pointRadius: 1.5,
+        fill: true,
+        tension: 0.2,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: c.tick, maxTicksLimit: 10 }, grid: { display: false } },
+        y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+      },
+    },
+  });
+
+  renderChart("chart-hourly", {
+    type: "bar",
+    data: {
+      labels: series.hourly.map((h) => `${String(h.hour).padStart(2, "0")}:00`),
+      datasets: [{
+        label: "Orders",
+        data: series.hourly.map((h) => h.orders),
+        backgroundColor: series.hourly.map((h) =>
+          (h.hour >= 18 && h.hour <= 22) || (h.hour >= 11 && h.hour <= 14) ? "#c8431d" : "#5a5e58"
+        ),
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: c.tick, maxTicksLimit: 12 }, grid: { display: false } },
+        y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+      },
+    },
+  });
+
+  renderChart("chart-area-dur", {
+    type: "bar",
+    data: {
+      labels: perf.by_area.map((a) => a.area_name),
+      datasets: [
+        { label: "Mean (m)", data: perf.by_area.map((a) => a.avg_duration_min), backgroundColor: "#181a18" },
+        { label: "P90 (m)", data: perf.by_area.map((a) => a.p90_duration_min), backgroundColor: "#c8431d" },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { ticks: { color: c.tick }, grid: { display: false } },
+        y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+      },
+    },
+  });
+
+  renderChart("chart-cod-seg", {
+    type: "bar",
+    data: {
+      labels: perf.cod_by_segment.map((s) => s.customer_segment),
+      datasets: [{
+        label: "Refusal %",
+        data: perf.cod_by_segment.map((s) => s.refusal_rate_pct),
+        backgroundColor: ["#b86b11", "#c8431d", "#1e6b43", "#5a5e58"],
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: c.tick }, grid: { display: false } },
+        y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+      },
+    },
+  });
 
   document.getElementById("kpi-orders").textContent = ord.total_orders.toLocaleString();
   document.getElementById("kpi-peak").textContent = `Peak hour: ${String(ord.peak_hour_pkt).padStart(2, "0")}:00 PKT`;
@@ -267,6 +376,95 @@ async function loadBenchmarkAndDay2() {
     <div class="prep-card"><span>Wait Reduction</span><strong>${prep.wait_reduction_pct}%</strong></div>
     <div class="prep-card"><span>Fleet Saved (25k/d)</span><strong>${prep.projected_daily_hours_saved_at_25k_orders.toLocaleString()} h</strong></div>
   `;
+
+  const c = chartGridColors();
+  renderChart("chart-eta-mae", {
+    type: "bar",
+    data: {
+      labels: d2.eta.model_comparison.map((m) => m.model),
+      datasets: [{
+        label: "MAE (min)",
+        data: d2.eta.model_comparison.map((m) => m.mae_min),
+        backgroundColor: d2.eta.model_comparison.map((m) =>
+          m.model === "LightGBM" ? "#1e6b43" : (m.model === "OSRM Baseline" ? "#c8431d" : "#5a5e58")
+        ),
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: c.tick }, grid: { display: false } },
+        y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+      },
+    },
+  });
+
+  renderChart("chart-eta-cal", {
+    type: "bar",
+    data: {
+      labels: ["P10", "P50", "P90"],
+      datasets: [
+        { label: "Target %", data: [10, 50, 90], backgroundColor: "#5a5e58" },
+        {
+          label: "Empirical %",
+          data: [cal.empirical_le_p10_pct, cal.empirical_le_p50_pct, cal.empirical_le_p90_pct],
+          backgroundColor: "#1e6b43",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { ticks: { color: c.tick }, grid: { display: false } },
+        y: { max: 100, ticks: { color: c.tick }, grid: { color: c.grid } },
+      },
+    },
+  });
+
+  renderChart("chart-wape", {
+    type: "bar",
+    data: {
+      labels: Object.keys(wape),
+      datasets: [
+        { label: "Seasonal Naive %", data: Object.values(wape).map((v) => v.seasonal_naive_wape_pct), backgroundColor: "#5a5e58" },
+        { label: "LightGBM %", data: Object.values(wape).map((v) => v.lightgbm_wape_pct), backgroundColor: "#1e6b43" },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { ticks: { color: c.tick }, grid: { display: false } },
+        y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+      },
+    },
+  });
+
+  const shapTop = cod.top_shap_features.slice(0, 6).reverse();
+  renderChart("chart-shap", {
+    type: "bar",
+    data: {
+      labels: shapTop.map((s) => s.feature),
+      datasets: [{
+        label: "Mean |SHAP|",
+        data: shapTop.map((s) => s.mean_abs_shap),
+        backgroundColor: "#c8431d",
+      }],
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: c.tick }, grid: { color: c.grid } },
+        y: { ticks: { color: c.tick }, grid: { display: false } },
+      },
+    },
+  });
 }
 
 populateHubSelects();

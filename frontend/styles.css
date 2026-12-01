@@ -330,6 +330,12 @@ select, input[type="text"] {
 .prep-card span { display: block; font-size: 11px; color: var(--ink-muted); }
 .prep-card strong { font-size: 18px; font-family: "JetBrains Mono", monospace; }
 
+.chart-box {
+  position: relative;
+  height: 240px;
+  width: 100%;
+}
+
 @media (max-width: 960px) {
   .shell { grid-template-columns: 1fr; }
   .kpi-strip, .split-grid, .form-row { grid-template-columns: 1fr; }

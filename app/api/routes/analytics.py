@@ -95,3 +95,49 @@ def get_address_benchmark() -> AnalyticsSummaryResponse:
     if not path.exists():
         raise HTTPException(status_code=404, detail="Address benchmark metrics not found.")
     return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))
+
+
+@router.get("/series", response_model=AnalyticsSummaryResponse)
+def get_order_time_series() -> AnalyticsSummaryResponse:
+    """Return daily and hourly order series (cached to JSON for fast UI rendering)."""
+    settings = get_settings()
+    cache_path = settings.reports_dir / "metrics" / "time_series_summary.json"
+    if cache_path.exists():
+        return AnalyticsSummaryResponse(status="ok", data=json.loads(cache_path.read_text(encoding="utf-8")))
+
+    order_files = sorted((settings.synthetic_dir / "orders_batches").glob("orders_day_*.parquet"))
+    if not order_files:
+        raise HTTPException(status_code=404, detail="No synthetic order batches found.")
+
+    frames = [pd.read_parquet(f, columns=["order_timestamp", "order_id"]) for f in order_files]
+    df = pd.concat(frames, ignore_index=True)
+    df["order_timestamp"] = pd.to_datetime(df["order_timestamp"])
+    daily = (
+        df.assign(date=df["order_timestamp"].dt.date.astype(str))
+        .groupby("date", as_index=False)["order_id"]
+        .count()
+        .rename(columns={"order_id": "orders"})
+        .sort_values("date")
+    )
+    hourly = (
+        df.assign(hour=df["order_timestamp"].dt.hour)
+        .groupby("hour", as_index=False)["order_id"]
+        .count()
+        .rename(columns={"order_id": "orders"})
+        .sort_values("hour")
+    )
+    payload = {
+        "daily": daily.to_dict(orient="records"),
+        "hourly": hourly.to_dict(orient="records"),
+    }
+    cache_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return AnalyticsSummaryResponse(status="ok", data=payload)
+
+
+@router.get("/straight-vs-road", response_model=AnalyticsSummaryResponse)
+def get_straight_vs_road_summary() -> AnalyticsSummaryResponse:
+    """Return 550-OD-pair straight-line vs road-distance summary."""
+    path = get_settings().reports_dir / "metrics" / "straight_vs_road_summary.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Straight-vs-road summary not found.")
+    return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))
