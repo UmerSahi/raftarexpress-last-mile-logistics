@@ -22,7 +22,6 @@ from typing import Any
 import httpx
 import networkx as nx
 import numpy as np
-from scipy.spatial import cKDTree
 
 from app.core.config import get_settings
 from app.core.exceptions import RoutingError, UnreachableRouteError
@@ -192,7 +191,7 @@ class NetworkXRoutingBackend(RoutingBackend):
 
     def __init__(self, graph: nx.MultiDiGraph | None = None) -> None:
         self._graph = graph
-        self._kdtree: cKDTree | None = None
+        self._kdtree: Any = None
         self._node_ids: list[int] = []
 
     @property
@@ -204,6 +203,8 @@ class NetworkXRoutingBackend(RoutingBackend):
     def _nearest_node(self, lat: float, lon: float) -> int:
         """O(log N) cached cKDTree nearest-node lookup."""
         if self._kdtree is None:
+            from scipy.spatial import cKDTree
+
             coords = []
             node_ids = []
             for nid, data in self.graph.nodes(data=True):
