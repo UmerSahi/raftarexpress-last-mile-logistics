@@ -3,12 +3,22 @@
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
 
-import pandas as pd
-import plotly.express as px
-import streamlit as st
-from app.analytics.data_loader import load_logistics_data
-from app.core.config import get_settings
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+_ROOT_DIR = str(Path(__file__).resolve().parents[1])
+if _SCRIPT_DIR in sys.path:
+    sys.path.remove(_SCRIPT_DIR)
+if _ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ROOT_DIR)
+
+import pandas as pd  # noqa: E402
+import plotly.express as px  # noqa: E402
+import streamlit as st  # noqa: E402
+
+from app.analytics.data_loader import load_logistics_data  # noqa: E402
+from app.core.config import get_settings  # noqa: E402
 
 st.set_page_config(
     page_title="RaftarExpress Operations Control",
