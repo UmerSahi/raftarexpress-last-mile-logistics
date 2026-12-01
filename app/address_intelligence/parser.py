@@ -216,9 +216,62 @@ class OpenAIAddressParser(AddressParserProvider):
         return self.fallback.parse(raw_address)
 
 
+class GeminiAddressParser(AddressParserProvider):
+    """Google Gemini structured address parser with deterministic fallback."""
+
+    def __init__(
+        self,
+        api_key: str | None = None,
+        model: str | None = None,
+        fallback: AddressParserProvider | None = None,
+    ) -> None:
+        settings = get_settings()
+        self.api_key = api_key or settings.llm_api_key
+        self.model = model or settings.llm_model or "gemini-2.5-flash"
+        self.fallback = fallback or DeterministicAddressParser()
+
+    def parse(self, raw_address: str) -> ParsedAddress:
+        if not self.api_key:
+            return self.fallback.parse(raw_address)
+
+        prompt = (
+            "Extract Pakistani address components as strict JSON with keys: "
+            "house_number, street_number, street_name, block, sector, phase, society, "
+            "area, landmark, city, postal_code, additional_instructions, explicit_fields, inferred_fields. "
+            "Never fabricate missing house numbers, streets, or landmarks. Return null for missing fields.\n"
+            f"Address: {raw_address}"
+        )
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{self.model}:generateContent?key={self.api_key}"
+        )
+        payload: dict[str, Any] = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0.0,
+                "responseMimeType": "application/json",
+            },
+        }
+
+        for attempt in range(1, 3):
+            try:
+                resp = httpx.post(url, json=payload, timeout=15.0)
+                resp.raise_for_status()
+                text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                parsed_json = json.loads(text)
+                parsed_json["parser_backend"] = f"gemini:{self.model}"
+                return ParsedAddress.model_validate(parsed_json)
+            except Exception as exc:
+                logger.warning("Gemini address parse failed (attempt %d/2): %s", attempt, exc)
+
+        return self.fallback.parse(raw_address)
+
+
 def get_address_parser() -> AddressParserProvider:
-    """Return configured address parser (LLM if configured, otherwise deterministic)."""
+    """Return configured address parser (Gemini/OpenAI if configured, otherwise deterministic)."""
     settings = get_settings()
+    if settings.llm_provider == "gemini" and settings.llm_api_key:
+        return GeminiAddressParser()
     if settings.llm_provider == "openai" and settings.llm_api_key:
         return OpenAIAddressParser()
     return DeterministicAddressParser()

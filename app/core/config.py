@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     nominatim_rate_limit_seconds: float = 1.1
 
     # Optional LLM
-    llm_provider: Literal["none", "openai"] = "none"
+    llm_provider: Literal["none", "openai", "gemini"] = "none"
     llm_api_key: str = ""
     llm_model: str = "gpt-4o-mini"
     llm_base_url: str = "https://api.openai.com/v1"
