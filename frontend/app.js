@@ -1,0 +1,275 @@
+const LAHORE_HUBS = [
+  { id: "HUB-LHR-01", name: "DHA Phase 5 Hub", lat: 31.4697, lon: 74.4090 },
+  { id: "HUB-LHR-02", name: "Gulberg III Hub", lat: 31.5112, lon: 74.3425 },
+  { id: "HUB-LHR-03", name: "Johar Town Hub", lat: 31.4673, lon: 74.2659 },
+  { id: "HUB-LHR-04", name: "Model Town Hub", lat: 31.4835, lon: 74.3274 },
+  { id: "HUB-LHR-05", name: "Bahria Town Hub", lat: 31.3688, lon: 74.1806 },
+  { id: "HUB-LHR-06", name: "Cantt Cavalry Hub", lat: 31.5190, lon: 74.3780 },
+  { id: "HUB-LHR-07", name: "Allama Iqbal Town Hub", lat: 31.5126, lon: 74.2836 },
+  { id: "HUB-LHR-08", name: "Walled City Hub", lat: 31.5820, lon: 74.3145 },
+  { id: "HUB-LHR-09", name: "Township Hub", lat: 31.4545, lon: 74.3025 },
+  { id: "HUB-LHR-10", name: "Shahdara Hub", lat: 31.6175, lon: 74.2940 },
+  { id: "HUB-LHR-11", name: "Shadman Hub", lat: 31.5390, lon: 74.3310 },
+  { id: "HUB-LHR-12", name: "Sabzazar Hub", lat: 31.5150, lon: 74.2540 },
+];
+
+const VIEW_TITLES = {
+  overview: "Dispatch Overview",
+  maps: "H3 Spatial Maps",
+  routing: "Route Engine",
+  addresses: "Address Intelligence",
+  models: "ML & Forecasting (Day 2)",
+};
+
+let routeMap = null;
+let routeLayer = null;
+
+function switchView(viewId) {
+  document.querySelectorAll(".nav-item").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === viewId);
+  });
+  document.querySelectorAll(".view").forEach((v) => {
+    v.classList.toggle("active", v.id === `view-${viewId}`);
+  });
+  document.getElementById("view-title").textContent = VIEW_TITLES[viewId] || viewId;
+  if (viewId === "routing") {
+    initRouteMap();
+  }
+}
+
+document.querySelectorAll(".nav-item").forEach((btn) => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const keys = { "1": "overview", "2": "maps", "3": "routing", "4": "addresses", "5": "models" };
+  if (keys[e.key]) switchView(keys[e.key]);
+});
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+  root.setAttribute("data-theme", next);
+  document.getElementById("theme-toggle").textContent =
+    next === "light" ? "Switch to Night Shift" : "Switch to Daylight";
+});
+
+document.getElementById("map-select").addEventListener("change", (e) => {
+  document.getElementById("h3-iframe").src = e.target.value;
+});
+
+async function loadHealth() {
+  try {
+    const r = await fetch("/health");
+    const h = await r.json();
+    const dbDot = document.getElementById("db-dot");
+    dbDot.classList.add(h.database_connected ? "ok" : "bad");
+    document.getElementById("db-status-text").textContent = h.database_connected
+      ? "Supabase PostGIS: Live"
+      : "PostGIS: Offline";
+
+    const rtDot = document.getElementById("route-dot");
+    rtDot.classList.add("ok");
+    document.getElementById("route-status-text").textContent = `Routing: ${h.routing_backend}`;
+  } catch {
+    document.getElementById("db-status-text").textContent = "API unreachable";
+  }
+}
+
+async function loadOverview() {
+  const [ordRes, perfRes, ridRes, hotRes] = await Promise.all([
+    fetch("/analytics/orders").then((r) => r.json()),
+    fetch("/analytics/delivery-performance").then((r) => r.json()),
+    fetch("/analytics/rider-utilisation").then((r) => r.json()),
+    fetch("/analytics/hotspots?min_orders=30").then((r) => r.json()),
+  ]);
+
+  const ord = ordRes.data;
+  const perf = perfRes.data;
+  const rid = ridRes.data;
+
+  document.getElementById("kpi-orders").textContent = ord.total_orders.toLocaleString();
+  document.getElementById("kpi-peak").textContent = `Peak hour: ${String(ord.peak_hour_pkt).padStart(2, "0")}:00 PKT`;
+  document.getElementById("kpi-mean-dur").textContent = `${perf.mean_duration_min} min`;
+  document.getElementById("kpi-p90-dur").textContent = `P90: ${perf.p90_duration_min} min · Median: ${perf.median_duration_min} min`;
+  document.getElementById("kpi-late").textContent = `${perf.overall_late_pct}%`;
+  document.getElementById("kpi-cod").textContent = `${perf.overall_cod_refusal_pct}%`;
+  document.getElementById("kpi-util").textContent = `Fleet utilisation: ${rid.mean_utilisation_pct}%`;
+
+  const hubBody = document.querySelector("#hub-table tbody");
+  hubBody.innerHTML = ord.hub_distribution
+    .map(
+      (h) => `<tr>
+        <td>${h.hub_name}</td>
+        <td>${h.area_name}</td>
+        <td class="num">${h.order_id.toLocaleString()}</td>
+        <td class="num">${((100 * h.order_id) / ord.total_orders).toFixed(1)}%</td>
+      </tr>`
+    )
+    .join("");
+
+  const areaBody = document.querySelector("#area-table tbody");
+  areaBody.innerHTML = perf.by_area
+    .map(
+      (a) => `<tr>
+        <td>${a.area_name}</td>
+        <td class="num">${a.avg_duration_min}</td>
+        <td class="num">${a.p90_duration_min}</td>
+        <td class="num" style="color:${a.late_pct > 12 ? "var(--bad)" : "inherit"}">${a.late_pct}%</td>
+      </tr>`
+    )
+    .join("");
+
+  const hotBody = document.querySelector("#hotspot-table tbody");
+  hotBody.innerHTML = (hotRes.data.late_delivery_hotspots || [])
+    .slice(0, 12)
+    .map(
+      (c) => `<tr>
+        <td class="mono">${c.h3_index}</td>
+        <td class="num">${c.orders_count.toLocaleString()}</td>
+        <td class="num">${c.avg_delivery_min}</td>
+        <td class="num" style="color:var(--bad)">${(c.late_rate * 100).toFixed(1)}%</td>
+        <td class="num">${(c.cod_refusal_rate * 100).toFixed(1)}%</td>
+        <td class="num">${c.supply_demand_ratio}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function populateHubSelects() {
+  const orig = document.getElementById("orig-hub");
+  const dest = document.getElementById("dest-hub");
+  LAHORE_HUBS.forEach((h, idx) => {
+    orig.add(new Option(`${h.name} (${h.id})`, idx));
+    dest.add(new Option(`${h.name} (${h.id})`, idx));
+  });
+  orig.value = "1"; // Gulberg III
+  dest.value = "0"; // DHA Phase 5
+}
+
+function initRouteMap() {
+  if (!routeMap) {
+    routeMap = L.map("leaflet-route-map").setView([31.505, 74.345], 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(routeMap);
+  }
+  setTimeout(() => routeMap.invalidateSize(), 100);
+}
+
+document.getElementById("run-route-btn").addEventListener("click", async () => {
+  const o = LAHORE_HUBS[Number(document.getElementById("orig-hub").value)];
+  const d = LAHORE_HUBS[Number(document.getElementById("dest-hub").value)];
+  document.getElementById("rt-dist").textContent = "Routing...";
+  const res = await fetch(
+    `/routing/route?orig_lat=${o.lat}&orig_lon=${o.lon}&dest_lat=${d.lat}&dest_lon=${d.lon}`
+  ).then((r) => r.json());
+
+  document.getElementById("rt-dist").textContent = `${res.distance_km} km`;
+  document.getElementById("rt-dur").textContent = `${res.duration_min} min`;
+  document.getElementById("rt-backend").textContent = res.backend;
+  document.getElementById("rt-cached").textContent = res.cached ? "Yes" : "No";
+
+  initRouteMap();
+  if (routeLayer) routeMap.removeLayer(routeLayer);
+  routeLayer = L.polyline(res.geometry, { color: "#c8431d", weight: 4 }).addTo(routeMap);
+  routeMap.fitBounds(routeLayer.getBounds(), { padding: [30, 30] });
+});
+
+async function resolveAddress(addr) {
+  document.getElementById("addr-result").textContent = "Resolving...";
+  const res = await fetch("/addresses/geocode", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ address: addr }),
+  }).then((r) => r.json());
+  document.getElementById("addr-result").textContent = JSON.stringify(res, null, 2);
+}
+
+document.getElementById("resolve-addr-btn").addEventListener("click", () => {
+  resolveAddress(document.getElementById("addr-input").value);
+});
+
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.getElementById("addr-input").value = chip.dataset.addr;
+    resolveAddress(chip.dataset.addr);
+  });
+});
+
+async function loadBenchmarkAndDay2() {
+  const [benchRes, d2Res] = await Promise.all([
+    fetch("/analytics/address-benchmark").then((r) => r.json()),
+    fetch("/analytics/day2").then((r) => r.json()),
+  ]);
+
+  const b = benchRes.data;
+  document.getElementById("bench-summary").textContent =
+    `Resolved ${b.successful_geocoding_pct}% · <=100m ${b.within_100m_accuracy_pct}% · Median ${b.median_positional_error_m}m`;
+  document.querySelector("#bench-table tbody").innerHTML = b.by_category
+    .map(
+      (c) => `<tr>
+        <td>${c.category}</td>
+        <td class="num">${c.resolved}/${c.total}</td>
+        <td class="num">${c.within_100m_pct}%</td>
+        <td class="num">${c.median_error_m ?? "—"}</td>
+        <td class="num">${c.mean_confidence}</td>
+      </tr>`
+    )
+    .join("");
+
+  const d2 = d2Res.data;
+  const cal = d2.eta.quantile_calibration;
+  document.getElementById("eta-cal-note").textContent =
+    `P50 cov: ${cal.empirical_le_p50_pct}% · P90 cov: ${cal.empirical_le_p90_pct}%`;
+  document.querySelector("#eta-table tbody").innerHTML = d2.eta.model_comparison
+    .map(
+      (m) => `<tr>
+        <td>${m.model}</td>
+        <td class="num">${m.mae_min}</td>
+        <td class="num">${m.rmse_min}</td>
+        <td class="num">${m.within_5min_pct}%</td>
+      </tr>`
+    )
+    .join("");
+
+  const wape = d2.demand_forecast.wape_comparison;
+  document.querySelector("#wape-table tbody").innerHTML = Object.entries(wape)
+    .map(
+      ([k, v]) => `<tr>
+        <td>${k}</td>
+        <td class="num">${v.seasonal_naive_wape_pct}%</td>
+        <td class="num">${v.lightgbm_wape_pct}%</td>
+      </tr>`
+    )
+    .join("");
+
+  const cod = d2.cod_risk;
+  document.getElementById("cod-summary").textContent =
+    `PR-AUC ${cod.pr_auc} · Recall@10% ${(cod.recall_at_top_10_pct * 100).toFixed(1)}%`;
+  document.querySelector("#shap-table tbody").innerHTML = cod.top_shap_features
+    .slice(0, 6)
+    .map(
+      (s) => `<tr>
+        <td class="mono">${s.feature}</td>
+        <td class="num">${s.mean_abs_shap}</td>
+      </tr>`
+    )
+    .join("");
+
+  const prep = d2.prep_time;
+  document.getElementById("prep-grid").innerHTML = `
+    <div class="prep-card"><span>Prep MAE</span><strong>${prep.prep_mae_min} min</strong></div>
+    <div class="prep-card"><span>Naive Wait</span><strong>${prep.naive_dispatch_wait_min} min</strong></div>
+    <div class="prep-card"><span>JIT Wait</span><strong>${prep.jit_dispatch_wait_min} min</strong></div>
+    <div class="prep-card"><span>Wait Saved</span><strong>${prep.wait_saved_per_order_min} min</strong></div>
+    <div class="prep-card"><span>Wait Reduction</span><strong>${prep.wait_reduction_pct}%</strong></div>
+    <div class="prep-card"><span>Fleet Saved (25k/d)</span><strong>${prep.projected_daily_hours_saved_at_25k_orders.toLocaleString()} h</strong></div>
+  `;
+}
+
+populateHubSelects();
+loadHealth();
+loadOverview();
+loadBenchmarkAndDay2();

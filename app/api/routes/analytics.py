@@ -74,3 +74,24 @@ def get_supply_demand() -> AnalyticsSummaryResponse:
             "understaffed_top_20": top_understaffed,
         },
     )
+
+
+@router.get("/day2", response_model=AnalyticsSummaryResponse)
+def get_day2_evaluation() -> AnalyticsSummaryResponse:
+    """Return Day 2 ML evaluation metrics (ETA, Demand, COD Risk, Prep-Time)."""
+    path = get_settings().reports_dir / "metrics" / "day2_evaluation.json"
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Day 2 metrics not generated yet. Run `python -m scripts.run_day2_models` first.",
+        )
+    return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))
+
+
+@router.get("/address-benchmark", response_model=AnalyticsSummaryResponse)
+def get_address_benchmark() -> AnalyticsSummaryResponse:
+    """Return 200-address synthetic benchmark evaluation metrics."""
+    path = get_settings().reports_dir / "address_evaluation" / "address_evaluation_metrics.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Address benchmark metrics not found.")
+    return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))

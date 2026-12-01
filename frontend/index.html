@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RaftarExpress · Lahore Dispatch Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark">RX</div>
+        <div>
+          <div class="brand-name">RaftarExpress</div>
+          <div class="brand-sub">Lahore Dispatch · LHR</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span class="kbd">1</span>Dispatch Overview</button>
+        <button class="nav-item" data-view="maps"><span class="kbd">2</span>H3 Spatial Maps</button>
+        <button class="nav-item" data-view="routing"><span class="kbd">3</span>Route Engine</button>
+        <button class="nav-item" data-view="addresses"><span class="kbd">4</span>Address Intelligence</button>
+        <button class="nav-item" data-view="models"><span class="kbd">5</span>ML &amp; Forecasting</button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="status-row">
+          <span class="dot" id="db-dot"></span>
+          <span id="db-status-text">Checking PostGIS...</span>
+        </div>
+        <div class="status-row">
+          <span class="dot" id="route-dot"></span>
+          <span id="route-status-text">Routing: ...</span>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button">Switch to Night Shift</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-title" id="view-title">Dispatch Overview</div>
+        <div class="topbar-meta">
+          <span>Lahore Metro</span>
+          <span class="sep">·</span>
+          <span>12 Hubs</span>
+          <span class="sep">·</span>
+          <span>800 Riders</span>
+          <span class="sep">·</span>
+          <span>H3 Res 8</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- VIEW 1: DISPATCH OVERVIEW -->
+        <section class="view active" id="view-overview">
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">Orders Analysed (60d)</div>
+              <div class="kpi-val mono" id="kpi-orders">—</div>
+              <div class="kpi-note" id="kpi-peak">Peak hour: —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Mean Delivery Time</div>
+              <div class="kpi-val mono" id="kpi-mean-dur">—</div>
+              <div class="kpi-note" id="kpi-p90-dur">P90: —</div>
+            </div>
+            <div class="kpi kpi-lit">
+              <div class="kpi-label">Late Delivery Rate</div>
+              <div class="kpi-val mono" id="kpi-late">—</div>
+              <div class="kpi-note">Target &lt; 6.0%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">COD Refusal Rate</div>
+              <div class="kpi-val mono" id="kpi-cod">—</div>
+              <div class="kpi-note" id="kpi-util">Rider utilisation: —</div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Hub Dispatch Board (12 Lahore Zones)</h2>
+                <span class="panel-hint">Sorted by volume</span>
+              </div>
+              <table class="data-table" id="hub-table">
+                <thead>
+                  <tr>
+                    <th>Hub</th>
+                    <th>Area</th>
+                    <th class="num">Orders</th>
+                    <th class="num">Share</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Area SLA &amp; Tail Latency</h2>
+                <span class="panel-hint">Mean vs P90 duration</span>
+              </div>
+              <table class="data-table" id="area-table">
+                <thead>
+                  <tr>
+                    <th>Area</th>
+                    <th class="num">Mean (m)</th>
+                    <th class="num">P90 (m)</th>
+                    <th class="num">Late %</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: H3 SPATIAL MAPS -->
+        <section class="view" id="view-maps">
+          <div class="toolbar">
+            <label for="map-select">Spatial Layer (H3 Res 8)</label>
+            <select id="map-select">
+              <option value="/maps/h3_order_density.html">Order Density</option>
+              <option value="/maps/h3_rider_distribution.html">Rider Distribution</option>
+              <option value="/maps/h3_failure_density.html">Delivery Failure Density</option>
+              <option value="/maps/h3_cod_refusal_density.html">COD Refusal Density</option>
+              <option value="/maps/h3_delivery_duration.html">Average Delivery Duration</option>
+              <option value="/maps/h3_supply_demand.html">Rider Supply vs Demand</option>
+            </select>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe id="h3-iframe" src="/maps/h3_order_density.html" title="H3 Spatial Heatmap"></iframe>
+          </div>
+          <div class="panel" style="margin-top: 16px;">
+            <div class="panel-head">
+              <h2>Priority Late-Delivery Hotspots (n &ge; 30 orders)</h2>
+              <span class="panel-hint">Minimum sample threshold enforced</span>
+            </div>
+            <table class="data-table" id="hotspot-table">
+              <thead>
+                <tr>
+                  <th>H3 Index</th>
+                  <th class="num">Orders</th>
+                  <th class="num">Avg Min</th>
+                  <th class="num">Late Rate</th>
+                  <th class="num">COD Refusal</th>
+                  <th class="num">Supply / Demand</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ROUTE ENGINE -->
+        <section class="view" id="view-routing">
+          <div class="route-controls panel">
+            <div class="panel-head">
+              <h2>Lahore Road Network Router (141,362 OSM Nodes)</h2>
+              <span class="panel-hint">Zero-Docker cKDTree + NetworkX</span>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="orig-hub">Origin Hub</label>
+                <select id="orig-hub"></select>
+              </div>
+              <div>
+                <label for="dest-hub">Destination Hub</label>
+                <select id="dest-hub"></select>
+              </div>
+              <button class="btn-primary" id="run-route-btn" type="button">Calculate Road Route</button>
+            </div>
+            <div class="route-metrics" id="route-metrics">
+              <div><span>Road Distance</span><strong class="mono" id="rt-dist">—</strong></div>
+              <div><span>Est. Duration</span><strong class="mono" id="rt-dur">—</strong></div>
+              <div><span>Backend</span><strong class="mono" id="rt-backend">—</strong></div>
+              <div><span>Cached</span><strong class="mono" id="rt-cached">—</strong></div>
+            </div>
+          </div>
+          <div id="leaflet-route-map" class="leaflet-box"></div>
+        </section>
+
+        <!-- VIEW 4: ADDRESS INTELLIGENCE -->
+        <section class="view" id="view-addresses">
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Pakistani Address Parser &amp; Geocoder</h2>
+                <span class="panel-hint">Normalizer + RapidFuzz + Nominatim</span>
+              </div>
+              <div class="addr-form">
+                <input id="addr-input" type="text" value="H.No 24, St. 8, D.H.A. Ph 6, near LUMS, Lhr" />
+                <button class="btn-primary" id="resolve-addr-btn" type="button">Resolve Address</button>
+              </div>
+              <div class="addr-presets">
+                <button class="chip" data-addr="H-Block, Johar Town, near Emporium Mall, Lahore">Johar Town / Emporium</button>
+                <button class="chip" data-addr="Near Packages Mall, Walton Road, Lahore">Packages Mall / Walton</button>
+                <button class="chip" data-addr="Makan No 17, Gali 4, Model Town Park ke kareeb, Lahore">Roman Urdu</button>
+              </div>
+              <pre class="code-box" id="addr-result">Click "Resolve Address" to run the pipeline.</pre>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>200-Address Synthetic Benchmark</h2>
+                <span class="panel-hint" id="bench-summary">Loading...</span>
+              </div>
+              <table class="data-table" id="bench-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th class="num">Resolved</th>
+                    <th class="num">&le;100m %</th>
+                    <th class="num">Median Err (m)</th>
+                    <th class="num">Confidence</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ML & FORECASTING (DAY 2) -->
+        <section class="view" id="view-models">
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>ETA Model Comparison (Temporal Holdout)</h2>
+                <span class="panel-hint" id="eta-cal-note">—</span>
+              </div>
+              <table class="data-table" id="eta-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th class="num">MAE (min)</th>
+                    <th class="num">RMSE (min)</th>
+                    <th class="num">Within &plusmn;5m</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>24h H3 Demand Forecast (WAPE)</h2>
+                <span class="panel-hint">Top 80 H3 Cells · 1.635M orders</span>
+              </div>
+              <table class="data-table" id="wape-table">
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th class="num">Seasonal Naive</th>
+                    <th class="num">LightGBM</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-top: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>COD Refusal Risk &amp; Top SHAP Drivers</h2>
+                <span class="panel-hint" id="cod-summary">—</span>
+              </div>
+              <table class="data-table" id="shap-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th class="num">Mean |SHAP|</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Prep-Time &amp; Just-in-Time Dispatch Savings</h2>
+                <span class="panel-hint">Simulated across 25k orders/day</span>
+              </div>
+              <div class="prep-grid" id="prep-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
