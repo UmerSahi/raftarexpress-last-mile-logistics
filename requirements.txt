@@ -1,0 +1,41 @@
+# Core data & geospatial
+pandas>=2.2.0
+numpy>=2.0.0
+geopandas>=1.0.0
+shapely>=2.1.0
+pyproj>=3.7.0
+osmnx>=2.0.0
+networkx>=3.3
+h3>=4.0.0
+
+# Address intelligence & geocoding
+rapidfuzz>=3.9.0
+pydantic>=2.7.0
+pydantic-settings>=2.4.0
+httpx>=0.27.0
+requests>=2.31.0
+
+# Database & migrations
+sqlalchemy>=2.0.30
+geoalchemy2>=0.15.0
+alembic>=1.13.0
+psycopg2-binary>=2.9.9
+
+# Data generation
+faker>=28.0.0
+
+# Visualization
+folium>=0.17.0
+plotly>=5.22.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# API & Dashboard
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+streamlit>=1.38.0
+
+# Testing & Quality
+pytest>=8.3.0
+ruff>=0.6.0
+mypy>=1.11.0

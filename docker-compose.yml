@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: raftarexpress-postgis
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-raftarexpress}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-raftarexpress}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    container_name: raftarexpress-osrm
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/osrm:/data
+    command: osrm-routed --algorithm mld /data/lahore-latest.osrm
+    restart: unless-stopped
+    profiles:
+      - osrm
+
+  api:
+    build: .
+    container_name: raftarexpress-api
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      OSRM_BASE_URL: http://osrm:5000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dashboard:
+    build: .
+    container_name: raftarexpress-dashboard
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

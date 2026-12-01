@@ -1,0 +1,271 @@
+{
+  "h3_resolution": 8,
+  "demand": {
+    "total_orders": 1635625,
+    "peak_hour_pkt": 19,
+    "top_hub": "Gulberg III Hub",
+    "top_hub_orders": 212788,
+    "lowest_hub": "Shahdara Hub",
+    "hub_distribution": [
+      {
+        "hub_id": "HUB-LHR-02",
+        "order_id": 212788,
+        "hub_name": "Gulberg III Hub",
+        "area_name": "Gulberg"
+      },
+      {
+        "hub_id": "HUB-LHR-03",
+        "order_id": 196439,
+        "hub_name": "Johar Town Hub",
+        "area_name": "Johar Town"
+      },
+      {
+        "hub_id": "HUB-LHR-01",
+        "order_id": 196273,
+        "hub_name": "DHA Phase 5 Hub",
+        "area_name": "DHA"
+      },
+      {
+        "hub_id": "HUB-LHR-04",
+        "order_id": 147852,
+        "hub_name": "Model Town Hub",
+        "area_name": "Model Town"
+      },
+      {
+        "hub_id": "HUB-LHR-07",
+        "order_id": 146850,
+        "hub_name": "Allama Iqbal Town Hub",
+        "area_name": "Iqbal Town"
+      },
+      {
+        "hub_id": "HUB-LHR-06",
+        "order_id": 146771,
+        "hub_name": "Cantt Cavalry Hub",
+        "area_name": "Cantt"
+      },
+      {
+        "hub_id": "HUB-LHR-05",
+        "order_id": 130219,
+        "hub_name": "Bahria Town Hub",
+        "area_name": "Bahria Town"
+      },
+      {
+        "hub_id": "HUB-LHR-09",
+        "order_id": 114473,
+        "hub_name": "Township Hub",
+        "area_name": "Township"
+      },
+      {
+        "hub_id": "HUB-LHR-08",
+        "order_id": 114163,
+        "hub_name": "Walled City Hub",
+        "area_name": "Walled City"
+      },
+      {
+        "hub_id": "HUB-LHR-12",
+        "order_id": 82153,
+        "hub_name": "Sabzazar Hub",
+        "area_name": "Sabzazar"
+      },
+      {
+        "hub_id": "HUB-LHR-11",
+        "order_id": 82080,
+        "hub_name": "Shadman Hub",
+        "area_name": "Shadman"
+      },
+      {
+        "hub_id": "HUB-LHR-10",
+        "order_id": 65564,
+        "hub_name": "Shahdara Hub",
+        "area_name": "Shahdara"
+      }
+    ]
+  },
+  "delivery_and_cod": {
+    "completed_deliveries": 1601776,
+    "mean_duration_min": 16.08,
+    "median_duration_min": 15.11,
+    "p90_duration_min": 24.9,
+    "overall_late_pct": 9.77,
+    "overall_cod_refusal_pct": 4.55,
+    "by_area": [
+      {
+        "area_name": "Walled City",
+        "deliveries": 111867,
+        "avg_duration_min": 17.15,
+        "median_duration_min": 16.03,
+        "p90_duration_min": 26.77,
+        "late_pct": 14.43
+      },
+      {
+        "area_name": "Iqbal Town",
+        "deliveries": 143757,
+        "avg_duration_min": 17.14,
+        "median_duration_min": 16.07,
+        "p90_duration_min": 26.75,
+        "late_pct": 14.54
+      },
+      {
+        "area_name": "Gulberg",
+        "deliveries": 208381,
+        "avg_duration_min": 17.12,
+        "median_duration_min": 16.04,
+        "p90_duration_min": 26.65,
+        "late_pct": 14.51
+      },
+      {
+        "area_name": "Shadman",
+        "deliveries": 80323,
+        "avg_duration_min": 17.09,
+        "median_duration_min": 16.02,
+        "p90_duration_min": 26.63,
+        "late_pct": 14.26
+      },
+      {
+        "area_name": "Shahdara",
+        "deliveries": 64215,
+        "avg_duration_min": 15.58,
+        "median_duration_min": 14.67,
+        "p90_duration_min": 23.96,
+        "late_pct": 7.42
+      },
+      {
+        "area_name": "DHA",
+        "deliveries": 192277,
+        "avg_duration_min": 15.55,
+        "median_duration_min": 14.7,
+        "p90_duration_min": 23.91,
+        "late_pct": 7.39
+      },
+      {
+        "area_name": "Bahria Town",
+        "deliveries": 127520,
+        "avg_duration_min": 15.55,
+        "median_duration_min": 14.66,
+        "p90_duration_min": 23.9,
+        "late_pct": 7.37
+      },
+      {
+        "area_name": "Cantt",
+        "deliveries": 143789,
+        "avg_duration_min": 15.55,
+        "median_duration_min": 14.68,
+        "p90_duration_min": 23.84,
+        "late_pct": 7.33
+      },
+      {
+        "area_name": "Johar Town",
+        "deliveries": 192327,
+        "avg_duration_min": 15.54,
+        "median_duration_min": 14.68,
+        "p90_duration_min": 23.92,
+        "late_pct": 7.35
+      },
+      {
+        "area_name": "Sabzazar",
+        "deliveries": 80382,
+        "avg_duration_min": 15.54,
+        "median_duration_min": 14.66,
+        "p90_duration_min": 23.88,
+        "late_pct": 7.44
+      },
+      {
+        "area_name": "Model Town",
+        "deliveries": 144810,
+        "avg_duration_min": 15.53,
+        "median_duration_min": 14.67,
+        "p90_duration_min": 23.88,
+        "late_pct": 7.34
+      },
+      {
+        "area_name": "Township",
+        "deliveries": 112128,
+        "avg_duration_min": 15.5,
+        "median_duration_min": 14.63,
+        "p90_duration_min": 23.86,
+        "late_pct": 7.26
+      }
+    ],
+    "cod_by_segment": [
+      {
+        "customer_segment": "impatient",
+        "cod_orders": 153438,
+        "refusals": 12915,
+        "refusal_rate_pct": 8.42
+      },
+      {
+        "customer_segment": "new_user",
+        "cod_orders": 281247,
+        "refusals": 15362,
+        "refusal_rate_pct": 5.46
+      },
+      {
+        "customer_segment": "price_sensitive",
+        "cod_orders": 229298,
+        "refusals": 16692,
+        "refusal_rate_pct": 7.28
+      },
+      {
+        "customer_segment": "reliable",
+        "cod_orders": 611472,
+        "refusals": 13035,
+        "refusal_rate_pct": 2.13
+      }
+    ]
+  },
+  "riders": {
+    "total_riders": 800,
+    "mean_deliveries_per_rider": 2044.53,
+    "mean_deliveries_per_shift": 34.08,
+    "mean_active_hours": 693.84,
+    "mean_idle_hours": 30.6,
+    "mean_distance_km": 6480.99,
+    "mean_utilisation_pct": 93.62,
+    "utilisation_definition": "Active delivery hours (dispatch-to-delivery) / (8h * simulated days) * 100"
+  },
+  "hotspots": {
+    "eligible_cells": 785,
+    "top_late_hotspot": {
+      "h3_index": "88424da9e7fffff",
+      "orders_count": 31,
+      "delivered_count": 27,
+      "failed_count": 2,
+      "cod_refusal_count": 2,
+      "late_count": 17,
+      "avg_delivery_min": 36.06,
+      "available_riders": 0,
+      "failure_rate": 0.0645,
+      "cod_refusal_rate": 0.0645,
+      "late_rate": 0.5484,
+      "supply_demand_ratio": 0.0
+    },
+    "top_cod_hotspot": {
+      "h3_index": "88424d0f59fffff",
+      "orders_count": 33,
+      "delivered_count": 25,
+      "failed_count": 3,
+      "cod_refusal_count": 5,
+      "late_count": 7,
+      "avg_delivery_min": 29.72,
+      "available_riders": 0,
+      "failure_rate": 0.0909,
+      "cod_refusal_rate": 0.1515,
+      "late_rate": 0.2121,
+      "supply_demand_ratio": 0.0
+    },
+    "top_understaffed": {
+      "h3_index": "88424d0739fffff",
+      "orders_count": 6058,
+      "delivered_count": 5566,
+      "failed_count": 245,
+      "cod_refusal_count": 247,
+      "late_count": 724,
+      "avg_delivery_min": 17.9,
+      "available_riders": 0,
+      "failure_rate": 0.0404,
+      "cod_refusal_rate": 0.0408,
+      "late_rate": 0.1195,
+      "supply_demand_ratio": 0.0
+    }
+  }
+}

@@ -1,0 +1,76 @@
+"""Analytics API endpoints serving EDA metrics and H3 hotspot insights."""
+
+import json
+from typing import Any
+
+import pandas as pd
+from fastapi import APIRouter, HTTPException, Query
+
+from app.analytics.hotspot_analysis import detect_hotspots
+from app.api.schemas import AnalyticsSummaryResponse
+from app.core.config import get_settings
+
+router = APIRouter(prefix="/analytics", tags=["Analytics"])
+
+
+def _load_eda_summary() -> dict[str, Any]:
+    path = get_settings().reports_dir / "metrics" / "eda_summary.json"
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="EDA metrics not generated yet. Run `python -m scripts.run_eda` first.",
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _load_h3_metrics() -> pd.DataFrame:
+    path = get_settings().reports_dir / "metrics" / "h3_cell_metrics.csv"
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="H3 metrics not generated yet. Run `python -m scripts.run_eda` first.",
+        )
+    return pd.read_csv(path)
+
+
+@router.get("/orders", response_model=AnalyticsSummaryResponse)
+def get_order_analytics() -> AnalyticsSummaryResponse:
+    summary = _load_eda_summary()
+    return AnalyticsSummaryResponse(status="ok", data=summary["demand"])
+
+
+@router.get("/delivery-performance", response_model=AnalyticsSummaryResponse)
+def get_delivery_performance() -> AnalyticsSummaryResponse:
+    summary = _load_eda_summary()
+    return AnalyticsSummaryResponse(status="ok", data=summary["delivery_and_cod"])
+
+
+@router.get("/hotspots", response_model=AnalyticsSummaryResponse)
+def get_hotspots(min_orders: int = Query(default=30, ge=1, le=5000)) -> AnalyticsSummaryResponse:
+    h3_df = _load_h3_metrics()
+    return AnalyticsSummaryResponse(status="ok", data=detect_hotspots(h3_df, min_orders=min_orders))
+
+
+@router.get("/rider-utilisation", response_model=AnalyticsSummaryResponse)
+def get_rider_utilisation() -> AnalyticsSummaryResponse:
+    summary = _load_eda_summary()
+    return AnalyticsSummaryResponse(status="ok", data=summary["riders"])
+
+
+@router.get("/supply-demand", response_model=AnalyticsSummaryResponse)
+def get_supply_demand() -> AnalyticsSummaryResponse:
+    h3_df = _load_h3_metrics()
+    top_understaffed = (
+        h3_df[h3_df["orders_count"] >= 10]
+        .sort_values("supply_demand_ratio", ascending=True)
+        .head(20)
+        .to_dict(orient="records")
+    )
+    return AnalyticsSummaryResponse(
+        status="ok",
+        data={
+            "total_h3_cells": int(len(h3_df)),
+            "mean_supply_demand_ratio": round(float(h3_df["supply_demand_ratio"].mean()), 4),
+            "understaffed_top_20": top_understaffed,
+        },
+    )

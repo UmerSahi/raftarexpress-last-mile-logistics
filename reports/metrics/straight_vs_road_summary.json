@@ -1,0 +1,13 @@
+{
+  "total_evaluated_pairs": 550,
+  "unavailable_pairs": 0,
+  "backend_used": "networkx",
+  "mean_straight_km": 12.999,
+  "mean_road_km": 18.885,
+  "mean_detour_ratio": 1.47,
+  "median_detour_ratio": 1.406,
+  "p90_detour_ratio": 1.817,
+  "max_detour_ratio": 2.534,
+  "mean_duration_min": 22.37,
+  "high_detour_pairs_gt_1_6": 132
+}

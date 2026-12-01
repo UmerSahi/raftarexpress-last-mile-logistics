@@ -1,0 +1,21 @@
+{
+  "source": "local_pbf:pakistan-latest.osm.pbf",
+  "bbox_w_s_e_n": [
+    74.18,
+    31.38,
+    74.48,
+    31.63
+  ],
+  "projected_crs": "EPSG:32643",
+  "storage_crs": "EPSG:4326",
+  "raw_nodes": 141873,
+  "raw_edges": 360254,
+  "strongly_connected_components_found": 199,
+  "removed_disconnected_nodes": 511,
+  "removed_disconnected_edges": 846,
+  "retained_nodes": 141362,
+  "retained_edges": 359408,
+  "cleaning_rationale": "Retained the largest strongly connected component (SCC) so all origin-destination pairs in the drivable network are mutually reachable. Isolated/one-way dead-end fragments were documented rather than silently dropped.",
+  "graphml_path": "C:\\Users\\PMYLS\\Downloads\\Logistics Platform\\data\\processed\\lahore_drive.graphml",
+  "gpkg_path": "C:\\Users\\PMYLS\\Downloads\\Logistics Platform\\data\\processed\\lahore_drive.gpkg"
+}

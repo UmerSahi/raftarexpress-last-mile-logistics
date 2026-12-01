@@ -1,0 +1,340 @@
+landmark_id,name,normalized_name,category,latitude,longitude
+OSM-MAR-99021896,Liberty Market,liberty market,market,31.51128,74.345008
+OSM-PAR-270894506,Sec Z Prk Ph 3,sec z prk ph 3,park,31.478645,74.381497
+OSM-PAR-270900974,Sec E,sec e,park,31.47934,74.390381
+OSM-PAR-270903705,Sec T & S Ph 2,sec t & s ph 2,park,31.47467,74.401753
+OSM-HOS-271105745,DHA Medical Center Phase III,dha medical center phase iii,hospital,31.476734,74.371498
+OSM-PAR-271136395,Sec C Ph 1,sec c ph 1,park,31.48036,74.385101
+OSM-PAR-271146376,Sec J Ph 1,sec j ph 1,park,31.478295,74.389916
+OSM-PAR-271738937,Park Sec AA Ph 4,park sec aa ph 4,park,31.458686,74.367758
+OSM-PAR-272276860,Park CC Ph 4,park cc ph 4,park,31.461908,74.381732
+OSM-PAR-272277616,Park Sec JJ Ph 4,park sec jj ph 4,park,31.454799,74.389946
+OSM-PAR-272282633,Sec GG Park Ph 4,sec gg park ph 4,park,31.455055,74.386821
+OSM-PAR-272328924,Park Sec FF Ph 4,park sec ff ph 4,park,31.460356,74.390727
+OSM-MAL-300856816,مین مارکیٹ,مین مارکیٹ,mall,31.52423,74.346107
+OSM-MAR-303062728,Barkat Market,barkat market,market,31.499972,74.321089
+OSM-UNI-304949502,VC Ground,vc ground,university,31.499651,74.301881
+OSM-MAL-364132863,Goldcrest Mall and Apartments,goldcrest mall and apartments,mall,31.466604,74.38174
+OSM-HOS-526681507,PU Health Center,pu health center,hospital,31.502479,74.311622
+OSM-UNI-526681860,Department of Geography,department of geography,university,31.50196,74.308549
+OSM-HOS-563684371,متحده مسیحي روغتون.,متحده مسیحي روغتون.,hospital,31.508682,74.340491
+OSM-PAR-643125691,Askari Park,askari park,park,31.465378,74.380333
+OSM-HOS-674141730,Social Security Hospital,social security hospital,hospital,31.49678,74.263181
+OSM-MAR-1269536216,H Block Market,h block market,market,31.447318,74.215253
+OSM-MAR-1269536223,E Block Market,e block market,market,31.437758,74.212899
+OSM-HOS-1357553198,Saadan Hospital,saadan hospital,hospital,31.469851,74.299272
+OSM-HOS-1357561220,Dr Muhammad Arsalan Butt - Iqra Medical Complex Johar Town,dr muhammad arsalan butt - iqra medical complex johar town,hospital,31.467895,74.305573
+OSM-HOS-1366525560,Combined Military Hospital,combined military hospital,hospital,31.540666,74.372583
+OSM-PAR-1374726049,Model Town Central Park,model town central park,park,31.484563,74.326152
+OSM-MAR-1715927615,Raja Sahab,raja sahab,market,31.468227,74.316889
+OSM-MAR-1715934572,Bridal Centre,bridal centre,market,31.467778,74.31722
+OSM-TRA-2296900504,والٹن,والٹن,transit,31.487404,74.354274
+OSM-HOS-2405855921,Zarrar Shaheed Trust hospital,zarrar shaheed trust hospital,hospital,31.53244,74.437641
+OSM-HOS-2431251332,Zahid Health Home,zahid health home,hospital,31.562432,74.43301
+OSM-TRA-2433331705,شاہدرہ ٹاؤن,شاہدرہ ٹاؤن,transit,31.626754,74.290599
+OSM-TRA-2433364438,بادامی باغ,بادامی باغ,transit,31.596029,74.317187
+OSM-TRA-2433364441,لاہور چھاؤنی,لاہور چھاؤنی,transit,31.530547,74.361125
+OSM-TRA-2433376123,کوٹ لکھپت,کوٹ لکھپت,transit,31.45961,74.338547
+OSM-TRA-2433376132,کانا کاچھا,کانا کاچھا,transit,31.400494,74.30562
+OSM-HOS-2448144940,حمزه روغتون,حمزه روغتون,hospital,31.540828,74.313884
+OSM-MAR-2576274725,G1 Market,g1 market,market,31.475774,74.280223
+OSM-MAR-2874275583,Ayubia Market,ayubia market,market,31.51176,74.313663
+OSM-MAL-2942839104,Fortress Stadium Lahore,fortress stadium lahore,mall,31.531784,74.366064
+OSM-MAL-2944220310,Mall of Lahore,mall of lahore,mall,31.529388,74.378437
+OSM-TRA-2952851631,Badami Bagh Bus Stand,badami bagh bus stand,transit,31.593094,74.317447
+OSM-MAL-2953190108,Panorama Shopping Centre,panorama shopping centre,mall,31.56201,74.321198
+OSM-MAL-2953398997,Gulberg Centre,gulberg centre,mall,31.520897,74.346874
+OSM-MAL-2953399014,Big City Tower,big city tower,mall,31.51036,74.339618
+OSM-TRA-3093598533,شاہدرہ,شاہدرہ,transit,31.616508,74.290818
+OSM-HOS-3199397501,Akhtar Saeed Trust Teaching Hospital,akhtar saeed trust teaching hospital,hospital,31.444529,74.212752
+OSM-MAR-3205289282,J Block Market,j block market,market,31.447874,74.210207
+OSM-HOS-3228646369,Fauji Foundation Hospital,fauji foundation hospital,hospital,31.500104,74.394925
+OSM-UNI-3230608353,Punjab University Cricket Ground,punjab university cricket ground,university,31.560566,74.306764
+OSM-HOS-3237660889,Ittefaq Hospital,ittefaq hospital,hospital,31.475665,74.337509
+OSM-MAR-3237664504,Bank Square Market,bank square market,market,31.488477,74.325984
+OSM-UNI-3254549271,Forman Christian College University,forman christian college university,university,31.522408,74.332317
+OSM-MAR-3260928500,Old Tollinton Market,old tollinton market,market,31.567791,74.309454
+OSM-PAR-3277782856,Gol Bagh,gol bagh,park,31.516331,74.308976
+OSM-HOS-3356330684,Naseer Hospital,naseer hospital,hospital,31.50644,74.315027
+OSM-MAR-3356365681,Raja Market,raja market,market,31.510269,74.326309
+OSM-MAL-3509028479,Hasan Centre,hasan centre,mall,31.515531,74.34198
+OSM-MAL-3509028484,Fazal Centre,fazal centre,mall,31.515701,74.341691
+OSM-MAL-3536372093,Centre Point Plaza,centre point plaza,mall,31.507131,74.336064
+OSM-HOS-4122590191,سرجیکل یونٹ 1 HO کمرہ,سرجیکل یونٹ 1 ho کمرہ,hospital,31.555245,74.321904
+OSM-HOS-4151573895,Hameed Latif,hameed latif,hospital,31.512479,74.328471
+OSM-HOS-4238889189,Naz Hospital,naz hospital,hospital,31.539465,74.319771
+OSM-HOS-4295683022,Nobel Hospital,nobel hospital,hospital,31.523779,74.31763
+OSM-HOS-4381296603,Wapda Hospital,wapda hospital,hospital,31.523824,74.322809
+OSM-HOS-4387273191,Farooq Hospital,farooq hospital,hospital,31.46539,74.235773
+OSM-HOS-4399541791,Rasheed Hospital,rasheed hospital,hospital,31.500376,74.319231
+OSM-HOS-4402012889,Haq Hospital,haq hospital,hospital,31.561855,74.2965
+OSM-HOS-4406321890,غني روغتون,غني روغتون,hospital,31.56187,74.30216
+OSM-HOS-4406333889,Farouque Hospital,farouque hospital,hospital,31.512653,74.299737
+OSM-HOS-4407652589,Suraya Azeem Hospital,suraya azeem hospital,hospital,31.553446,74.30575
+OSM-HOS-4421288390,Ali Hospital,ali hospital,hospital,31.624341,74.280295
+OSM-PAR-4427363552,Safari Zoo,safari zoo,park,31.387861,74.194654
+OSM-PAR-4481666591,Mansoora Hospital Multan Road,mansoora hospital multan road,park,31.491902,74.264297
+OSM-MAR-4503795389,Moon Market Iqbal Town,moon market iqbal town,market,31.520158,74.291153
+OSM-HOS-4506559191,Layton Rahmatullah Benevolent Trust Eye Hospital (LRBT),layton rahmatullah benevolent trust eye hospital (lrbt),hospital,31.45683,74.320625
+OSM-HOS-4552343394,ali hospital shalimar road,ali hospital shalimar road,hospital,31.572683,74.381157
+OSM-HOS-4588859389,Al Ehsan Eye Hospital,al ehsan eye hospital,hospital,31.567052,74.381072
+OSM-MAL-4632114489,Emporium Mall,emporium mall,mall,31.467189,74.26598
+OSM-UNI-4660717556,پنجاب یونیورسٹی شعبہ قانون,پنجاب یونیورسٹی شعبہ قانون,university,31.527825,74.317956
+OSM-HOS-4666716091,Hussain Memorial Hospital,hussain memorial hospital,hospital,31.536088,74.290613
+OSM-HOS-4691717697,Fazal children & Gynaecologist clinic,fazal children & gynaecologist clinic,hospital,31.574553,74.425967
+OSM-HOS-4728023191,لطیف روغتون، جوهر ټاون,لطیف روغتون، جوهر ټاون,hospital,31.469522,74.298302
+OSM-MAR-4758832666,National Barah Market,national barah market,market,31.578638,74.319637
+OSM-HOS-4763503521,PKLI HOSPITAL,pkli hospital,hospital,31.4557,74.462189
+OSM-HOS-4773446736,ڈاکٹر خواجہ احد ہسپتال,ڈاکٹر خواجہ احد ہسپتال,hospital,31.461722,74.309931
+OSM-MAL-4910219496,Sachyari Shopping Center,sachyari shopping center,mall,31.627491,74.287497
+OSM-MAL-4910219500,K B Shopping Center,k b shopping center,mall,31.626221,74.288346
+OSM-HOS-4910219502,Secretariat Punjab Social Security Hospital,secretariat punjab social security hospital,hospital,31.624663,74.288638
+OSM-UNI-4910219639,Shine Institute of Management Studies,shine institute of management studies,university,31.614832,74.29045
+OSM-HOS-4910585745,Govt. Maternity Hospital,govt. maternity hospital,hospital,31.625955,74.296283
+OSM-HOS-4910585768,بلال کیئر ہسپتال,بلال کیئر ہسپتال,hospital,31.617667,74.254627
+OSM-HOS-4910585783,Saira Meraj Hospital,saira meraj hospital,hospital,31.612204,74.261791
+OSM-HOS-4912291845,Alle Fatima Hospital,alle fatima hospital,hospital,31.596325,74.300319
+OSM-HOS-4912291870,Zakariya Hospital,zakariya hospital,hospital,31.587545,74.305852
+OSM-UNI-4912291877,De Montmorency College of Dentistry,de montmorency college of dentistry,university,31.587052,74.30808
+OSM-UNI-4912439084,University Of Education,university of education,university,31.576339,74.303962
+OSM-HOS-4912575644,Dr.A.Q Khan Hospital,dr.a.q khan hospital,hospital,31.597813,74.310506
+OSM-MAR-4914581274,Mustafa Market,mustafa market,market,31.582632,74.328657
+OSM-UNI-4916640094,Lahore Leads University,lahore leads university,university,31.503083,74.329034
+OSM-HOS-4916641149,ٹائمز ہسپتال,ٹائمز ہسپتال,hospital,31.48373,74.299378
+OSM-HOS-4916641155,بخاری لیبز الرجی سنٹر,بخاری لیبز الرجی سنٹر,hospital,31.482243,74.297961
+OSM-HOS-4916785709,احسان ممتا ز ہسپتال,احسان ممتا ز ہسپتال,hospital,31.474818,74.301636
+OSM-UNI-4916785714,Virtual University Campus,virtual university campus,university,31.473545,74.302645
+OSM-HOS-4916785718,Clapp Hospital,clapp hospital,hospital,31.472823,74.302868
+OSM-UNI-4916900826,Central Institute Of Management & Science,central institute of management & science,university,31.49799,74.335514
+OSM-HOS-4920146640,Al-Rehman Hospital,al-rehman hospital,hospital,31.491196,74.33736
+OSM-UNI-4920146650,Information Technology University (ITU),information technology university (itu),university,31.47603,74.342753
+OSM-HOS-4945573322,بلوچ اسپتال,بلوچ اسپتال,hospital,31.551678,74.362567
+OSM-HOS-4963317421,Family Hospital,family hospital,hospital,31.561003,74.312619
+OSM-HOS-4974663321,بجوا روغتون,بجوا روغتون,hospital,31.518144,74.285926
+OSM-HOS-5016859021,ایل آر بی ٹی آئی ہسپتال,ایل آر بی ٹی آئی ہسپتال,hospital,31.476245,74.244126
+OSM-HOS-5016859022,Mughal eye hospital,mughal eye hospital,hospital,31.472039,74.261058
+OSM-MAL-5096092621,Packages Mall,packages mall,mall,31.471183,74.356026
+OSM-PAR-5132537233,Hockey Ground,hockey ground,park,31.521974,74.335138
+OSM-HOS-5163148223,Zhong Ba Hospital,zhong ba hospital,hospital,31.458574,74.276468
+OSM-HOS-5213730433,Zia Hospital,zia hospital,hospital,31.436172,74.35572
+OSM-MAL-5251520114,Ali Towers,ali towers,mall,31.511152,74.350912
+OSM-HOS-5251896791,"Defence Skin, Laser & Cosmetology Clinic","defence skin, laser & cosmetology clinic",hospital,31.484128,74.408014
+OSM-MAL-5251896805,Divine One,divine one,mall,31.485267,74.409522
+OSM-MAL-5251896809,Waqar Heights Shopping Mall,waqar heights shopping mall,mall,31.486715,74.410746
+OSM-MAL-5252199613,Zaka Mall,zaka mall,mall,31.514322,74.351122
+OSM-MAL-5252199619,Pearl One,pearl one,mall,31.515348,74.351953
+OSM-MAL-5252199924,Pace Shopping Mall,pace shopping mall,mall,31.515888,74.352025
+OSM-MAL-5252199937,Blue Mall,blue mall,mall,31.518802,74.351594
+OSM-MAL-5252199939,Tenth Avenue Mall,tenth avenue mall,mall,31.519026,74.352125
+OSM-PAR-5252199943,Doongi Ground,doongi ground,park,31.51979,74.352286
+OSM-MAL-5252209237,Primark Shopping Mall,primark shopping mall,mall,31.521751,74.350743
+OSM-MAR-5252273286,G Block MARKET DHA,g block market dha,market,31.484221,74.394212
+OSM-HOS-5253925861,Al Shafi Hospital,al shafi hospital,hospital,31.517206,74.293303
+OSM-HOS-5253925862,Ammar Medical Complex,ammar medical complex,hospital,31.535033,74.343032
+OSM-HOS-5253925863,Cavalry Hospital Lahore,cavalry hospital lahore,hospital,31.501927,74.362769
+OSM-HOS-5253925865,Fatima Memorial Hospital,fatima memorial hospital,hospital,31.53562,74.327981
+OSM-HOS-5254181752,Salma Sarfraz Hospital,salma sarfraz hospital,hospital,31.511715,74.305833
+OSM-HOS-5254181756,Ghulab Devi Chest Hospital,ghulab devi chest hospital,hospital,31.4825,74.342215
+OSM-HOS-5254181759,مید سېټي روغتون,مید سېټي روغتون,hospital,31.537601,74.337364
+OSM-HOS-5254181760,Omar Hospital,omar hospital,hospital,31.537085,74.338056
+OSM-HOS-5254181761,O M C Hospital,o m c hospital,hospital,31.536591,74.338909
+OSM-HOS-5254181762,Punjab Medical Center,punjab medical center,hospital,31.534408,74.34481
+OSM-HOS-5254181763,Akram Complex Hospital,akram complex hospital,hospital,31.53345,74.343651
+OSM-HOS-5254181765,Hijaz Hospital Lahore,hijaz hospital lahore,hospital,31.515313,74.345647
+OSM-HOS-5255279603,Hameed Latif Hospital,hameed latif hospital,hospital,31.511867,74.327565
+OSM-HOS-5255279604,Medicare Hospital,medicare hospital,hospital,31.513193,74.327633
+OSM-HOS-5255279607,Surgimed Hospital Lahore,surgimed hospital lahore,hospital,31.538094,74.351275
+OSM-HOS-5255279609,Lahore Medical Complex,lahore medical complex,hospital,31.542194,74.33143
+OSM-HOS-5255279610,Diabetic's Institute of Pakistan,diabetic's institute of pakistan,hospital,31.542482,74.332975
+OSM-HOS-5255279611,Race View Maternity Hospital,race view maternity hospital,hospital,31.542244,74.333665
+OSM-HOS-5255279613,زینب میموریل ہسپتال,زینب میموریل ہسپتال,hospital,31.504124,74.329527
+OSM-HOS-5255279614,زاہدہ ویلفیئر ہسپتال,زاہدہ ویلفیئر ہسپتال,hospital,31.577161,74.380856
+OSM-HOS-5255279615,Arif Children Hospital,arif children hospital,hospital,31.577769,74.381393
+OSM-HOS-5255279616,Shehnaz Hospital,shehnaz hospital,hospital,31.57695,74.381312
+OSM-HOS-5255424740,CMH Lahore,cmh lahore,hospital,31.539165,74.371175
+OSM-HOS-5255424742,Cardiology Department,cardiology department,hospital,31.497446,74.26345
+OSM-HOS-5255424743,Khairun Nisa Hospital,khairun nisa hospital,hospital,31.474188,74.306422
+OSM-MAR-5255424744,Moon Market,moon market,market,31.475094,74.305971
+OSM-HOS-5255424745,Prime Care Hospital,prime care hospital,hospital,31.493618,74.375473
+OSM-HOS-5255461641,Lahore Psychiatric Hospital,lahore psychiatric hospital,hospital,31.537121,74.290502
+OSM-HOS-5255461642,Kazi Hospital,kazi hospital,hospital,31.5586,74.317421
+OSM-HOS-5255461643,Ramzan Ali Syed Memorial Hospital,ramzan ali syed memorial hospital,hospital,31.558298,74.317223
+OSM-HOS-5255461644,Bismillah Hospital,bismillah hospital,hospital,31.556674,74.316443
+OSM-HOS-5255461648,TB Hospital,tb hospital,hospital,31.580794,74.299707
+OSM-HOS-5255461649,Chinese Heart & General Hospital (CHGH),chinese heart & general hospital (chgh),hospital,31.548493,74.315981
+OSM-HOS-5255461650,Saira Memorial Hospital,saira memorial hospital,hospital,31.481215,74.312232
+OSM-HOS-5255461651,National Medical Centre,national medical centre,hospital,31.480911,74.310796
+OSM-HOS-5255465170,Avicenna Hospital,avicenna hospital,hospital,31.433765,74.467683
+OSM-HOS-5255562361,Cantonment General Hospital,cantonment general hospital,hospital,31.546761,74.382186
+OSM-HOS-5255562362,Niazi Hospital,niazi hospital,hospital,31.469327,74.2994
+OSM-HOS-5255562363,Hameed Latif Hospital Misri Shah Branch,hameed latif hospital misri shah branch,hospital,31.585546,74.337822
+OSM-HOS-5255562364,Tariq Hospital,tariq hospital,hospital,31.585474,74.336197
+OSM-HOS-5255562365,قومی ہسپتال اور میڈیکل سینٹر,قومی ہسپتال اور میڈیکل سینٹر,hospital,31.586984,74.337034
+OSM-HOS-5255578919,جمیله فریدی روغتون,جمیله فریدی روغتون,hospital,31.466617,74.294216
+OSM-HOS-5255578920,Khushnood Hospital,khushnood hospital,hospital,31.522859,74.275946
+OSM-HOS-5255643554,Liaqat Hospital,liaqat hospital,hospital,31.444176,74.277819
+OSM-HOS-5255673574,Amanat Eye Hospital,amanat eye hospital,hospital,31.518321,74.340407
+OSM-HOS-5255673575,Al Razi Healthcare,al razi healthcare,hospital,31.51797,74.292523
+OSM-HOS-5255673576,Bari Clinic & Hospital,bari clinic & hospital,hospital,31.502177,74.344827
+OSM-HOS-5255673577,IOM Health Assessment Centre,iom health assessment centre,hospital,31.501405,74.342553
+OSM-HOS-5255673578,Hina Hospital,hina hospital,hospital,31.585321,74.387459
+OSM-HOS-5255745909,Madina Eye Hospital,madina eye hospital,hospital,31.588066,74.402797
+OSM-HOS-5255745910,Samanabad Hospital,samanabad hospital,hospital,31.541016,74.302419
+OSM-HOS-5259593880,Mian Muhammad Nawaz Sharif Hospital,mian muhammad nawaz sharif hospital,hospital,31.584591,74.326987
+OSM-HOS-5259654960,Mussarat Razzaq Hospital,mussarat razzaq hospital,hospital,31.58212,74.376723
+OSM-HOS-5259654961,Hameeda Memorial Hospital,hameeda memorial hospital,hospital,31.408203,74.260268
+OSM-HOS-5259654963,Singapore Medical Centre,singapore medical centre,hospital,31.516858,74.293733
+OSM-HOS-5259654969,Geo Hospital,geo hospital,hospital,31.48002,74.42296
+OSM-HOS-5259747059,Fazal Cardiac Hospital,fazal cardiac hospital,hospital,31.508778,74.345803
+OSM-HOS-5259747061,د پنجاب ذهني روغتیا انسټیټیوټ,د پنجاب ذهني روغتیا انسټیټیوټ,hospital,31.535197,74.334801
+OSM-HOS-5259747062,Hospital Hudson Silva Lions Eye Hospital,hospital hudson silva lions eye hospital,hospital,31.522935,74.344399
+OSM-HOS-5259747063,Ayesha Hospital,ayesha hospital,hospital,31.494956,74.392825
+OSM-HOS-5259747065,پرل انٹرنیشنل ہسپتال,پرل انٹرنیشنل ہسپتال,hospital,31.476463,74.244167
+OSM-HOS-5259747066,Chaudhry Rehmat Ali Memorial Hospital,chaudhry rehmat ali memorial hospital,hospital,31.449808,74.307603
+OSM-HOS-5259747067,Muhammadi Hospital,muhammadi hospital,hospital,31.571091,74.298111
+OSM-HOS-5259747068,Gondal Hospital,gondal hospital,hospital,31.502808,74.268207
+OSM-HOS-5259747070,Al Noor Hospital,al noor hospital,hospital,31.5038,74.265379
+OSM-HOS-5259837117,Ishaq Haroon Hospital,ishaq haroon hospital,hospital,31.553713,74.298141
+OSM-HOS-5259837118,Roshaan Hospital,roshaan hospital,hospital,31.44674,74.269305
+OSM-HOS-5259837119,Defence National Hospital,defence national hospital,hospital,31.554236,74.357313
+OSM-HOS-5259837120,کلسوم سرجیکل ہسپتال,کلسوم سرجیکل ہسپتال,hospital,31.615592,74.272415
+OSM-HOS-5259838821,PrimeCare Medical Complex,primecare medical complex,hospital,31.614987,74.269561
+OSM-HOS-5259838822,Rahim Hospital,rahim hospital,hospital,31.561906,74.302872
+OSM-HOS-5259838823,Haq Orthopedic Hospital,haq orthopedic hospital,hospital,31.561931,74.300678
+OSM-HOS-5259838825,شادمان جنرل ہسپتال,شادمان جنرل ہسپتال,hospital,31.533759,74.328435
+OSM-HOS-5259838826,Amina Medical Complex,amina medical complex,hospital,31.535353,74.328617
+OSM-HOS-5259958801,Ghaziabad Government Hospital Lahore,ghaziabad government hospital lahore,hospital,31.560743,74.389409
+OSM-HOS-5259958802,Wazir Hospital,wazir hospital,hospital,31.442659,74.295795
+OSM-HOS-5259958805,Makhdoom Memorial Hospital,makhdoom memorial hospital,hospital,31.455625,74.365962
+OSM-HOS-5259958806,Lahore Speciality Hospital,lahore speciality hospital,hospital,31.494118,74.311853
+OSM-HOS-5259958807,Mother Care Center,mother care center,hospital,31.562433,74.344483
+OSM-HOS-5259958810,ممتاز بختاور ہسپتال,ممتاز بختاور ہسپتال,hospital,31.494363,74.279282
+OSM-HOS-5259958811,PAF Hospital,paf hospital,hospital,31.518104,74.38543
+OSM-HOS-5260103781,Ariba Gynae Clinic,ariba gynae clinic,hospital,31.551358,74.360966
+OSM-HOS-5260103785,Rashida Hospital,rashida hospital,hospital,31.552167,74.362439
+OSM-HOS-5260103786,حمزہ میڈیکل کمپلیکس,حمزہ میڈیکل کمپلیکس,hospital,31.552595,74.361865
+OSM-HOS-5260103787,Al Shifa Hospital,al shifa hospital,hospital,31.462027,74.244853
+OSM-HOS-5260103789,Mufaza Tul Hayat Hospital,mufaza tul hayat hospital,hospital,31.424896,74.33783
+OSM-HOS-5260103790,Noor Hospital,noor hospital,hospital,31.424544,74.357298
+OSM-HOS-5260103791,Pakistan Society for Rehabilitation of The Disabled,pakistan society for rehabilitation of the disabled,hospital,31.528909,74.322554
+OSM-HOS-5260103793,Badar Medical Complex,badar medical complex,hospital,31.559244,74.312585
+OSM-HOS-5260103794,City Hospital,city hospital,hospital,31.586867,74.346845
+OSM-HOS-5260103795,Faran Hospital,faran hospital,hospital,31.566729,74.290924
+OSM-HOS-5260182540,Rabia Welfare Hospital,rabia welfare hospital,hospital,31.589899,74.328733
+OSM-MAR-5263679934,Block A Market Place,block a market place,market,31.482801,74.330328
+OSM-MAR-5263715883,Tollinton Market,tollinton market,market,31.542733,74.319755
+OSM-MAR-5263715884,Tollinton Bird Market,tollinton bird market,market,31.542748,74.319143
+OSM-MAR-5263722490,Fortress Market,fortress market,market,31.533203,74.364238
+OSM-MAL-5263722491,Fortress Square Mall,fortress square mall,mall,31.532358,74.363127
+OSM-MAR-5265275301,Bukhari Market,bukhari market,market,31.519368,74.315118
+OSM-MAR-5265517204,Shah Alam Market,shah alam market,market,31.577838,74.317898
+OSM-MAR-5265654898,Marble Market,marble market,market,31.529302,74.320531
+OSM-MAR-5265658078,Liberty Flower Market,liberty flower market,market,31.508678,74.34518
+OSM-MAR-5265669091,Tufail Market,tufail market,market,31.545616,74.379885
+OSM-MAR-5265759530,Chairman Market,chairman market,market,31.475245,74.24081
+OSM-MAR-5265759531,Anarkali Bazar,anarkali bazar,market,31.570704,74.311475
+OSM-MAR-5265971843,Al Rehman Arts Azam Cloth Market,al rehman arts azam cloth market,market,31.585595,74.320577
+OSM-HOS-5267413985,Mian Meer Welfair Hospital,mian meer welfair hospital,hospital,31.548434,74.357159
+OSM-MAR-5267608740,Naqi Market,naqi market,market,31.560575,74.321659
+OSM-MAR-5267719068,Nila Gumbad Market,nila gumbad market,market,31.569397,74.312045
+OSM-MAR-5268014616,Dharampura Main Bazaar,dharampura main bazaar,market,31.551628,74.364726
+OSM-MAR-5268015908,City Shopping Center,city shopping center,market,31.552469,74.363441
+OSM-MAR-5270157815,Mobile Market,mobile market,market,31.564117,74.319868
+OSM-MAR-5271726911,Wafaqi Colony Market,wafaqi colony market,market,31.478546,74.289568
+OSM-MAR-5271802173,Vegetable & Fruit Market,vegetable & fruit market,market,31.577889,74.366447
+OSM-MAR-5271802174,Bakar Mandi Lahore,bakar mandi lahore,market,31.51567,74.341584
+OSM-MAL-5271802175,Xinhua Mall,xinhua mall,mall,31.507441,74.35401
+OSM-MAL-5271843719,Al Fatah Exclusive Mall,al fatah exclusive mall,mall,31.507038,74.352939
+OSM-MAR-5273136277,Rahat Marketplace,rahat marketplace,market,31.529478,74.376938
+OSM-UNI-5273347270,درس گاہ عبدالسلام برائے علوم ریاضی,درس گاہ عبدالسلام برائے علوم ریاضی,university,31.51301,74.314655
+OSM-MAR-5273384343,Jaffarabad Market,jaffarabad market,market,31.434613,74.264077
+OSM-MAR-5273387893,Javed Market,javed market,market,31.579301,74.30277
+OSM-MAR-5273391814,Moti Bazar,moti bazar,market,31.584723,74.314069
+OSM-MAR-5273441373,Baghban Pura Bazar,baghban pura bazar,market,31.58245,74.375899
+OSM-MAL-5273489540,Defence Shopping Mall,defence shopping mall,mall,31.487968,74.380131
+OSM-HOS-5273631734,کېرنس رېلوې روغتون,کېرنس رېلوې روغتون,hospital,31.569872,74.33849
+OSM-HOS-5276934827,Mian Medical Complex,mian medical complex,hospital,31.535014,74.339978
+OSM-HOS-5276934828,Rana Laser Ent Centre,rana laser ent centre,hospital,31.536489,74.339028
+OSM-UNI-5276934831,Virtual University of Pakistan,virtual university of pakistan,university,31.549502,74.32802
+OSM-HOS-5334281221,Al-Nasar,al-nasar,hospital,31.474864,74.303033
+OSM-HOS-5684856922,National Eye Centre,national eye centre,hospital,31.561567,74.299761
+OSM-UNI-5737704522,Lahore Garission University,lahore garission university,university,31.463779,74.44314
+OSM-TRA-5752543097,انارکلی,انارکلی,transit,31.56248,74.309357
+OSM-TRA-5844879609,گلشنِ راوی,گلشنِ راوی,transit,31.544898,74.295299
+OSM-TRA-5844879610,سمن آباد,سمن آباد,transit,31.539754,74.292818
+OSM-TRA-5844879611,بند روڈ,بند روڈ,transit,31.53224,74.287648
+OSM-TRA-5844883296,محمود بوٹی,محمود بوٹی,transit,31.586829,74.402435
+OSM-TRA-5844883297,سلامت پورہ,سلامت پورہ,transit,31.587909,74.413037
+OSM-TRA-5844883298,اسلام پارک,اسلام پارک,transit,31.588879,74.422834
+OSM-TRA-5844883299,ڈیرہ گجراں,ڈیرہ گجراں,transit,31.589738,74.431301
+OSM-TRA-5844889650,علی ٹاؤن,علی ٹاؤن,transit,31.464321,74.243826
+OSM-TRA-5844889651,ٹھوکر نیاز بیگ,ٹھوکر نیاز بیگ,transit,31.473642,74.241825
+OSM-TRA-5844889652,کینال ویو,کینال ویو,transit,31.480695,74.249204
+OSM-TRA-5844889653,ہنجروال,ہنجروال,transit,31.486296,74.25835
+OSM-TRA-5844889654,وحدت روڈ,وحدت روڈ,transit,31.494689,74.263366
+OSM-TRA-5844889655,اعوان ٹاؤن,اعوان ٹاؤن,transit,31.50331,74.268284
+OSM-TRA-5844889656,سبزہ زار,سبزہ زار,transit,31.510123,74.272844
+OSM-TRA-5844889657,شاہ نور,شاہ نور,transit,31.517424,74.277647
+OSM-TRA-5844889658,صلاح الدین روڈ,صلاح الدین روڈ,transit,31.524599,74.283314
+OSM-MAR-5965050927,C Block Market,c block market,market,31.431405,74.214635
+OSM-PAR-6669537698,E Block Park,e block park,park,31.399056,74.269664
+OSM-MAR-6698898929,Waqas Market,waqas market,market,31.496807,74.406561
+OSM-PAR-7144578705,B Block Park,b block park,park,31.400004,74.271927
+OSM-PAR-7144578712,C Block Park,c block park,park,31.397706,74.271702
+OSM-PAR-7144578713,D Block Park,d block park,park,31.396066,74.268842
+OSM-HOS-7165556234,Dental Experts Johar Town Lahore,dental experts johar town lahore,hospital,31.471538,74.269403
+OSM-HOS-7244238288,Malik Jalal Din Hospital,malik jalal din hospital,hospital,31.578873,74.314041
+OSM-HOS-7618345201,Al Mairah Dental and Cosmetics Clinic,al mairah dental and cosmetics clinic,hospital,31.499526,74.366683
+OSM-PAR-8006697895,Rafique Park block K3,rafique park block k3,park,31.421078,74.259757
+OSM-TRA-8058806340,باغبان پورہ,باغبان پورہ,transit,31.579416,74.370783
+OSM-TRA-8058806348,یو-ای-ٹی,یو-ای-ٹی,transit,31.577274,74.360802
+OSM-TRA-8058806350,سلطان پورہ,سلطان پورہ,transit,31.575772,74.350794
+OSM-TRA-8058806356,ریلوے اسٹیشن,ریلوے اسٹیشن,transit,31.572298,74.336153
+OSM-TRA-8060376238,پاکستان منٹ اسٹیشن,پاکستان منٹ اسٹیشن,transit,31.585284,74.389258
+OSM-TRA-8060376252,چوبرجی,چوبرجی,transit,31.552296,74.302941
+OSM-HOS-8205628886,Shazia Zahid Medical Centre,shazia zahid medical centre,hospital,31.473733,74.295678
+OSM-HOS-8252241917,Dr Sadaqat Balouch,dr sadaqat balouch,hospital,31.548541,74.304758
+OSM-HOS-8252242017,Dr Sadaqat Balouch (Withdrawal Specialist),dr sadaqat balouch (withdrawal specialist),hospital,31.548544,74.304736
+OSM-MAR-8389693172,Lohari Gate Flower Market,lohari gate flower market,market,31.576909,74.313415
+OSM-MAR-8389744592,Optical Market,optical market,market,31.577019,74.313242
+OSM-MAR-8389868103,Mori Gate Fish Marker,mori gate fish marker,market,31.577405,74.31138
+OSM-MAR-8398453339,Gur Mandi,gur mandi,market,31.581656,74.325483
+OSM-UNI-8399022560,"National University of Modern Languages, Lahore","national university of modern languages, lahore",university,31.560373,74.330228
+OSM-HOS-8597534130,University of Lahore Teaching Hospital,university of lahore teaching hospital,hospital,31.40273,74.232597
+OSM-UNI-8871063105,International College for Legal Studies | ICLS,international college for legal studies | icls,university,31.503559,74.327295
+OSM-HOS-8927949517,Sakina hospital johar town,sakina hospital johar town,hospital,31.451965,74.267834
+OSM-HOS-9383530553,Zeerak Matab (Herbal & Hijama),zeerak matab (herbal & hijama),hospital,31.471083,74.298645
+OSM-MAL-9411625789,Auriga,auriga,mall,31.524442,74.347639
+OSM-MAL-9544553996,Liberty Plaza,liberty plaza,mall,31.509808,74.346591
+OSM-TRA-9564940683,لکشمی,لکشمی,transit,31.568612,74.327213
+OSM-TRA-9564940684,جی-پی-او,جی-پی-او,transit,31.565554,74.314236
+OSM-TRA-10051063687,مغلپورہ,مغلپورہ,transit,31.56041,74.379377
+OSM-HOS-10734314530,The Dental Suite by Dr. Mujtaba Anwar,the dental suite by dr. mujtaba anwar,hospital,31.483547,74.299169
+OSM-HOS-10816641505,Asghar Hospital,asghar hospital,hospital,31.538262,74.305876
+OSM-MAL-11054441182,H MALL,h mall,mall,31.56527,74.380947
+OSM-TRA-11747136390,ہربنس پورہ,ہربنس پورہ,transit,31.569025,74.436553
+OSM-TRA-11927909701,لاہور جنکشن,لاہور جنکشن,transit,31.5774,74.336481
+OSM-PAR-12466648981,Kashif Ali Ghouri Park,kashif ali ghouri park,park,31.498457,74.319095
+OSM-HOS-12622278646,ذیرک مطب ہربل اور حجامہ۔,ذیرک مطب ہربل اور حجامہ۔,hospital,31.442142,74.429797
+OSM-UNI-12748334790,The University of Lahore,the university of lahore,university,31.390971,74.241639
+OSM-UNI-12748364182,Information Technology University of the Punjab (ITU) - Barki Campus,information technology university of the punjab (itu) - barki campus,university,31.515395,74.46095
+OSM-HOS-13091899518,GeroX®,gerox®,hospital,31.454613,74.266597
+OSM-UNI-13184937339,Student Service Center,student service center,university,31.446789,74.267823
+OSM-UNI-13184937340,Examination Office,examination office,university,31.44682,74.267677
+OSM-UNI-13184937341,Admission Office,admission office,university,31.447119,74.267805
+OSM-UNI-13184937342,UCP Cricket Ground,ucp cricket ground,university,31.446402,74.267612
+OSM-UNI-13184937343,Library,library,university,31.44777,74.267754
+OSM-UNI-13184937344,C parking,c parking,university,31.448217,74.268667
+OSM-UNI-13184937345,B Parking,b parking,university,31.447505,74.268644
+OSM-UNI-13184937346,A Parking,a parking,university,31.446792,74.268453
+OSM-HOS-13417617884,HMC Hospital,hmc hospital,hospital,31.544627,74.419776
+OSM-HOS-13417622920,MedEast Hospital,medeast hospital,hospital,31.531885,74.453815
+OSM-PAR-13511215994,Parking lot,parking lot,park,31.534833,74.36688
+OSM-HOS-14000936501,Evercare Hospital,evercare hospital,hospital,31.437025,74.280929
+OSM-HOS-14003822851,Pak Hospital,pak hospital,hospital,31.531993,74.324599
+OSM-HOS-14007471801,پاک ہسپتال,پاک ہسپتال,hospital,31.531745,74.323423
+OSM-MAL-14074519993,منی مارکیٹ,منی مارکیٹ,mall,31.52091,74.351356
+OSM-PAR-14277097301,Zubair Park,zubair park,park,31.546112,74.275321
+OSM-HOS-14277235568,Riaz Mansoor Trust Hospital,riaz mansoor trust hospital,hospital,31.547004,74.273168
+OSM-HOS-14277412024,Doctor's Medical Center,doctor's medical center,hospital,31.550041,74.276425
+OSM-HOS-14379182507,Pakistan Homeopathic Hospital,pakistan homeopathic hospital,hospital,31.563573,74.340274

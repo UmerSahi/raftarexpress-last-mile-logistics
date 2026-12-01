@@ -1,0 +1,201 @@
+sample_id,category,original_address,ground_truth_lat,ground_truth_lon
+EVAL-001,complete,"House 108, Street 30, Block A, DHA Phase 6, near LUMS, Lahore",31.469837,74.408969
+EVAL-002,incomplete,"Block B, Johar Town, Lahore",31.467399,74.265697
+EVAL-003,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511331,74.342643
+EVAL-004,roman_urdu,"Makan No 46, Gali 32, Model Town Park ke kareeb, Model Town, Lahore",31.483475,74.327335
+EVAL-005,abbreviated,"H.No 136, St.16, Blk K, Walton Road, nr Packages Mall, Lhr",31.471672,74.354861
+EVAL-006,ambiguous,"House 222, Main Bazaar, near Masjid, Lahore",31.531664,74.365227
+EVAL-007,misspelled,"House 42, Block B, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484864,74.297966
+EVAL-008,missing_street,"House 111, Block C, Walled City, Lahore",31.576527,74.304135
+EVAL-009,complete,"House 91, Street 16, Block H, DHA Phase 6, near LUMS, Lahore",31.469839,74.408847
+EVAL-010,incomplete,"Block K, Johar Town, Lahore",31.467072,74.265727
+EVAL-011,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511322,74.342734
+EVAL-012,roman_urdu,"Makan No 199, Gali 7, Model Town Park ke kareeb, Model Town, Lahore",31.483435,74.327385
+EVAL-013,abbreviated,"H.No 83, St.8, Blk C, Walton Road, nr Packages Mall, Lhr",31.471415,74.354688
+EVAL-014,ambiguous,"House 41, Main Bazaar, near Masjid, Lahore",31.531885,74.365169
+EVAL-015,misspelled,"House 192, Block K, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.4848,74.297806
+EVAL-016,missing_street,"House 224, Block A, Walled City, Lahore",31.576752,74.303844
+EVAL-017,complete,"House 208, Street 7, Block B, DHA Phase 6, near LUMS, Lahore",31.469791,74.40882
+EVAL-018,incomplete,"Block C, Johar Town, Lahore",31.467054,74.266043
+EVAL-019,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511303,74.34264
+EVAL-020,roman_urdu,"Makan No 62, Gali 4, Model Town Park ke kareeb, Model Town, Lahore",31.483534,74.32722
+EVAL-021,abbreviated,"H.No 213, St.20, Blk A, Walton Road, nr Packages Mall, Lhr",31.471684,74.354686
+EVAL-022,ambiguous,"House 141, Main Bazaar, near Masjid, Lahore",31.531932,74.365267
+EVAL-023,misspelled,"House 151, Block C, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.48473,74.297802
+EVAL-024,missing_street,"House 69, Block H, Walled City, Lahore",31.576568,74.303757
+EVAL-025,complete,"House 205, Street 2, Block K, DHA Phase 6, near LUMS, Lahore",31.469877,74.408867
+EVAL-026,incomplete,"Block A, Johar Town, Lahore",31.467191,74.265797
+EVAL-027,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511229,74.342642
+EVAL-028,roman_urdu,"Makan No 80, Gali 6, Model Town Park ke kareeb, Model Town, Lahore",31.483453,74.327557
+EVAL-029,abbreviated,"H.No 193, St.25, Blk H, Walton Road, nr Packages Mall, Lhr",31.471361,74.354495
+EVAL-030,ambiguous,"House 225, Main Bazaar, near Masjid, Lahore",31.531781,74.365031
+EVAL-031,misspelled,"House 124, Block A, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484526,74.297998
+EVAL-032,missing_street,"House 171, Block B, Walled City, Lahore",31.576541,74.303801
+EVAL-033,complete,"House 86, Street 5, Block C, DHA Phase 6, near LUMS, Lahore",31.469631,74.408794
+EVAL-034,incomplete,"Block H, Johar Town, Lahore",31.467531,74.266104
+EVAL-035,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511083,74.342735
+EVAL-036,roman_urdu,"Makan No 184, Gali 10, Model Town Park ke kareeb, Model Town, Lahore",31.483608,74.327375
+EVAL-037,abbreviated,"H.No 32, St.16, Blk B, Walton Road, nr Packages Mall, Lhr",31.471398,74.354901
+EVAL-038,ambiguous,"House 202, Main Bazaar, near Masjid, Lahore",31.531651,74.365103
+EVAL-039,misspelled,"House 5, Block H, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484538,74.298078
+EVAL-040,missing_street,"House 77, Block K, Walled City, Lahore",31.57671,74.303866
+EVAL-041,complete,"House 157, Street 3, Block A, DHA Phase 6, near LUMS, Lahore",31.469742,74.409075
+EVAL-042,incomplete,"Block B, Johar Town, Lahore",31.467258,74.265671
+EVAL-043,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511115,74.342322
+EVAL-044,roman_urdu,"Makan No 75, Gali 32, Model Town Park ke kareeb, Model Town, Lahore",31.483544,74.327235
+EVAL-045,abbreviated,"H.No 153, St.21, Blk K, Walton Road, nr Packages Mall, Lhr",31.471641,74.354623
+EVAL-046,ambiguous,"House 105, Main Bazaar, near Masjid, Lahore",31.531561,74.365429
+EVAL-047,misspelled,"House 69, Block B, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484841,74.297691
+EVAL-048,missing_street,"House 41, Block C, Walled City, Lahore",31.576595,74.304119
+EVAL-049,complete,"House 238, Street 12, Block H, DHA Phase 6, near LUMS, Lahore",31.469687,74.408883
+EVAL-050,incomplete,"Block K, Johar Town, Lahore",31.46731,74.265869
+EVAL-051,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511363,74.342698
+EVAL-052,roman_urdu,"Makan No 166, Gali 23, Model Town Park ke kareeb, Model Town, Lahore",31.483527,74.327204
+EVAL-053,abbreviated,"H.No 182, St.25, Blk C, Walton Road, nr Packages Mall, Lhr",31.471491,74.35478
+EVAL-054,ambiguous,"House 154, Main Bazaar, near Masjid, Lahore",31.531934,74.365004
+EVAL-055,misspelled,"House 36, Block K, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484565,74.297669
+EVAL-056,missing_street,"House 115, Block A, Walled City, Lahore",31.576535,74.304065
+EVAL-057,complete,"House 159, Street 10, Block B, DHA Phase 6, near LUMS, Lahore",31.469609,74.409226
+EVAL-058,incomplete,"Block C, Johar Town, Lahore",31.467308,74.265778
+EVAL-059,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511032,74.342272
+EVAL-060,roman_urdu,"Makan No 23, Gali 26, Model Town Park ke kareeb, Model Town, Lahore",31.483746,74.327596
+EVAL-061,abbreviated,"H.No 29, St.18, Blk A, Walton Road, nr Packages Mall, Lhr",31.471795,74.354897
+EVAL-062,ambiguous,"House 84, Main Bazaar, near Masjid, Lahore",31.531708,74.365336
+EVAL-063,misspelled,"House 184, Block C, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484637,74.297697
+EVAL-064,missing_street,"House 236, Block H, Walled City, Lahore",31.576481,74.304118
+EVAL-065,complete,"House 223, Street 6, Block K, DHA Phase 6, near LUMS, Lahore",31.469511,74.409166
+EVAL-066,incomplete,"Block A, Johar Town, Lahore",31.46714,74.26595
+EVAL-067,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511048,74.342405
+EVAL-068,roman_urdu,"Makan No 108, Gali 5, Model Town Park ke kareeb, Model Town, Lahore",31.483736,74.3274
+EVAL-069,abbreviated,"H.No 70, St.5, Blk H, Walton Road, nr Packages Mall, Lhr",31.471357,74.354565
+EVAL-070,ambiguous,"House 74, Main Bazaar, near Masjid, Lahore",31.531889,74.365011
+EVAL-071,misspelled,"House 104, Block A, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484797,74.297941
+EVAL-072,missing_street,"House 22, Block B, Walled City, Lahore",31.576752,74.304008
+EVAL-073,complete,"House 142, Street 32, Block C, DHA Phase 6, near LUMS, Lahore",31.469516,74.408812
+EVAL-074,incomplete,"Block H, Johar Town, Lahore",31.467249,74.2658
+EVAL-075,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511281,74.342728
+EVAL-076,roman_urdu,"Makan No 149, Gali 19, Model Town Park ke kareeb, Model Town, Lahore",31.483712,74.327162
+EVAL-077,abbreviated,"H.No 181, St.5, Blk B, Walton Road, nr Packages Mall, Lhr",31.471667,74.354503
+EVAL-078,ambiguous,"House 42, Main Bazaar, near Masjid, Lahore",31.53176,74.365433
+EVAL-079,misspelled,"House 108, Block H, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484917,74.298052
+EVAL-080,missing_street,"House 166, Block K, Walled City, Lahore",31.576742,74.303659
+EVAL-081,complete,"House 116, Street 8, Block A, DHA Phase 6, near LUMS, Lahore",31.469865,74.409148
+EVAL-082,incomplete,"Block B, Johar Town, Lahore",31.467315,74.265953
+EVAL-083,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511252,74.342456
+EVAL-084,roman_urdu,"Makan No 240, Gali 30, Model Town Park ke kareeb, Model Town, Lahore",31.483463,74.327476
+EVAL-085,abbreviated,"H.No 67, St.9, Blk K, Walton Road, nr Packages Mall, Lhr",31.471577,74.354574
+EVAL-086,ambiguous,"House 239, Main Bazaar, near Masjid, Lahore",31.531923,74.365358
+EVAL-087,misspelled,"House 90, Block B, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484483,74.297947
+EVAL-088,missing_street,"House 230, Block C, Walled City, Lahore",31.576762,74.303805
+EVAL-089,complete,"House 39, Street 10, Block H, DHA Phase 6, near LUMS, Lahore",31.46991,74.408833
+EVAL-090,incomplete,"Block K, Johar Town, Lahore",31.467127,74.265708
+EVAL-091,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.510978,74.342337
+EVAL-092,roman_urdu,"Makan No 200, Gali 14, Model Town Park ke kareeb, Model Town, Lahore",31.483546,74.32749
+EVAL-093,abbreviated,"H.No 184, St.30, Blk C, Walton Road, nr Packages Mall, Lhr",31.471509,74.354702
+EVAL-094,ambiguous,"House 123, Main Bazaar, near Masjid, Lahore",31.531976,74.364972
+EVAL-095,misspelled,"House 160, Block K, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484568,74.297775
+EVAL-096,missing_street,"House 2, Block A, Walled City, Lahore",31.576558,74.303675
+EVAL-097,complete,"House 24, Street 29, Block B, DHA Phase 6, near LUMS, Lahore",31.469712,74.408801
+EVAL-098,incomplete,"Block C, Johar Town, Lahore",31.467076,74.266112
+EVAL-099,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511372,74.342701
+EVAL-100,roman_urdu,"Makan No 157, Gali 22, Model Town Park ke kareeb, Model Town, Lahore",31.483651,74.32754
+EVAL-101,abbreviated,"H.No 206, St.19, Blk A, Walton Road, nr Packages Mall, Lhr",31.471739,74.354517
+EVAL-102,ambiguous,"House 208, Main Bazaar, near Masjid, Lahore",31.531807,74.365379
+EVAL-103,misspelled,"House 63, Block C, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484643,74.29797
+EVAL-104,missing_street,"House 42, Block H, Walled City, Lahore",31.57642,74.303889
+EVAL-105,complete,"House 126, Street 13, Block K, DHA Phase 6, near LUMS, Lahore",31.469566,74.408934
+EVAL-106,incomplete,"Block A, Johar Town, Lahore",31.467214,74.26584
+EVAL-107,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511098,74.342724
+EVAL-108,roman_urdu,"Makan No 115, Gali 19, Model Town Park ke kareeb, Model Town, Lahore",31.48349,74.327314
+EVAL-109,abbreviated,"H.No 51, St.28, Blk H, Walton Road, nr Packages Mall, Lhr",31.471774,74.354776
+EVAL-110,ambiguous,"House 19, Main Bazaar, near Masjid, Lahore",31.531816,74.365266
+EVAL-111,misspelled,"House 149, Block A, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484817,74.297751
+EVAL-112,missing_street,"House 238, Block B, Walled City, Lahore",31.57678,74.303716
+EVAL-113,complete,"House 145, Street 3, Block C, DHA Phase 6, near LUMS, Lahore",31.469498,74.409113
+EVAL-114,incomplete,"Block H, Johar Town, Lahore",31.467518,74.265719
+EVAL-115,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.51135,74.342547
+EVAL-116,roman_urdu,"Makan No 23, Gali 9, Model Town Park ke kareeb, Model Town, Lahore",31.483648,74.327623
+EVAL-117,abbreviated,"H.No 130, St.21, Blk B, Walton Road, nr Packages Mall, Lhr",31.471645,74.354498
+EVAL-118,ambiguous,"House 2, Main Bazaar, near Masjid, Lahore",31.531636,74.365232
+EVAL-119,misspelled,"House 182, Block H, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484683,74.297911
+EVAL-120,missing_street,"House 59, Block K, Walled City, Lahore",31.57675,74.303896
+EVAL-121,complete,"House 196, Street 4, Block A, DHA Phase 6, near LUMS, Lahore",31.469916,74.40881
+EVAL-122,incomplete,"Block B, Johar Town, Lahore",31.467094,74.265979
+EVAL-123,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511337,74.342586
+EVAL-124,roman_urdu,"Makan No 158, Gali 10, Model Town Park ke kareeb, Model Town, Lahore",31.483699,74.327531
+EVAL-125,abbreviated,"H.No 78, St.6, Blk K, Walton Road, nr Packages Mall, Lhr",31.471532,74.354607
+EVAL-126,ambiguous,"House 139, Main Bazaar, near Masjid, Lahore",31.531624,74.365418
+EVAL-127,misspelled,"House 44, Block B, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484642,74.298015
+EVAL-128,missing_street,"House 153, Block C, Walled City, Lahore",31.576818,74.30404
+EVAL-129,complete,"House 2, Street 25, Block H, DHA Phase 6, near LUMS, Lahore",31.469638,74.409243
+EVAL-130,incomplete,"Block K, Johar Town, Lahore",31.467526,74.265709
+EVAL-131,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511269,74.342311
+EVAL-132,roman_urdu,"Makan No 24, Gali 16, Model Town Park ke kareeb, Model Town, Lahore",31.483593,74.327156
+EVAL-133,abbreviated,"H.No 242, St.16, Blk C, Walton Road, nr Packages Mall, Lhr",31.471763,74.354598
+EVAL-134,ambiguous,"House 129, Main Bazaar, near Masjid, Lahore",31.531771,74.365101
+EVAL-135,misspelled,"House 98, Block K, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484841,74.297705
+EVAL-136,missing_street,"House 194, Block A, Walled City, Lahore",31.57679,74.303792
+EVAL-137,complete,"House 6, Street 23, Block B, DHA Phase 6, near LUMS, Lahore",31.469503,74.40925
+EVAL-138,incomplete,"Block C, Johar Town, Lahore",31.467375,74.265695
+EVAL-139,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.510964,74.34237
+EVAL-140,roman_urdu,"Makan No 4, Gali 31, Model Town Park ke kareeb, Model Town, Lahore",31.483638,74.327249
+EVAL-141,abbreviated,"H.No 2, St.1, Blk A, Walton Road, nr Packages Mall, Lhr",31.471678,74.354468
+EVAL-142,ambiguous,"House 245, Main Bazaar, near Masjid, Lahore",31.531576,74.365253
+EVAL-143,misspelled,"House 61, Block C, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484569,74.298075
+EVAL-144,missing_street,"House 30, Block H, Walled City, Lahore",31.57675,74.304114
+EVAL-145,complete,"House 112, Street 2, Block K, DHA Phase 6, near LUMS, Lahore",31.469799,74.409169
+EVAL-146,incomplete,"Block A, Johar Town, Lahore",31.467151,74.265712
+EVAL-147,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511323,74.342565
+EVAL-148,roman_urdu,"Makan No 14, Gali 7, Model Town Park ke kareeb, Model Town, Lahore",31.483328,74.327517
+EVAL-149,abbreviated,"H.No 131, St.34, Blk H, Walton Road, nr Packages Mall, Lhr",31.471485,74.354805
+EVAL-150,ambiguous,"House 18, Main Bazaar, near Masjid, Lahore",31.531856,74.364977
+EVAL-151,misspelled,"House 115, Block A, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484471,74.298092
+EVAL-152,missing_street,"House 192, Block B, Walled City, Lahore",31.576437,74.303696
+EVAL-153,complete,"House 136, Street 27, Block C, DHA Phase 6, near LUMS, Lahore",31.46994,74.408979
+EVAL-154,incomplete,"Block H, Johar Town, Lahore",31.467368,74.265936
+EVAL-155,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511423,74.342401
+EVAL-156,roman_urdu,"Makan No 111, Gali 32, Model Town Park ke kareeb, Model Town, Lahore",31.4836,74.327475
+EVAL-157,abbreviated,"H.No 173, St.14, Blk B, Walton Road, nr Packages Mall, Lhr",31.471424,74.354704
+EVAL-158,ambiguous,"House 243, Main Bazaar, near Masjid, Lahore",31.531787,74.36501
+EVAL-159,misspelled,"House 154, Block H, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484589,74.297802
+EVAL-160,missing_street,"House 242, Block K, Walled City, Lahore",31.576655,74.303967
+EVAL-161,complete,"House 237, Street 21, Block A, DHA Phase 6, near LUMS, Lahore",31.469654,74.408859
+EVAL-162,incomplete,"Block B, Johar Town, Lahore",31.467209,74.265668
+EVAL-163,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511187,74.342363
+EVAL-164,roman_urdu,"Makan No 137, Gali 23, Model Town Park ke kareeb, Model Town, Lahore",31.483533,74.327501
+EVAL-165,abbreviated,"H.No 62, St.27, Blk K, Walton Road, nr Packages Mall, Lhr",31.471676,74.354608
+EVAL-166,ambiguous,"House 132, Main Bazaar, near Masjid, Lahore",31.531825,74.365166
+EVAL-167,misspelled,"House 202, Block B, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.48463,74.297906
+EVAL-168,missing_street,"House 212, Block C, Walled City, Lahore",31.576793,74.304111
+EVAL-169,complete,"House 62, Street 11, Block H, DHA Phase 6, near LUMS, Lahore",31.46971,74.40915
+EVAL-170,incomplete,"Block K, Johar Town, Lahore",31.467469,74.265897
+EVAL-171,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.510986,74.342671
+EVAL-172,roman_urdu,"Makan No 122, Gali 6, Model Town Park ke kareeb, Model Town, Lahore",31.48339,74.327317
+EVAL-173,abbreviated,"H.No 225, St.1, Blk C, Walton Road, nr Packages Mall, Lhr",31.471507,74.354821
+EVAL-174,ambiguous,"House 104, Main Bazaar, near Masjid, Lahore",31.531964,74.365378
+EVAL-175,misspelled,"House 167, Block K, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484527,74.29795
+EVAL-176,missing_street,"House 20, Block A, Walled City, Lahore",31.576532,74.304129
+EVAL-177,complete,"House 192, Street 24, Block B, DHA Phase 6, near LUMS, Lahore",31.469836,74.408905
+EVAL-178,incomplete,"Block C, Johar Town, Lahore",31.467403,74.265844
+EVAL-179,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.510955,74.342355
+EVAL-180,roman_urdu,"Makan No 105, Gali 29, Model Town Park ke kareeb, Model Town, Lahore",31.483332,74.327233
+EVAL-181,abbreviated,"H.No 50, St.29, Blk A, Walton Road, nr Packages Mall, Lhr",31.471845,74.354728
+EVAL-182,ambiguous,"House 126, Main Bazaar, near Masjid, Lahore",31.532045,74.365021
+EVAL-183,misspelled,"House 209, Block C, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484646,74.29769
+EVAL-184,missing_street,"House 229, Block H, Walled City, Lahore",31.576567,74.303885
+EVAL-185,complete,"House 235, Street 2, Block K, DHA Phase 6, near LUMS, Lahore",31.46954,74.409204
+EVAL-186,incomplete,"Block A, Johar Town, Lahore",31.467166,74.265796
+EVAL-187,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511243,74.342497
+EVAL-188,roman_urdu,"Makan No 213, Gali 22, Model Town Park ke kareeb, Model Town, Lahore",31.483372,74.327572
+EVAL-189,abbreviated,"H.No 198, St.26, Blk H, Walton Road, nr Packages Mall, Lhr",31.471675,74.354785
+EVAL-190,ambiguous,"House 186, Main Bazaar, near Masjid, Lahore",31.531579,74.365133
+EVAL-191,misspelled,"House 83, Block A, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484619,74.298072
+EVAL-192,missing_street,"House 93, Block B, Walled City, Lahore",31.576734,74.304076
+EVAL-193,complete,"House 30, Street 29, Block C, DHA Phase 6, near LUMS, Lahore",31.469905,74.409044
+EVAL-194,incomplete,"Block H, Johar Town, Lahore",31.46722,74.265899
+EVAL-195,landmark_dependent,"Near Liberty Market, Gulberg, Lahore",31.511002,74.342449
+EVAL-196,roman_urdu,"Makan No 3, Gali 12, Model Town Park ke kareeb, Model Town, Lahore",31.483565,74.327239
+EVAL-197,abbreviated,"H.No 152, St.32, Blk B, Walton Road, nr Packages Mall, Lhr",31.471446,74.354462
+EVAL-198,ambiguous,"House 36, Main Bazaar, near Masjid, Lahore",31.531774,74.365104
+EVAL-199,misspelled,"House 43, Block H, Allama Iqbal Town, near Jinnah Hospital, Lahore",31.484454,74.297789
+EVAL-200,missing_street,"House 200, Block K, Walled City, Lahore",31.576667,74.304141
