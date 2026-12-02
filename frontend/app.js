@@ -19,6 +19,7 @@ const VIEW_TITLES = {
   routing: "Route Engine",
   addresses: "Address Intelligence",
   models: "ML & Forecasting (Day 2)",
+  vrp: "VRP & Dispatch Optimization (Day 3)",
 };
 
 let routeMap = null;
@@ -60,7 +61,7 @@ document.querySelectorAll(".nav-item").forEach((btn) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-  const keys = { "1": "overview", "2": "maps", "3": "routing", "4": "addresses", "5": "models" };
+  const keys = { "1": "overview", "2": "maps", "3": "routing", "4": "addresses", "5": "models", "6": "vrp" };
   if (keys[e.key]) switchView(keys[e.key]);
 });
 
@@ -471,3 +472,93 @@ populateHubSelects();
 loadHealth();
 loadOverview();
 loadBenchmarkAndDay2();
+loadDay3VRP();
+
+async function loadDay3VRP() {
+  try {
+    const res = await fetch("/analytics/day3").then((r) => r.json());
+    const d3 = res.data;
+    document.getElementById("vrp-km-save").textContent = `-${d3.km_reduction_vs_rider_baseline_pct}%`;
+    document.getElementById("vrp-target-note").textContent = d3.target_15pct_achieved
+      ? "Target >= 15%: ACHIEVED"
+      : "Target >= 15%: Not met";
+    document.getElementById("vrp-stops").textContent = d3.total_stops_after_cod_gate;
+    document.getElementById("vrp-cod-held").textContent =
+      `Held high-risk COD: ${d3.held_unconfirmed_cod_orders.length}`;
+    document.getElementById("vrp-pdp").textContent = d3.pdp_pairs_count;
+    document.getElementById("vrp-stability").textContent = `${d3.rolling_horizon.mean_stability_pct}%`;
+
+    document.querySelector("#vrp-cmp-table tbody").innerHTML = d3.baseline_vs_ortools
+      .map(
+        (r) => `<tr>
+          <td>${r.solver}</td>
+          <td class="num">${r.total_km}</td>
+          <td class="num">${r.total_time_min}</td>
+          <td class="num">${r.on_time_pct}%</td>
+          <td class="num">${r.workload_gini}</td>
+        </tr>`
+      )
+      .join("");
+
+    document.querySelector("#vrp-tf-table tbody").innerHTML = d3.fairness_tradeoff
+      .map(
+        (t) => `<tr>
+          <td>${t.regime}</td>
+          <td class="num">${t.total_km}</td>
+          <td class="num">${t.on_time_pct}%</td>
+          <td class="num">${t.workload_gini}</td>
+          <td class="num">${t.max_min_span_km}</td>
+        </tr>`
+      )
+      .join("");
+
+    const c = chartGridColors();
+    renderChart("chart-vrp-cmp", {
+      type: "bar",
+      data: {
+        labels: d3.baseline_vs_ortools.map((r) => r.solver),
+        datasets: [{
+          label: "Total km",
+          data: d3.baseline_vs_ortools.map((r) => r.total_km),
+          backgroundColor: d3.baseline_vs_ortools.map((r) =>
+            r.solver.includes("GLS") ? "#1e6b43" : (r.solver.includes("Rider") ? "#c8431d" : "#5a5e58")
+          ),
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: c.tick }, grid: { display: false } },
+          y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+        },
+      },
+    });
+
+    renderChart("chart-vrp-tradeoff", {
+      type: "bar",
+      data: {
+        labels: d3.fairness_tradeoff.map((t) => t.regime),
+        datasets: [
+          { label: "Total km", data: d3.fairness_tradeoff.map((t) => t.total_km), backgroundColor: "#181a18" },
+          {
+            label: "Gini (x100)",
+            data: d3.fairness_tradeoff.map((t) => Number((t.workload_gini * 100).toFixed(2))),
+            backgroundColor: "#c8431d",
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { ticks: { color: c.tick }, grid: { display: false } },
+          y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+        },
+      },
+    });
+  } catch {
+    // Day 3 metrics optional
+  }
+}

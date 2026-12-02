@@ -27,6 +27,7 @@
         <button class="nav-item" data-view="routing"><span class="kbd">3</span>Route Engine</button>
         <button class="nav-item" data-view="addresses"><span class="kbd">4</span>Address Intelligence</button>
         <button class="nav-item" data-view="models"><span class="kbd">5</span>ML &amp; Forecasting</button>
+        <button class="nav-item" data-view="vrp"><span class="kbd">6</span>VRP &amp; Dispatch OR</button>
       </nav>
 
       <div class="rail-footer">
@@ -357,6 +358,89 @@
                 <span class="panel-hint">Simulated across 25k orders/day</span>
               </div>
               <div class="prep-grid" id="prep-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: VRP & DISPATCH OR (DAY 3) -->
+        <section class="view" id="view-vrp">
+          <div class="kpi-strip">
+            <div class="kpi kpi-lit">
+              <div class="kpi-label">Distance Reduction (GLS)</div>
+              <div class="kpi-val mono" id="vrp-km-save">—</div>
+              <div class="kpi-note" id="vrp-target-note">Target &ge; 15%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Active Stops (COD Gated)</div>
+              <div class="kpi-val mono" id="vrp-stops">—</div>
+              <div class="kpi-note" id="vrp-cod-held">Held high-risk COD: —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Pickup-Delivery Pairs</div>
+              <div class="kpi-val mono" id="vrp-pdp">—</div>
+              <div class="kpi-note">25 kg bike limit · 30m break</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Rolling-Horizon Stability</div>
+              <div class="kpi-val mono" id="vrp-stability">—</div>
+              <div class="kpi-note">5-min ticks · in-flight locked</div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Baseline vs OR-Tools Distance (km)</h2>
+                <span class="panel-hint">Lower is better · 0 cap violations</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-vrp-cmp"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Trade-Off: Cost (km) vs Fairness (Gini &times;100)</h2>
+                <span class="panel-hint">Cost-First vs Balanced vs SLA vs Fairness</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-vrp-tradeoff"></canvas></div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Solver Benchmark Comparison</h2>
+                <span class="panel-hint">CVRP + VRPTW + PDP + Shifts</span>
+              </div>
+              <table class="data-table" id="vrp-cmp-table">
+                <thead>
+                  <tr>
+                    <th>Solver</th>
+                    <th class="num">Total km</th>
+                    <th class="num">Time (m)</th>
+                    <th class="num">On-Time %</th>
+                    <th class="num">Gini</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Fairness &amp; SLA Regime Trade-Off</h2>
+                <span class="panel-hint">Span = max - min rider km</span>
+              </div>
+              <table class="data-table" id="vrp-tf-table">
+                <thead>
+                  <tr>
+                    <th>Regime</th>
+                    <th class="num">Total km</th>
+                    <th class="num">On-Time %</th>
+                    <th class="num">Gini</th>
+                    <th class="num">Span (km)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
             </div>
           </div>
         </section>

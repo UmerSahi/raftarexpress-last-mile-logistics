@@ -141,3 +141,15 @@ def get_straight_vs_road_summary() -> AnalyticsSummaryResponse:
     if not path.exists():
         raise HTTPException(status_code=404, detail="Straight-vs-road summary not found.")
     return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))
+
+
+@router.get("/day3", response_model=AnalyticsSummaryResponse)
+def get_day3_vrp() -> AnalyticsSummaryResponse:
+    """Return Day 3 VRP optimization benchmarks, rolling horizon, and trade-offs."""
+    path = get_settings().reports_dir / "metrics" / "day3_vrp_evaluation.json"
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Day 3 VRP metrics not found. Run `python -m scripts.run_day3_vrp` first.",
+        )
+    return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))
