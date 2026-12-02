@@ -40,3 +40,6 @@ streamlit>=1.38.0
 pytest>=8.3.0
 ruff>=0.6.0
 mypy>=1.11.0
+
+# Operations Research (Day 3 VRP)
+ortools>=9.11.0

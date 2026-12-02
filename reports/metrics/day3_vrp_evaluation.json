@@ -1,0 +1,169 @@
+{
+  "instance_name": "Lahore-Gulberg-54stops-4riders-cod-gated",
+  "total_stops_after_cod_gate": 51,
+  "held_unconfirmed_cod_orders": [
+    "ORD-036",
+    "ORD-037",
+    "ORD-048"
+  ],
+  "pdp_pairs_count": 2,
+  "baseline_vs_ortools": [
+    {
+      "solver": "Rider-Chosen (FIFO)",
+      "total_km": 304.41,
+      "total_time_min": 944.0,
+      "on_time_pct": 100.0,
+      "tw_violations": 0,
+      "capacity_violations": 0,
+      "workload_gini": 0.1516,
+      "max_min_span_km": 58.7,
+      "unassigned_stops": 0
+    },
+    {
+      "solver": "Nearest Neighbour",
+      "total_km": 109.11,
+      "total_time_min": 425.0,
+      "on_time_pct": 100.0,
+      "tw_violations": 0,
+      "capacity_violations": 0,
+      "workload_gini": 0.4562,
+      "max_min_span_km": 44.99,
+      "unassigned_stops": 0
+    },
+    {
+      "solver": "Nearest Neighbour + 2-Opt",
+      "total_km": 95.45,
+      "total_time_min": 389.0,
+      "on_time_pct": 100.0,
+      "tw_violations": 0,
+      "capacity_violations": 0,
+      "workload_gini": 0.4141,
+      "max_min_span_km": 31.33,
+      "unassigned_stops": 0
+    },
+    {
+      "solver": "OR-Tools (GLS)",
+      "total_km": 84.39,
+      "total_time_min": 367.0,
+      "on_time_pct": 100.0,
+      "tw_violations": 0,
+      "capacity_violations": 0,
+      "workload_gini": 0.3274,
+      "max_min_span_km": 13.07,
+      "unassigned_stops": 0
+    },
+    {
+      "solver": "OR-Tools (Sim. Annealing)",
+      "total_km": 85.95,
+      "total_time_min": 369.0,
+      "on_time_pct": 98.04,
+      "tw_violations": 1,
+      "capacity_violations": 0,
+      "workload_gini": 0.3332,
+      "max_min_span_km": 14.3,
+      "unassigned_stops": 0
+    }
+  ],
+  "km_reduction_vs_rider_baseline_pct": 72.28,
+  "km_reduction_vs_nn_pct": 22.66,
+  "target_15pct_achieved": true,
+  "rolling_horizon": {
+    "directional_sector_counts": {
+      "sector_0": 12,
+      "sector_1": 7,
+      "sector_2": 15,
+      "sector_3": 14
+    },
+    "rolling_horizon_ticks": [
+      {
+        "tick": 0,
+        "minute": 0,
+        "active_orders": 32,
+        "locked_in_flight": 0,
+        "cancelled_order": null,
+        "total_km": 58.31,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 100.0
+      },
+      {
+        "tick": 1,
+        "minute": 5,
+        "active_orders": 35,
+        "locked_in_flight": 6,
+        "cancelled_order": 4,
+        "total_km": 64.14,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 48.39
+      },
+      {
+        "tick": 2,
+        "minute": 10,
+        "active_orders": 38,
+        "locked_in_flight": 9,
+        "cancelled_order": 33,
+        "total_km": 67.21,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 38.24
+      },
+      {
+        "tick": 3,
+        "minute": 15,
+        "active_orders": 41,
+        "locked_in_flight": 12,
+        "cancelled_order": 27,
+        "total_km": 73.97,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 51.35
+      },
+      {
+        "tick": 4,
+        "minute": 20,
+        "active_orders": 44,
+        "locked_in_flight": 15,
+        "cancelled_order": 23,
+        "total_km": 78.18,
+        "on_time_pct": 100.0,
+        "route_stability_pct": 47.5
+      }
+    ],
+    "mean_stability_pct": 46.37
+  },
+  "fairness_tradeoff": [
+    {
+      "regime": "Cost-First",
+      "total_km": 89.61,
+      "total_time_min": 378.0,
+      "on_time_pct": 98.04,
+      "tw_violations": 1,
+      "workload_gini": 0.3303,
+      "max_min_span_km": 14.4
+    },
+    {
+      "regime": "Balanced",
+      "total_km": 93.65,
+      "total_time_min": 388.0,
+      "on_time_pct": 100.0,
+      "tw_violations": 0,
+      "workload_gini": 0.0197,
+      "max_min_span_km": 2.42
+    },
+    {
+      "regime": "SLA-First (Express)",
+      "total_km": 93.02,
+      "total_time_min": 391.0,
+      "on_time_pct": 100.0,
+      "tw_violations": 0,
+      "workload_gini": 0.077,
+      "max_min_span_km": 9.43
+    },
+    {
+      "regime": "Fairness-First",
+      "total_km": 105.28,
+      "total_time_min": 416.0,
+      "on_time_pct": 100.0,
+      "tw_violations": 0,
+      "workload_gini": 0.0016,
+      "max_min_span_km": 0.21
+    }
+  ]
+}
