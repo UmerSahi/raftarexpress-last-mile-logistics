@@ -25,6 +25,7 @@ def solve_ortools_vrp(
     first_solution: str = "PATH_CHEAPEST_ARC",
     metaheuristic: str = "GUIDED_LOCAL_SEARCH",
     time_limit_s: int = 4,
+    time_limit_ms: int | None = None,
     tw_penalty_per_min: int = 80,
     global_span_coeff: int = 0,
     enforce_hard_tw: bool = False,
@@ -106,7 +107,10 @@ def solve_ortools_vrp(
     params.local_search_metaheuristic = METAHEURISTIC_MAP.get(
         metaheuristic, routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
     )
-    params.time_limit.seconds = time_limit_s
+    if time_limit_ms is not None:
+        params.time_limit.FromMilliseconds(time_limit_ms)
+    else:
+        params.time_limit.seconds = time_limit_s
 
     solution = routing.SolveWithParameters(params)
     if solution is None:

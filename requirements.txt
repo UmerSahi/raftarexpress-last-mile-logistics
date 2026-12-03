@@ -43,3 +43,8 @@ mypy>=1.11.0
 
 # Operations Research (Day 3 VRP)
 ortools>=9.11.0
+
+# Simulation & RL (Day 4)
+simpy>=4.1.0
+gymnasium>=1.0.0
+torch>=2.2.0

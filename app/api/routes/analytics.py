@@ -153,3 +153,15 @@ def get_day3_vrp() -> AnalyticsSummaryResponse:
             detail="Day 3 VRP metrics not found. Run `python -m scripts.run_day3_vrp` first.",
         )
     return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))
+
+
+@router.get("/day4", response_model=AnalyticsSummaryResponse)
+def get_day4_sim_rl() -> AnalyticsSummaryResponse:
+    """Return Day 4 Digital Twin 10-day policy benchmark & PPO RL evaluation."""
+    path = get_settings().reports_dir / "metrics" / "day4_sim_rl.json"
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Day 4 metrics not found. Run `python -m scripts.run_day4_sim_rl` first.",
+        )
+    return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))

@@ -20,6 +20,8 @@ const VIEW_TITLES = {
   addresses: "Address Intelligence",
   models: "ML & Forecasting (Day 2)",
   vrp: "VRP & Dispatch Optimization (Day 3)",
+  simrl: "Digital Twin & RL Dispatch (Day 4)",
+  agents: "UrduLish Agent & Ops Copilot (Day 4)",
 };
 
 let routeMap = null;
@@ -61,7 +63,7 @@ document.querySelectorAll(".nav-item").forEach((btn) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-  const keys = { "1": "overview", "2": "maps", "3": "routing", "4": "addresses", "5": "models", "6": "vrp" };
+  const keys = { "1": "overview", "2": "maps", "3": "routing", "4": "addresses", "5": "models", "6": "vrp", "7": "simrl", "8": "agents" };
   if (keys[e.key]) switchView(keys[e.key]);
 });
 
@@ -473,6 +475,8 @@ loadHealth();
 loadOverview();
 loadBenchmarkAndDay2();
 loadDay3VRP();
+loadDay4SimRL();
+initAgentsUI();
 
 async function loadDay3VRP() {
   try {
@@ -561,4 +565,158 @@ async function loadDay3VRP() {
   } catch {
     // Day 3 metrics optional
   }
+}
+
+
+async function loadDay4SimRL() {
+  try {
+    const res = await fetch("/analytics/day4").then((r) => r.json());
+    const d4 = res.data;
+    const val = d4.digital_twin_validation || {};
+    document.getElementById("d4-cal-delta").textContent =
+      val.calibration_diff_min != null ? `${val.calibration_diff_min} min` : "—";
+    document.getElementById("d4-cal-note").textContent =
+      `Sim ${val.simulated_greedy_mean_min ?? "—"}m vs Hist ${val.historical_mean_delivery_min ?? "—"}m`;
+
+    const pols = d4.policy_benchmark_10d || [];
+    const bestPol = [...pols].sort((a, b) => b.mean_on_time_pct - a.mean_on_time_pct)[0];
+    if (bestPol) {
+      document.getElementById("d4-best-pol").textContent = bestPol.policy;
+      document.getElementById("d4-best-ontime").textContent =
+        `On-Time: ${bestPol.mean_on_time_pct}% · ${bestPol.mean_km_per_order} km/ord`;
+    }
+
+    const rl = d4.rl_repositioning || {};
+    const rlCmp = rl.comparison || [];
+    const ppo = rlCmp.find((x) => x.policy.includes("PPO")) || {};
+    const stat = rlCmp.find((x) => x.policy.includes("Static")) || {};
+    document.getElementById("d4-ppo-rew").textContent = ppo.mean_episode_reward ?? "—";
+    document.getElementById("d4-ppo-unmet").textContent = `Unmet backlog: ${ppo.mean_unmet_orders ?? "—"}`;
+    document.getElementById("d4-static-rew").textContent = stat.mean_episode_reward ?? "—";
+
+    document.querySelector("#d4-pol-table tbody").innerHTML = pols
+      .map(
+        (r) => `<tr>
+          <td>${r.policy}</td>
+          <td class="num">${r.mean_on_time_pct}%</td>
+          <td class="num">${r.mean_delivery_min}</td>
+          <td class="num">${r.mean_km_per_order}</td>
+          <td class="num">${r.mean_cost_per_order_pkr}</td>
+        </tr>`
+      )
+      .join("");
+
+    document.querySelector("#d4-rl-table tbody").innerHTML = rlCmp
+      .map(
+        (r) => `<tr>
+          <td>${r.policy}</td>
+          <td class="num">${r.mean_episode_reward}</td>
+          <td class="num">${r.mean_orders_served}</td>
+          <td class="num">${r.mean_unmet_orders}</td>
+          <td class="num">${r.mean_deadhead_km}</td>
+        </tr>`
+      )
+      .join("");
+
+    const assess = rl.honest_assessment || {};
+    document.getElementById("d4-rl-notes").textContent =
+      `Where RL helped: ${assess.where_rl_helped || ""} | Where it didn't: ${assess.where_rl_did_not_help || ""}`;
+
+    const c = chartGridColors();
+    renderChart("chart-d4-policy", {
+      type: "bar",
+      data: {
+        labels: pols.map((p) => p.policy),
+        datasets: [
+          { label: "On-Time %", data: pols.map((p) => p.mean_on_time_pct), backgroundColor: "#1e6b43" },
+          { label: "Cost (PKR / 2)", data: pols.map((p) => Number((p.mean_cost_per_order_pkr / 2).toFixed(1))), backgroundColor: "#181a18" },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { ticks: { color: c.tick }, grid: { display: false } },
+          y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+        },
+      },
+    });
+
+    const curve = rl.training_reward_curve || [];
+    renderChart("chart-d4-rl", {
+      type: "line",
+      data: {
+        labels: curve.map((_, idx) => `Ep ${idx + 1}`),
+        datasets: [{
+          label: "Episode Reward",
+          data: curve,
+          borderColor: "#c8431d",
+          borderWidth: 2,
+          pointRadius: 1.5,
+          tension: 0.2,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: c.tick, maxTicksLimit: 9 }, grid: { display: false } },
+          y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+        },
+      },
+    });
+  } catch {
+    // Day 4 metrics optional
+  }
+}
+
+function initAgentsUI() {
+  async function sendCustomerMsg(msg) {
+    document.getElementById("cust-reply-box").textContent = "Calling grounded tools...";
+    const res = await fetch("/agents/customer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg }),
+    }).then((r) => r.json());
+    document.getElementById("cust-reply-box").textContent =
+      `Reply: ${res.reply}\n\nTool Used: ${res.tool_used}\nTool Output: ${JSON.stringify(res.tool_output, null, 2)}`;
+  }
+
+  async function sendOpsMsg(msg) {
+    document.getElementById("ops-reply-box").textContent = "Querying platform metrics...";
+    const res = await fetch("/agents/copilot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg }),
+    }).then((r) => r.json());
+    document.getElementById("ops-reply-box").textContent = res.answer;
+  }
+
+  document.getElementById("cust-send-btn").addEventListener("click", () => {
+    sendCustomerMsg(document.getElementById("cust-msg-input").value);
+  });
+  document.querySelectorAll(".cust-chip").forEach((ch) => {
+    ch.addEventListener("click", () => {
+      document.getElementById("cust-msg-input").value = ch.dataset.msg;
+      sendCustomerMsg(ch.dataset.msg);
+    });
+  });
+
+  document.getElementById("ops-send-btn").addEventListener("click", () => {
+    sendOpsMsg(document.getElementById("ops-msg-input").value);
+  });
+  document.querySelectorAll(".ops-chip").forEach((ch) => {
+    ch.addEventListener("click", () => {
+      document.getElementById("ops-msg-input").value = ch.dataset.msg;
+      sendOpsMsg(ch.dataset.msg);
+    });
+  });
+
+  fetch("/agents/daily-summary")
+    .then((r) => r.json())
+    .then((d) => {
+      document.getElementById("ops-reply-box").textContent = d.summary;
+    })
+    .catch(() => {});
 }

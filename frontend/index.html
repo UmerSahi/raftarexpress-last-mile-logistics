@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/static/styles.css?v=20261202" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261203" />
 </head>
 <body>
   <div class="shell">
@@ -28,6 +28,8 @@
         <button class="nav-item" data-view="addresses"><span class="kbd">4</span>Address Intelligence</button>
         <button class="nav-item" data-view="models"><span class="kbd">5</span>ML &amp; Forecasting</button>
         <button class="nav-item" data-view="vrp"><span class="kbd">6</span>VRP &amp; Dispatch OR</button>
+        <button class="nav-item" data-view="simrl"><span class="kbd">7</span>Sim &amp; RL Dispatch</button>
+        <button class="nav-item" data-view="agents"><span class="kbd">8</span>AI Agents &amp; Copilot</button>
       </nav>
 
       <div class="rail-footer">
@@ -444,12 +446,138 @@
             </div>
           </div>
         </section>
+
+        <!-- VIEW 7: DIGITAL TWIN & RL REPOSITIONING (DAY 4) -->
+        <section class="view" id="view-simrl">
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">Sim Calibration Delta</div>
+              <div class="kpi-val mono" id="d4-cal-delta">—</div>
+              <div class="kpi-note" id="d4-cal-note">Sim vs 60d Historical</div>
+            </div>
+            <div class="kpi kpi-lit">
+              <div class="kpi-label">Best 10-Day Policy</div>
+              <div class="kpi-val mono" id="d4-best-pol">—</div>
+              <div class="kpi-note" id="d4-best-ontime">On-Time: —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">PPO RL Mean Reward</div>
+              <div class="kpi-val mono" id="d4-ppo-rew">—</div>
+              <div class="kpi-note" id="d4-ppo-unmet">Unmet backlog: —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Static Baseline Reward</div>
+              <div class="kpi-val mono" id="d4-static-rew">—</div>
+              <div class="kpi-note">No repositioning</div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>10-Day Digital Twin Policy Comparison</h2>
+                <span class="panel-hint">On-Time % &amp; Cost/Order (PKR)</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-d4-policy"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>PPO RL Training Reward Curve (45 Epochs)</h2>
+                <span class="panel-hint">Gymnasium LahoreRepositionEnv</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-d4-rl"></canvas></div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>10-Day SimPy Policy Benchmark</h2>
+                <span class="panel-hint">Same 10 simulated days</span>
+              </div>
+              <table class="data-table" id="d4-pol-table">
+                <thead>
+                  <tr>
+                    <th>Policy</th>
+                    <th class="num">On-Time %</th>
+                    <th class="num">Mean (m)</th>
+                    <th class="num">km/Ord</th>
+                    <th class="num">Cost (PKR)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>RL Repositioning vs Baselines</h2>
+                <span class="panel-hint">Honest assessment</span>
+              </div>
+              <table class="data-table" id="d4-rl-table">
+                <thead>
+                  <tr>
+                    <th>Policy</th>
+                    <th class="num">Reward</th>
+                    <th class="num">Served</th>
+                    <th class="num">Unmet</th>
+                    <th class="num">Deadhead km</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p id="d4-rl-notes" style="font-size: 12px; color: var(--ink-muted); margin-top: 10px;"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: URDULISH AGENT & OPS COPILOT (DAY 4) -->
+        <section class="view" id="view-agents">
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>UrduLish Customer Delivery Agent</h2>
+                <span class="panel-hint">Tool-grounded · Never invents ETAs</span>
+              </div>
+              <div class="addr-form">
+                <input id="cust-msg-input" type="text" value="Mera order ORD-1001 kahan pohancha hai?" />
+                <button class="btn-primary" id="cust-send-btn" type="button">Send</button>
+              </div>
+              <div class="addr-presets">
+                <button class="chip cust-chip" data-msg="Mera order ORD-1001 kahan pohancha hai?">Check ORD-1001</button>
+                <button class="chip cust-chip" data-msg="ORD-1003 ko shaam ke liye reschedule kar dein">Reschedule</button>
+                <button class="chip cust-chip" data-msg="ORD-1001 ka COD confirm hai">Confirm COD</button>
+                <button class="chip cust-chip" data-msg="ORD-1003 bohot late hai, complaint darj karein">Complaint</button>
+                <button class="chip cust-chip" data-msg="ORD-9999 ka status kya hai?">Unknown ID Test</button>
+              </div>
+              <pre class="code-box" id="cust-reply-box">Ask in UrduLish or English to test grounded tools.</pre>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Operations Copilot &amp; Daily Brief</h2>
+                <span class="panel-hint">Queries real platform metrics</span>
+              </div>
+              <div class="addr-form">
+                <input id="ops-msg-input" type="text" value="Aaj DHA hub mein late deliveries kyun barh gayi?" />
+                <button class="btn-primary" id="ops-send-btn" type="button">Ask Copilot</button>
+              </div>
+              <div class="addr-presets">
+                <button class="chip ops-chip" data-msg="Aaj DHA hub mein late deliveries kyun barh gayi?">DHA Late Rate?</button>
+                <button class="chip ops-chip" data-msg="COD refusal rate kaisa hai?">COD Refusals?</button>
+                <button class="chip ops-chip" data-msg="OR-Tools VRP ne kitne km bachaye?">VRP Savings?</button>
+                <button class="chip ops-chip" data-msg="Daily operations summary do">Daily Brief</button>
+              </div>
+              <pre class="code-box" id="ops-reply-box">Loading automatic daily summary...</pre>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="/static/app.js?v=20261202"></script>
+  <script src="/static/app.js?v=20261203"></script>
 </body>
 </html>

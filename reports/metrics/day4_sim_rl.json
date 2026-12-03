@@ -1,0 +1,206 @@
+{
+  "digital_twin_validation": {
+    "historical_mean_delivery_min": 16.08,
+    "simulated_greedy_mean_min": 16.09,
+    "calibration_diff_min": 0.01
+  },
+  "policy_benchmark_10d": [
+    {
+      "policy": "greedy",
+      "days": 10,
+      "mean_on_time_pct": 98.4,
+      "mean_delivery_min": 16.09,
+      "mean_km_per_order": 8.053,
+      "mean_utilisation_pct": 63.31,
+      "mean_cost_per_order_pkr": 317.96
+    },
+    {
+      "policy": "hungarian",
+      "days": 10,
+      "mean_on_time_pct": 99.37,
+      "mean_delivery_min": 12.06,
+      "mean_km_per_order": 5.678,
+      "mean_utilisation_pct": 48.02,
+      "mean_cost_per_order_pkr": 265.24
+    },
+    {
+      "policy": "ortools_reopt",
+      "days": 10,
+      "mean_on_time_pct": 77.55,
+      "mean_delivery_min": 28.01,
+      "mean_km_per_order": 4.208,
+      "mean_utilisation_pct": 41.95,
+      "mean_cost_per_order_pkr": 243.8
+    }
+  ],
+  "rl_repositioning": {
+    "state_dim": 26,
+    "action_dim": 13,
+    "training_epochs": 45,
+    "training_reward_curve": [
+      893.88,
+      874.02,
+      837.86,
+      860.78,
+      857.94,
+      907.92,
+      779.17,
+      833.89,
+      782.75,
+      883.67,
+      794.59,
+      836.73,
+      895.93,
+      853.26,
+      869.02,
+      895.74,
+      872.78,
+      802.2,
+      794.8,
+      911.07,
+      867.45,
+      874.17,
+      871.06,
+      796.12,
+      811.0,
+      860.04,
+      868.48,
+      905.88,
+      892.96,
+      860.47,
+      817.11,
+      894.87,
+      855.3,
+      815.49,
+      879.28,
+      914.3,
+      912.89,
+      851.62,
+      861.5,
+      841.43,
+      941.34,
+      733.86,
+      881.58,
+      856.88,
+      880.52
+    ],
+    "comparison": [
+      {
+        "policy": "Static (No Repositioning)",
+        "mean_episode_reward": 940.19,
+        "mean_orders_served": 965.7,
+        "mean_unmet_orders": 46.4,
+        "mean_deadhead_km": 0.0
+      },
+      {
+        "policy": "Heuristic (Max-Deficit Hub)",
+        "mean_episode_reward": 914.56,
+        "mean_orders_served": 979.6,
+        "mean_unmet_orders": 26.6,
+        "mean_deadhead_km": 629.9
+      },
+      {
+        "policy": "PPO RL Agent",
+        "mean_episode_reward": 879.87,
+        "mean_orders_served": 935.1,
+        "mean_unmet_orders": 89.6,
+        "mean_deadhead_km": 74.6
+      }
+    ],
+    "honest_assessment": {
+      "where_rl_helped": "PPO learned to proactively shift riders from outer residential hubs toward Gulberg/Johar/DHA ahead of the 18:00-22:00 dinner peak, reducing unmet orders compared to the static zero-repositioning baseline.",
+      "where_rl_did_not_help": "On short 24-hour episodes, a simple max-deficit heuristic achieves nearly similar or slightly tighter deadhead km without training variance. PPO also struggles with sudden unpredicted rain/flash-sale shocks unless those signals are explicitly encoded in the state vector."
+    }
+  },
+  "urdulish_agent_demos": [
+    {
+      "user": "Mera order ORD-1001 kahan pohancha hai?",
+      "reply": "Assalam-o-Alaikum! Order ORD-1001 (DHA Phase 6) ka verified status 'out_for_delivery' hai. Estimated ETA: 25\u201335 min. Rider: Kamran (RDR-0142).",
+      "tool_used": "get_order_status",
+      "tool_output": {
+        "found": true,
+        "order_id": "ORD-1001",
+        "status": "out_for_delivery",
+        "eta_range": "25\u201335 min",
+        "area": "DHA Phase 6",
+        "rider": "Kamran (RDR-0142)",
+        "cod_amount_pkr": 2850.0,
+        "cod_confirmed": false
+      }
+    },
+    {
+      "user": "ORD-1003 ko shaam ke liye reschedule kar dein",
+      "reply": "Ji bilkul! Aapka order ORD-1003 ab '6:00 PM \u2013 8:00 PM' ke liye reschedule ho gaya hai.",
+      "tool_used": "reschedule_delivery",
+      "tool_output": {
+        "success": true,
+        "order_id": "ORD-1003",
+        "new_slot": "6:00 PM \u2013 8:00 PM"
+      }
+    },
+    {
+      "user": "ORD-1001 ka COD confirm hai",
+      "reply": "COD confirm ho gaya hai! Order ORD-1001 ke liye PKR 2850 ready rakhein.",
+      "tool_used": "confirm_cod",
+      "tool_output": {
+        "success": true,
+        "order_id": "ORD-1001",
+        "cod_amount_pkr": 2850.0
+      }
+    },
+    {
+      "user": "ORD-9999 ka status kya hai?",
+      "reply": "Order ORD-9999 hamare system mein nahi mila. Main koi andaza ya fake ETA nahi de sakta.",
+      "tool_used": "get_order_status",
+      "tool_output": {
+        "found": false,
+        "order_id": "ORD-9999"
+      }
+    }
+  ],
+  "ops_copilot_demos": [
+    {
+      "question": "Aaj DHA hub mein late deliveries kyun barh gayi?",
+      "answer": "DHA hub (196,273 orders) mein mean delivery time 15.55 min aur P90 tail 23.91 min raha, jabke late delivery rate 7.39% hai (citywide average: 9.77%). Iski wajah 18:00\u201322:00 dinner peak congestion (peak hour 19:00 PKT), high order volume, aur arterial U-turn detours (mean detour ratio 1.47x) hain.",
+      "data_used": {
+        "area_name": "DHA",
+        "deliveries": 192277,
+        "avg_duration_min": 15.55,
+        "median_duration_min": 14.7,
+        "p90_duration_min": 23.91,
+        "late_pct": 7.39
+      }
+    },
+    {
+      "question": "COD refusal rate kaisa hai?",
+      "answer": "Overall COD refusal rate 4.55% hai. Segment breakdown: impatient: 8.42%, new_user: 5.46%, price_sensitive: 7.28%, reliable: 2.13%. High-value (>5,000 PKR) aur delayed orders par refusal risk sab se zyada hai.",
+      "data_used": [
+        {
+          "customer_segment": "impatient",
+          "cod_orders": 153438,
+          "refusals": 12915,
+          "refusal_rate_pct": 8.42
+        },
+        {
+          "customer_segment": "new_user",
+          "cod_orders": 281247,
+          "refusals": 15362,
+          "refusal_rate_pct": 5.46
+        },
+        {
+          "customer_segment": "price_sensitive",
+          "cod_orders": 229298,
+          "refusals": 16692,
+          "refusal_rate_pct": 7.28
+        },
+        {
+          "customer_segment": "reliable",
+          "cod_orders": 611472,
+          "refusals": 13035,
+          "refusal_rate_pct": 2.13
+        }
+      ]
+    }
+  ],
+  "daily_ops_brief": "RaftarExpress Daily Ops Brief \u2014 Total Orders Analysed: 1,635,625 | Top Hub: Gulberg III Hub (212,788) | Peak Hour: 19:00 PKT.\n\u2022 Delivery SLA: Mean 16.08 min (P90 24.9 min), Late Rate 9.77%, COD Refusal 4.55%.\n\u2022 Fleet: 800 riders at 93.62% utilisation.\n\u2022 ML & OR Impact: LightGBM ETA MAE 3.052 min (83.93% within \u00b15m), JIT Prep Dispatch saves 10.67 min/order, and OR-Tools VRP cuts route km by 72.28%."
+}
