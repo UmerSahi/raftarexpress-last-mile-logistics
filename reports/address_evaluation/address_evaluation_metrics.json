@@ -4,20 +4,20 @@
   "unresolved_count": 25,
   "successful_geocoding_pct": 87.5,
   "unresolved_pct": 12.5,
-  "within_100m_accuracy_pct": 55.0,
+  "within_100m_accuracy_pct": 52.5,
   "within_250m_accuracy_pct": 62.5,
-  "conditional_within_100m_pct": 62.86,
+  "conditional_within_100m_pct": 60.0,
   "conditional_within_250m_pct": 71.43,
-  "median_positional_error_m": 55.83,
-  "mean_positional_error_m": 304.5,
+  "median_positional_error_m": 61.44,
+  "mean_positional_error_m": 312.0,
   "by_category": [
     {
       "category": "abbreviated",
       "total": 25,
       "resolved": 25,
-      "within_100m_pct": 96.0,
+      "within_100m_pct": 100.0,
       "within_250m_pct": 100.0,
-      "median_error_m": 36.84,
+      "median_error_m": 43.26,
       "mean_confidence": 0.9
     },
     {
@@ -33,10 +33,10 @@
       "category": "complete",
       "total": 25,
       "resolved": 25,
-      "within_100m_pct": 48.0,
+      "within_100m_pct": 24.0,
       "within_250m_pct": 100.0,
-      "median_error_m": 101.67,
-      "mean_confidence": 0.94
+      "median_error_m": 117.16,
+      "mean_confidence": 0.74
     },
     {
       "category": "incomplete",
@@ -44,7 +44,7 @@
       "resolved": 25,
       "within_100m_pct": 0.0,
       "within_250m_pct": 0.0,
-      "median_error_m": 711.47,
+      "median_error_m": 731.26,
       "mean_confidence": 0.57
     },
     {
@@ -53,7 +53,7 @@
       "resolved": 25,
       "within_100m_pct": 100.0,
       "within_250m_pct": 100.0,
-      "median_error_m": 46.77,
+      "median_error_m": 39.18,
       "mean_confidence": 0.81
     },
     {
@@ -62,7 +62,7 @@
       "resolved": 25,
       "within_100m_pct": 0.0,
       "within_250m_pct": 0.0,
-      "median_error_m": 1172.96,
+      "median_error_m": 1179.42,
       "mean_confidence": 0.61
     },
     {
@@ -71,8 +71,8 @@
       "resolved": 25,
       "within_100m_pct": 96.0,
       "within_250m_pct": 100.0,
-      "median_error_m": 32.83,
-      "mean_confidence": 0.9
+      "median_error_m": 38.72,
+      "mean_confidence": 0.87
     },
     {
       "category": "roman_urdu",
@@ -80,8 +80,8 @@
       "resolved": 25,
       "within_100m_pct": 100.0,
       "within_250m_pct": 100.0,
-      "median_error_m": 17.48,
-      "mean_confidence": 0.44
+      "median_error_m": 30.74,
+      "mean_confidence": 0.87
     }
   ],
   "benchmark_disclosure": "Synthetic evaluation benchmark anchored to documented Lahore OSM/landmark coordinates with controlled offsets; not a real-world customer accuracy study."

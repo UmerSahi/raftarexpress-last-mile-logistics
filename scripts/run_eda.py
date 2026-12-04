@@ -94,7 +94,7 @@ def run_all_eda() -> dict[str, Any]:
 - **Insight**: Refusals rise sharply for delayed deliveries, high-ticket COD orders (>5,000 PKR), and `impatient`/`price_sensitive` segments during late evening hours.
 
 ## 4. Rider Utilisation & Supply-Demand
-- **Mean Rider Utilisation**: {rider_res['mean_utilisation_pct']}% (Active delivery hours / 8h shift)
+- **Mean Rider Utilisation**: {rider_res['mean_utilisation_pct']}% (Batched active hours / 10h shift; computed on current {demand_res['total_orders']:,}-order dataset)
 - **Mean Deliveries per Rider**: {rider_res['mean_deliveries_per_rider']} ({rider_res['mean_deliveries_per_shift']} per shift)
 - **Eligible H3 Hotspot Cells (n >= 30)**: {hotspot_res['eligible_cells']}
 - **Insight**: Rebalancing idle afternoon riders toward understaffed evening H3 cells can reduce peak-hour late deliveries without expanding total fleet headcount.

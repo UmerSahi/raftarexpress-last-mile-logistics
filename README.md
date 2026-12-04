@@ -1,6 +1,10 @@
 # RaftarExpress — AI Last-Mile Logistics & Geospatial Intelligence Platform
 
-A production-grade geospatial, address-intelligence, and last-mile logistics analytics platform built for **RaftarExpress** (Lahore, Punjab, Pakistan: 25,000 daily orders, 800 riders, 60-day historical window = 1.5M orders).
+[![CI](https://github.com/UmerSahi/raftarexpress-last-mile-logistics/actions/workflows/ci.yml/badge.svg)](https://github.com/UmerSahi/raftarexpress-last-mile-logistics/actions/workflows/ci.yml)
+
+**Live Deployment (Render + Supabase PostGIS)**: [Operations Console](https://raftarexpress-last-mile-logistics.onrender.com/) · [Swagger API Docs](https://raftarexpress-last-mile-logistics.onrender.com/docs)
+
+A production-grade geospatial, address-intelligence, ML forecasting, VRP optimization, Digital Twin simulation, and AI agent platform built for **RaftarExpress** (Lahore, Punjab, Pakistan: 25,000 daily orders, 800 riders, 60-day historical window).
 
 ---
 

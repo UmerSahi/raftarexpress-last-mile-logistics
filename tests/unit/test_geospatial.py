@@ -36,13 +36,16 @@ def test_haversine_distance() -> None:
     assert 6.5 < dist < 9.5
 
 
-def test_h3_conversion_and_aggregation() -> None:
+def test_h3_conversion_and_aggregation(tmp_path) -> None:
     cell = lat_lon_to_h3(31.5204, 74.3587, resolution=8)
     assert isinstance(cell, str) and len(cell) > 10
     clat, clon = h3_to_center(cell)
     assert 31.4 < clat < 31.6 and 74.2 < clon < 74.5
 
-    just = compare_h3_resolutions([(31.5204, 74.3587), (31.4697, 74.4090)])
+    just = compare_h3_resolutions(
+        [(31.5204, 74.3587), (31.4697, 74.4090)],
+        output_path=tmp_path / "h3_just.json",
+    )
     assert just["selected_resolution"] == 8
     assert len(just["candidates"]) == 3
 

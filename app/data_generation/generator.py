@@ -296,7 +296,7 @@ class SyntheticLogisticsGenerator:
             "total_cod_refusals": total_cod_refusals,
             "unique_h3_cells": len(unique_h3),
             "traffic_observations": len(traffic_df),
-            "output_dir": str(out),
+            "output_dir": out.relative_to(settings.base_dir).as_posix() if out.is_relative_to(settings.base_dir) else out.name,
         }
         (out / "generation_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         logger.info("Synthetic generation complete: %s", summary)

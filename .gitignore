@@ -23,10 +23,7 @@ data/synthetic/
 data/cache/
 *.osrm*
 
-# Reports & temporary artifacts (keep directory structure)
-reports/maps/*.html
-reports/figures/*.png
-reports/figures/*.html
+# Reports & temporary artifacts (keep generated maps and figures in repo)
 !reports/**/.gitkeep
 
 # OS & IDE

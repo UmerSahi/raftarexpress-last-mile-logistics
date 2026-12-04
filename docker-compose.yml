@@ -23,7 +23,7 @@ services:
       - "5000:5000"
     volumes:
       - ./data/osrm:/data
-    command: osrm-routed --algorithm mld /data/lahore-latest.osrm
+    command: osrm-routed --algorithm mld /data/pakistan-latest.osrm
     restart: unless-stopped
     profiles:
       - osrm

@@ -240,8 +240,8 @@ def extract_lahore_road_network(
             "origin-destination pairs in the drivable network are mutually reachable. "
             "Isolated/one-way dead-end fragments were documented rather than silently dropped."
         ),
-        "graphml_path": str(graphml_out),
-        "gpkg_path": str(gpkg_out),
+        "graphml_path": graphml_out.relative_to(settings.base_dir).as_posix() if graphml_out.is_relative_to(settings.base_dir) else graphml_out.name,
+        "gpkg_path": gpkg_out.relative_to(settings.base_dir).as_posix() if gpkg_out.is_relative_to(settings.base_dir) else gpkg_out.name,
     }
     report_out.parent.mkdir(parents=True, exist_ok=True)
     report_out.write_text(json.dumps(cleaning_report, indent=2), encoding="utf-8")

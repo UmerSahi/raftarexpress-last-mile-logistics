@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_804181a0b49f3cab1c08f62cafc3634a {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_804181a0b49f3cab1c08f62cafc3634a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_804181a0b49f3cab1c08f62cafc3634a = L.map(
+                "map_804181a0b49f3cab1c08f62cafc3634a",
+                {
+                    center: [31.5204, 74.3587],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e7bf4aa92941c83e789da07aad6c45fe = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e7bf4aa92941c83e789da07aad6c45fe.addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            var poly_line_59ae941c906d8b48926b8ce845df4d27 = L.polyline(
+                [[31.445208, 74.418495], [31.536558, 74.27793]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_59ae941c906d8b48926b8ce845df4d27.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.53 | Straight: 16.758 km | Road: 42.465 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_57f003274ff721b97054ee2e37d42513 = L.polyline(
+                [[31.427434, 74.340344], [31.432128, 74.361724]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_57f003274ff721b97054ee2e37d42513.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.48 | Straight: 2.095 km | Road: 5.199 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_785938bb0e1e1d4443bea93b6ca5d096 = L.polyline(
+                [[31.54903, 74.395953], [31.568179, 74.398937]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_785938bb0e1e1d4443bea93b6ca5d096.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.44 | Straight: 2.148 km | Road: 5.242 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0808d842bc1b63809d2841035922ee1d = L.polyline(
+                [[31.502287, 74.282983], [31.493261, 74.268258]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_0808d842bc1b63809d2841035922ee1d.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.33 | Straight: 1.719 km | Road: 4.014 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2eaf0044d988d6d9c2526769539eed2b = L.polyline(
+                [[31.395177, 74.238413], [31.416956, 74.242508]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_2eaf0044d988d6d9c2526769539eed2b.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.26 | Straight: 2.453 km | Road: 5.551 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7053e1c2698b619f15878df3f6c861c4 = L.polyline(
+                [[31.489058, 74.374695], [31.491824, 74.389784]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_7053e1c2698b619f15878df3f6c861c4.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.26 | Straight: 1.463 km | Road: 3.311 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c7fb22fbbe7746c6cc005e6bcbe3a186 = L.polyline(
+                [[31.426886, 74.404518], [31.450504, 74.351992]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_c7fb22fbbe7746c6cc005e6bcbe3a186.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.20 | Straight: 5.633 km | Road: 12.391 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3b1ee8bc1724013c7f09b26d8424ae59 = L.polyline(
+                [[31.500571, 74.413746], [31.586983, 74.306601]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_3b1ee8bc1724013c7f09b26d8424ae59.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.19 | Straight: 13.979 km | Road: 30.56 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_bed5f57e5c7c7bb11ebde47ef6d6392d = L.polyline(
+                [[31.403214, 74.303636], [31.414891, 74.365974]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_bed5f57e5c7c7bb11ebde47ef6d6392d.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.18 | Straight: 6.057 km | Road: 13.184 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_afd356cdfbf79419e5ffa48b38582f3e = L.polyline(
+                [[31.595413, 74.453836], [31.536707, 74.462257]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_afd356cdfbf79419e5ffa48b38582f3e.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.14 | Straight: 6.576 km | Road: 14.052 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_bd8d1a0b7610d8684f9762809d0a9b2c = L.polyline(
+                [[31.420389, 74.377124], [31.398342, 74.360658]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_bd8d1a0b7610d8684f9762809d0a9b2c.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.11 | Straight: 2.907 km | Road: 6.131 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_07c96bf22660b40cf45e1e3c76790e98 = L.polyline(
+                [[31.512085, 74.413394], [31.413125, 74.30192]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_07c96bf22660b40cf45e1e3c76790e98.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.11 | Straight: 15.26 km | Road: 32.174 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_da31969c86d97f398f103484834deef1 = L.polyline(
+                [[31.546072, 74.418416], [31.500878, 74.410379]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_da31969c86d97f398f103484834deef1.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.11 | Straight: 5.083 km | Road: 10.707 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_93595ca8deb2e6f2d119ad74ccd08ed3 = L.polyline(
+                [[31.495681, 74.415027], [31.583938, 74.357127]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_93595ca8deb2e6f2d119ad74ccd08ed3.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.08 | Straight: 11.244 km | Road: 23.345 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4467983938af5126ddac9052dd6f600a = L.polyline(
+                [[31.421941, 74.395394], [31.59818, 74.247964]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_4467983938af5126ddac9052dd6f600a.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.06 | Straight: 24.07 km | Road: 49.647 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_61e4176911fba4b1a94364702c526103 = L.polyline(
+                [[31.566327, 74.294072], [31.46454, 74.433873]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_61e4176911fba4b1a94364702c526103.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.06 | Straight: 17.428 km | Road: 35.882 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_547605b58bc9d30e26870bda29354c3d = L.polyline(
+                [[31.439602, 74.409852], [31.587084, 74.263504]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_547605b58bc9d30e26870bda29354c3d.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.06 | Straight: 21.48 km | Road: 44.152 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_bc9b012283801ac0e13433eb9b244eef = L.polyline(
+                [[31.554549, 74.425955], [31.578668, 74.289095]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_bc9b012283801ac0e13433eb9b244eef.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.04 | Straight: 13.241 km | Road: 27.066 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a9d5097146b1ab8003a6a64c8ad0c57b = L.polyline(
+                [[31.513846, 74.443682], [31.52784, 74.444392]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_a9d5097146b1ab8003a6a64c8ad0c57b.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.04 | Straight: 1.558 km | Road: 3.172 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d5a9ac2a95e4673054d0536fd7cac1b4 = L.polyline(
+                [[31.435587, 74.346903], [31.416916, 74.377401]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_d5a9ac2a95e4673054d0536fd7cac1b4.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.03 | Straight: 3.561 km | Road: 7.243 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_dd2473d09ea8c8fb5b412e6b416e0d6a = L.polyline(
+                [[31.540377, 74.467582], [31.613066, 74.464462]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_dd2473d09ea8c8fb5b412e6b416e0d6a.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.03 | Straight: 8.088 km | Road: 16.436 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3ae97b44833cdad92f1a0a2af2c102db = L.polyline(
+                [[31.569852, 74.222117], [31.568518, 74.398528]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_3ae97b44833cdad92f1a0a2af2c102db.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.03 | Straight: 16.714 km | Road: 33.95 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f2191ad2a1fdbe69bd015f1235cc602d = L.polyline(
+                [[31.473659, 74.395489], [31.590542, 74.306298]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_f2191ad2a1fdbe69bd015f1235cc602d.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.01 | Straight: 15.504 km | Road: 31.222 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2f5bf8eeb418955accee578c75db3470 = L.polyline(
+                [[31.537918, 74.41491], [31.458284, 74.332208]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_2f5bf8eeb418955accee578c75db3470.bindTooltip(
+                `<div>
+                     Detour Ratio: 2.00 | Straight: 11.828 km | Road: 23.703 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5a974fccc94e9d80e8b23554582bff42 = L.polyline(
+                [[31.586711, 74.284639], [31.412338, 74.376013]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_5a974fccc94e9d80e8b23554582bff42.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.98 | Straight: 21.237 km | Road: 41.984 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_340f60451645a5b4302a75dbbb55ed1b = L.polyline(
+                [[31.396714, 74.414867], [31.531972, 74.372072]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_340f60451645a5b4302a75dbbb55ed1b.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.98 | Straight: 15.578 km | Road: 30.778 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6d708ea20b344f3848c7009b8a5a6181 = L.polyline(
+                [[31.469026, 74.416343], [31.518461, 74.410553]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_6d708ea20b344f3848c7009b8a5a6181.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.98 | Straight: 5.524 km | Road: 10.913 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f2dd7ab1694a1762bdf901f538ef119a = L.polyline(
+                [[31.460574, 74.378713], [31.430868, 74.370553]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_f2dd7ab1694a1762bdf901f538ef119a.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.97 | Straight: 3.393 km | Road: 6.692 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8859ac60e1096f76063138c0e8257075 = L.polyline(
+                [[31.506162, 74.467971], [31.497077, 74.416346]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_8859ac60e1096f76063138c0e8257075.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.97 | Straight: 4.998 km | Road: 9.849 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f6b4e952dfb8b0b63e41d5a74ba33963 = L.polyline(
+                [[31.427904, 74.202731], [31.424296, 74.247875]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_f6b4e952dfb8b0b63e41d5a74ba33963.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.96 | Straight: 4.302 km | Road: 8.426 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d447130258cf677fa63ea55119049692 = L.polyline(
+                [[31.420299, 74.348159], [31.563767, 74.407792]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_d447130258cf677fa63ea55119049692.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.96 | Straight: 16.925 km | Road: 33.087 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7ab19a0c7072dadb321640c421476d08 = L.polyline(
+                [[31.532654, 74.282106], [31.546238, 74.299547]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_7ab19a0c7072dadb321640c421476d08.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.95 | Straight: 2.239 km | Road: 4.367 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_39a7060cff6106eae10a62af42775024 = L.polyline(
+                [[31.453755, 74.287443], [31.575334, 74.25676]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_39a7060cff6106eae10a62af42775024.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.94 | Straight: 13.828 km | Road: 26.878 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_276b2c985ac543a52255da36f2d0da78 = L.polyline(
+                [[31.54767, 74.310051], [31.526609, 74.320067]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_276b2c985ac543a52255da36f2d0da78.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.94 | Straight: 2.527 km | Road: 4.898 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c89027d643a1322bf53146d359226b0f = L.polyline(
+                [[31.44509, 74.384805], [31.588708, 74.366581]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_c89027d643a1322bf53146d359226b0f.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.94 | Straight: 16.063 km | Road: 31.101 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_dda5207023606da3dd7e409aa2f2403e = L.polyline(
+                [[31.546428, 74.261212], [31.561866, 74.32823]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_dda5207023606da3dd7e409aa2f2403e.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.93 | Straight: 6.578 km | Road: 12.716 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c6aaa469093e1cf3ea9bbf7d9cfc4bfb = L.polyline(
+                [[31.412778, 74.281093], [31.439942, 74.284213]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_c6aaa469093e1cf3ea9bbf7d9cfc4bfb.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.93 | Straight: 3.035 km | Road: 5.863 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_03d86701474edac06e6a5685909b7b21 = L.polyline(
+                [[31.603958, 74.281043], [31.579232, 74.308395]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_03d86701474edac06e6a5685909b7b21.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.93 | Straight: 3.778 km | Road: 7.295 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_98a7abc9cbacaf10d90f141022a598b4 = L.polyline(
+                [[31.595611, 74.368453], [31.597869, 74.407627]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_98a7abc9cbacaf10d90f141022a598b4.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.92 | Straight: 3.719 km | Road: 7.15 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f2e5d29599f34369828e87a95f9b74e4 = L.polyline(
+                [[31.407219, 74.409658], [31.5879, 74.21108]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_f2e5d29599f34369828e87a95f9b74e4.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.92 | Straight: 27.534 km | Road: 52.775 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f520c78311643e2de7fd8146372aaae3 = L.polyline(
+                [[31.401491, 74.299407], [31.525099, 74.340724]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_f520c78311643e2de7fd8146372aaae3.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.91 | Straight: 14.292 km | Road: 27.28 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_26d79be4553d36c9455e1cfe3dd24638 = L.polyline(
+                [[31.447763, 74.419502], [31.579393, 74.292041]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_26d79be4553d36c9455e1cfe3dd24638.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.90 | Straight: 18.98 km | Road: 36.128 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_488a6c09640e56119d9172e1c183515d = L.polyline(
+                [[31.615125, 74.287587], [31.449598, 74.370289]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_488a6c09640e56119d9172e1c183515d.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.90 | Straight: 20.005 km | Road: 37.931 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3c1375c2ec99af59106a32b0e21392c9 = L.polyline(
+                [[31.390625, 74.315693], [31.466627, 74.252884]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_3c1375c2ec99af59106a32b0e21392c9.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.89 | Straight: 10.341 km | Road: 19.545 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c0277ab8851aa55e0b09e8c6a4c2cab1 = L.polyline(
+                [[31.561024, 74.43873], [31.540506, 74.277394]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_c0277ab8851aa55e0b09e8c6a4c2cab1.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.88 | Straight: 15.457 km | Road: 29.081 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d9c3805bd001bd788cc32fcd97e09e80 = L.polyline(
+                [[31.470536, 74.467957], [31.572662, 74.233294]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_d9c3805bd001bd788cc32fcd97e09e80.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.88 | Straight: 24.974 km | Road: 46.927 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f7a7d3851c7fed1453adc64295b673d1 = L.polyline(
+                [[31.497597, 74.371732], [31.522106, 74.448916]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_f7a7d3851c7fed1453adc64295b673d1.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.87 | Straight: 7.808 km | Road: 14.615 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1876579f6771d40d8dfc0a145f552a1e = L.polyline(
+                [[31.612369, 74.356058], [31.456405, 74.358469]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_1876579f6771d40d8dfc0a145f552a1e.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.87 | Straight: 17.344 km | Road: 32.442 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0292cd5a856e8e6b3abb5cef6643c321 = L.polyline(
+                [[31.438628, 74.375244], [31.552472, 74.39155]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_0292cd5a856e8e6b3abb5cef6643c321.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.86 | Straight: 12.753 km | Road: 23.781 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_697c759758adec9acdee3882513cebe9 = L.polyline(
+                [[31.422603, 74.237657], [31.404119, 74.252842]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.65, "smoothFactor": 1.0, "stroke": true, "weight": 2.5}
+            ).addTo(map_804181a0b49f3cab1c08f62cafc3634a);
+        
+    
+            poly_line_697c759758adec9acdee3882513cebe9.bindTooltip(
+                `<div>
+                     Detour Ratio: 1.85 | Straight: 2.51 km | Road: 4.65 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

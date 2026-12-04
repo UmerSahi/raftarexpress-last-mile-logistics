@@ -93,6 +93,20 @@ def normalize_address(raw_address: str | None) -> NormalizedAddress:
     for pattern, replacement in ABBREVIATION_MAP.items():
         text = re.sub(pattern, replacement, text, flags=re.IGNORECASE)
 
+    # Normalize post-positioned Roman Urdu cues ("<landmark> ke kareeb" -> "near <landmark>")
+    text = re.sub(
+        r"\b([A-Za-z0-9\s'-]+?)\s+ke\s+(?:kareeb|qareeb|nazdeek)\b",
+        r"near \1",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r"\b([A-Za-z0-9\s'-]+?)\s+ke\s+(?:samne|saamne)\b",
+        r"opposite \1",
+        text,
+        flags=re.IGNORECASE,
+    )
+
     # Normalize common Roman Urdu spatial prepositions
     for token, replacement in ROMAN_URDU_TOKENS.items():
         text = re.sub(rf"\b{token}\b", replacement, text, flags=re.IGNORECASE)

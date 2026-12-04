@@ -5,22 +5,22 @@
       "resolution": 7,
       "avg_hex_area_km2": 5.1613,
       "avg_edge_length_m": 1406.5,
-      "unique_cells_covered": 2,
-      "mean_points_per_cell": 1.0
+      "unique_cells_covered": 126,
+      "mean_points_per_cell": 39.68
     },
     {
       "resolution": 8,
       "avg_hex_area_km2": 0.7373,
       "avg_edge_length_m": 531.4,
-      "unique_cells_covered": 2,
-      "mean_points_per_cell": 1.0
+      "unique_cells_covered": 606,
+      "mean_points_per_cell": 8.25
     },
     {
       "resolution": 9,
       "avg_hex_area_km2": 0.1053,
       "avg_edge_length_m": 200.8,
-      "unique_cells_covered": 2,
-      "mean_points_per_cell": 1.0
+      "unique_cells_covered": 2387,
+      "mean_points_per_cell": 2.09
     }
   ],
   "rationale": "H3 Resolution 8 (~0.737 km^2 area, ~461m edge length) is selected for Lahore last-mile operations. Resolution 7 (~5.16 km^2, ~1.22km edge) is too coarse and merges distinct neighbourhoods (e.g., Gulberg III and Model Town) into single cells, masking localized congestion and hub boundaries. Resolution 9 (~0.105 km^2, ~174m edge) creates excessive sparsity (~7x more cells) where off-peak hours fall below minimum sample-size thresholds (n >= 30). Resolution 8 aligns with a ~500m micro-zone dispatch radius, balances statistical power with urban granularity, and keeps citywide spatial joins computationally fast."
