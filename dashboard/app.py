@@ -16,7 +16,6 @@ if _ROOT_DIR not in sys.path:
 import pandas as pd  # noqa: E402
 import plotly.express as px  # noqa: E402
 import streamlit as st  # noqa: E402
-
 from app.analytics.data_loader import load_logistics_data  # noqa: E402
 from app.core.config import get_settings  # noqa: E402
 
