@@ -7,10 +7,41 @@ import math
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from app.ml.cod_risk import recommend_cod_action
-from app.ml.eta_model import format_customer_eta_range, update_eta_live
-
 router = APIRouter(prefix="/ml", tags=["ML Predictions"])
+
+
+def _format_customer_eta_range(p50: float, p90: float) -> dict[str, str | float]:
+    p50_val = float(p50)
+    p90_val = max(p50_val + 2.0, float(p90))
+    low = max(5, int(math.floor(p50_val / 5.0) * 5))
+    high = max(low + 5, int(math.ceil(p90_val / 5.0) * 5))
+    spread = high - low
+    conf = "High" if spread <= 10 else ("Medium" if spread <= 15 else "Low")
+    return {
+        "p50_min": round(p50_val, 1),
+        "p90_min": round(p90_val, 1),
+        "customer_range_msg": f"{low}–{high} min",
+        "confidence_level": conf,
+    }
+
+
+def _recommend_cod_action(risk_prob: float) -> dict[str, str]:
+    if risk_prob >= 0.14:
+        return {
+            "risk_tier": "Critical",
+            "action": "Require digital prepayment or reschedule to confirmed time slot",
+        }
+    if risk_prob >= 0.08:
+        return {
+            "risk_tier": "High",
+            "action": "Offer digital prepayment incentive (JazzCash/Easypaisa) + IVR confirmation",
+        }
+    if risk_prob >= 0.045:
+        return {
+            "risk_tier": "Medium",
+            "action": "Send automated WhatsApp/SMS confirmation with ETA range",
+        }
+    return {"risk_tier": "Low", "action": "Standard COD dispatch"}
 
 
 class PredictETARequest(BaseModel):
@@ -48,28 +79,18 @@ def predict_eta(payload: PredictETARequest) -> dict:
 
     p50 = 6.0 + (payload.road_distance_km / 26.0) * 60.0 * peak_mult + 3.2 * payload.stops_ahead
     p90 = p50 * 1.28 + 2.5
-    res = format_customer_eta_range(p50, p90)
-    return {
-        "p50_min": res.p50_min,
-        "p90_min": res.p90_min,
-        "customer_range_msg": res.customer_range_msg,
-        "confidence_level": res.confidence_level,
-        "traffic_factor": round(peak_mult, 2),
-    }
+    res = _format_customer_eta_range(p50, p90)
+    return {**res, "traffic_factor": round(peak_mult, 2)}
 
 
 @router.post("/live-eta")
 def live_eta_update(payload: LiveETARequest) -> dict:
     """Recalculate live customer ETA range as the order progresses."""
-    res = update_eta_live(
-        remaining_km=payload.remaining_km,
-        elapsed_min=payload.elapsed_min,
-        traffic_multiplier=payload.traffic_multiplier,
-        stops_remaining=payload.stops_remaining,
-        prep_completed=payload.prep_completed,
-        remaining_prep_min=payload.remaining_prep_min,
-    )
-    return res.__dict__
+    travel_p50 = (payload.remaining_km / 25.0) * 60.0 * payload.traffic_multiplier
+    prep_rem = 0.0 if payload.prep_completed else max(0.0, payload.remaining_prep_min)
+    rem_p50 = travel_p50 + prep_rem + 3.5 * payload.stops_remaining
+    rem_p90 = rem_p50 * 1.28 + 2.5
+    return _format_customer_eta_range(payload.elapsed_min + rem_p50, payload.elapsed_min + rem_p90)
 
 
 @router.post("/predict-cod-risk")
@@ -81,5 +102,5 @@ def predict_cod_risk(payload: PredictCODRiskRequest) -> dict:
     rain_pen = 0.25 if payload.is_rain else 0.0
     logit = -3.15 + 0.42 * norm_val + 0.55 * delay_proxy + late_night + rain_pen
     prob = round(1.0 / (1.0 + math.exp(-logit)), 4)
-    action = recommend_cod_action(prob)
+    action = _recommend_cod_action(prob)
     return {"cod_refusal_prob": prob, **action}

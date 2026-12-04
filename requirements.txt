@@ -41,6 +41,12 @@ pytest>=8.3.0
 ruff>=0.6.0
 mypy>=1.11.0
 
+# ML & Forecasting (Day 2)
+scikit-learn>=1.5.0
+lightgbm>=4.5.0
+xgboost>=2.1.0
+shap>=0.46.0
+
 # Operations Research (Day 3 VRP)
 ortools>=9.11.0
 
