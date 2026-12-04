@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/static/styles.css?v=20261203" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261204" />
 </head>
 <body>
   <div class="shell">
@@ -266,6 +266,42 @@
 
         <!-- VIEW 5: ML & FORECASTING (DAY 2) -->
         <section class="view" id="view-models">
+          <div class="panel" style="margin-bottom: 16px;">
+            <div class="panel-head">
+              <h2>Live ETA, Conformal Range &amp; COD Risk Predictor</h2>
+              <span class="panel-hint">Calls /ml/predict-eta, /ml/live-eta &amp; /ml/predict-cod-risk</span>
+            </div>
+            <div class="form-row" style="grid-template-columns: repeat(5, 1fr) auto;">
+              <div>
+                <label for="ml-dist">Road Distance (km)</label>
+                <input id="ml-dist" type="text" value="5.4" />
+              </div>
+              <div>
+                <label for="ml-hour">Hour (PKT 0–23)</label>
+                <input id="ml-hour" type="text" value="19" />
+              </div>
+              <div>
+                <label for="ml-stops">Stops Ahead</label>
+                <input id="ml-stops" type="text" value="1" />
+              </div>
+              <div>
+                <label for="ml-val">Order Value (PKR)</label>
+                <input id="ml-val" type="text" value="5800" />
+              </div>
+              <div>
+                <label for="ml-rain">Rainy Weather</label>
+                <select id="ml-rain"><option value="false">Clear</option><option value="true">Rain</option></select>
+              </div>
+              <button class="btn-primary" id="run-ml-predict-btn" type="button">Predict Live</button>
+            </div>
+            <div class="route-metrics" id="ml-live-out">
+              <div><span>Customer ETA Range</span><strong class="mono" id="ml-eta-range">—</strong></div>
+              <div><span>P50 / P90 (min)</span><strong class="mono" id="ml-eta-q">—</strong></div>
+              <div><span>Live Update (10m elapsed)</span><strong class="mono" id="ml-live-upd">—</strong></div>
+              <div><span>COD Risk &amp; Action</span><strong class="mono" id="ml-cod-out">—</strong></div>
+            </div>
+          </div>
+
           <div class="split-grid" style="margin-bottom: 16px;">
             <div class="panel">
               <div class="panel-head">
@@ -578,6 +614,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="/static/app.js?v=20261203"></script>
+  <script src="/static/app.js?v=20261204"></script>
 </body>
 </html>

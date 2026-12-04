@@ -24,20 +24,25 @@ logger = get_logger(__name__)
 def run_all_day2() -> dict[str, Any]:
     settings = get_settings()
     logger.info("Loading 60-day dataset for Day 2 ML training & evaluation...")
-    df, _, events = load_ml_dataset(max_days=60, sample_per_day=3000, seed=settings.random_seed)
+    df, events = load_ml_dataset(max_days=60, sample_per_day=800, seed=settings.random_seed)
 
-    # Load full 1.635M order timestamps + H3 cells (3 columns only) for accurate hourly demand WAPE
+    # Load full order timestamps + H3 cells (3 columns only) for citywide hourly demand WAPE
     full_order_files = sorted((settings.synthetic_dir / "orders_batches").glob("orders_day_*.parquet"))
     full_orders = pd.concat(
         [pd.read_parquet(f, columns=["order_id", "order_timestamp", "h3_index"]) for f in full_order_files],
         ignore_index=True,
     )
 
-    logger.info("Task 1 & 2: Training ETA point & quantile models on %d rows...", len(df))
+    logger.info("Task 1 & 2: Training leak-free ETA & conformal quantile models on %d rows...", len(df))
     eta_res = train_and_evaluate_eta(df)
 
-    logger.info("Task 3: Training 24h H3 demand forecasting model on %d orders...", len(full_orders))
-    demand_res = train_and_evaluate_demand_forecast(full_orders, events, top_n_cells=80)
+    # Aggregate citywide orders to H3 Resolution 7 (parent hexagons) for dense, non-sparse hourly forecasting
+    import h3
+
+    full_orders["h3_res7"] = [h3.cell_to_parent(c, 7) for c in full_orders["h3_index"]]
+    full_orders_res7 = full_orders.drop(columns=["h3_index"]).rename(columns={"h3_res7": "h3_index"})
+    logger.info("Task 3: Training citywide 24h H3 (Res 7) demand forecasting model on %d orders...", len(full_orders_res7))
+    demand_res = train_and_evaluate_demand_forecast(full_orders_res7, events, min_cell_orders=30)
 
     logger.info("Task 4: Training COD failed-delivery risk classifier + SHAP...")
     cod_res = train_and_evaluate_cod_risk(df)
@@ -106,7 +111,7 @@ Evaluated on temporal 20% holdout (`{eta_res['test_rows']:,}` deliveries):
 - **Live Update Example**: `{eta_res['live_update_example']['customer_range_msg']}` (Confidence: `{eta_res['live_update_example']['confidence_level']}`)
 
 ## 3. 24-Hour H3 Hourly Demand Forecasting (WAPE)
-Evaluated over the final 7 days (168 hours) across top {demand_res['h3_cells_forecasted']} H3 cells:
+Evaluated over the final 21 days across all {demand_res['h3_cells_forecasted']} active H3 cells:
 
 | Scenario | Test Rows | Seasonal Naive WAPE | LightGBM WAPE |
 | :--- | :---: | :---: | :---: |
@@ -122,7 +127,7 @@ Evaluated over the final 7 days (168 hours) across top {demand_res['h3_cells_for
 
 ## 5. Restaurant Prep-Time & Just-in-Time Dispatch Savings
 - **Prep-Time MAE**: `{prep_res['prep_mae_min']} min` (Mean actual prep: `{prep_res['mean_actual_prep_min']} min`)
-- **Naive Dispatch Rider Wait**: `{prep_res['naive_dispatch_wait_min']} min/order`
+- **Fixed-Buffer Baseline Wait**: `{prep_res['baseline_fixed_buffer_wait_min']} min/order`
 - **ML JIT Dispatch Rider Wait**: `{prep_res['jit_dispatch_wait_min']} min/order`
 - **Rider Wait Saved**: **`{prep_res['wait_saved_per_order_min']} min/order`** (`{prep_res['wait_reduction_pct']}%` reduction)
 - **Projected Fleet Savings at 25,000 orders/day**: **`{prep_res['projected_daily_hours_saved_at_25k_orders']:,} rider-hours/day`**

@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.dependencies import get_routing_engine
-from app.api.routes import addresses, agents, analytics, routing
+from app.api.routes import addresses, agents, analytics, ml, routing
 from app.api.schemas import HealthResponse
 from app.core.config import get_settings
 from app.database.session import check_database_health
@@ -25,6 +25,7 @@ app.include_router(routing.router)
 app.include_router(addresses.router)
 app.include_router(analytics.router)
 app.include_router(agents.router)
+app.include_router(ml.router)
 
 _FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 if _FRONTEND_DIR.exists():

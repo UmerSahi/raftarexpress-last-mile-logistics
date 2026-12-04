@@ -373,7 +373,7 @@ async function loadBenchmarkAndDay2() {
   const prep = d2.prep_time;
   document.getElementById("prep-grid").innerHTML = `
     <div class="prep-card"><span>Prep MAE</span><strong>${prep.prep_mae_min} min</strong></div>
-    <div class="prep-card"><span>Naive Wait</span><strong>${prep.naive_dispatch_wait_min} min</strong></div>
+    <div class="prep-card"><span>Fixed-Buffer Wait</span><strong>${prep.baseline_fixed_buffer_wait_min} min</strong></div>
     <div class="prep-card"><span>JIT Wait</span><strong>${prep.jit_dispatch_wait_min} min</strong></div>
     <div class="prep-card"><span>Wait Saved</span><strong>${prep.wait_saved_per_order_min} min</strong></div>
     <div class="prep-card"><span>Wait Reduction</span><strong>${prep.wait_reduction_pct}%</strong></div>
@@ -720,3 +720,45 @@ function initAgentsUI() {
     })
     .catch(() => {});
 }
+
+
+async function runLiveMLPredict() {
+  const dist = Number(document.getElementById("ml-dist").value) || 5.4;
+  const hour = Number(document.getElementById("ml-hour").value) || 19;
+  const stops = Number(document.getElementById("ml-stops").value) || 0;
+  const val = Number(document.getElementById("ml-val").value) || 2500;
+  const isRain = document.getElementById("ml-rain").value === "true";
+
+  const [etaRes, codRes] = await Promise.all([
+    fetch("/ml/predict-eta", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ road_distance_km: dist, hour, is_rain: isRain, stops_ahead: stops }),
+    }).then((r) => r.json()),
+    fetch("/ml/predict-cod-risk", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_value_pkr: val, estimated_duration_min: 18 + dist * 2.2, hour, is_rain: isRain }),
+    }).then((r) => r.json()),
+  ]);
+
+  const liveRes = await fetch("/ml/live-eta", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      remaining_km: Math.max(0.5, dist * 0.55),
+      elapsed_min: 10.0,
+      traffic_multiplier: etaRes.traffic_factor || 1.25,
+      stops_remaining: Math.max(0, stops - 1),
+      prep_completed: true,
+    }),
+  }).then((r) => r.json());
+
+  document.getElementById("ml-eta-range").textContent = `${etaRes.customer_range_msg} (${etaRes.confidence_level})`;
+  document.getElementById("ml-eta-q").textContent = `${etaRes.p50_min} / ${etaRes.p90_min} min`;
+  document.getElementById("ml-live-upd").textContent = liveRes.customer_range_msg;
+  document.getElementById("ml-cod-out").textContent = `${codRes.risk_tier} (${(codRes.cod_refusal_prob * 100).toFixed(1)}%)`;
+}
+
+document.getElementById("run-ml-predict-btn")?.addEventListener("click", runLiveMLPredict);
+runLiveMLPredict().catch(() => {});

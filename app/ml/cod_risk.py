@@ -1,4 +1,4 @@
-"""Task 4: COD Failed-Delivery / Refusal Risk Classifier with Imbalance Handling, SHAP & Actions."""
+"""Task 4: COD Failed-Delivery Risk Classifier (No Simulator Segment Leakage, Calibrated Action Tiers)."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import pandas as pd
 import shap
 from sklearn.metrics import average_precision_score, roc_auc_score
 
+# Strictly observable order/geo/operational features (NO simulator `customer_segment` label)
 COD_FEATURES = [
     "order_value_pkr",
     "estimated_duration_min",
@@ -19,28 +20,26 @@ COD_FEATURES = [
     "is_weekend",
     "is_rain",
     "is_ramadan",
-    "traffic_multiplier",
-    "prep_time_min",
-    "stops_before",
+    "is_high_value",
     "rider_hist_util",
-    "segment_code",
     "hub_code",
+    "h3_hist_refusal_rate",
 ]
 
 
 def recommend_cod_action(risk_prob: float) -> dict[str, str]:
-    """Map predicted COD refusal probability to an actionable operational intervention."""
-    if risk_prob >= 0.35:
+    """Map calibrated COD refusal probability to actionable operational tiers."""
+    if risk_prob >= 0.14:
         return {
             "risk_tier": "Critical",
             "action": "Require digital prepayment or reschedule to confirmed time slot",
         }
-    if risk_prob >= 0.20:
+    if risk_prob >= 0.08:
         return {
             "risk_tier": "High",
             "action": "Offer digital prepayment incentive (JazzCash/Easypaisa) + IVR confirmation",
         }
-    if risk_prob >= 0.08:
+    if risk_prob >= 0.045:
         return {
             "risk_tier": "Medium",
             "action": "Send automated WhatsApp/SMS confirmation with ETA range",
@@ -52,13 +51,26 @@ def recommend_cod_action(risk_prob: float) -> dict[str, str]:
 
 
 def train_and_evaluate_cod_risk(df: pd.DataFrame) -> dict[str, Any]:
-    """Train imbalanced LightGBM COD risk classifier, compute PR-AUC, Recall@Top10%, and SHAP."""
+    """Train leak-free LightGBM COD risk classifier, compute PR-AUC, Recall@Top10%, and SHAP."""
     cod = df[df["payment_method"] == "COD"].sort_values("order_timestamp").reset_index(drop=True)
     cod["order_value_pkr"] = cod["order_value_pkr"].astype(float)
 
     split_idx = int(len(cod) * 0.80)
-    train_df = cod.iloc[:split_idx]
-    test_df = cod.iloc[split_idx:]
+    train_df = cod.iloc[:split_idx].copy()
+    test_df = cod.iloc[split_idx:].copy()
+
+    # Smoothed hub-level historical refusal rate computed strictly on training split (avoids sparse H3 overfit)
+    global_ref_rate = float(train_df["cod_refused"].mean())
+    hub_stats = train_df.groupby("hub_id")["cod_refused"].agg(["sum", "count"])
+    m_smooth = 50.0
+    hub_ref = {
+        h: float((row["sum"] + m_smooth * global_ref_rate) / (row["count"] + m_smooth))
+        for h, row in hub_stats.iterrows()
+    }
+    for split in (train_df, test_df):
+        split["h3_hist_refusal_rate"] = [
+            hub_ref.get(h, global_ref_rate) for h in split["hub_id"]
+        ]
 
     X_train = train_df[COD_FEATURES]
     y_train = train_df["cod_refused"].astype(int).to_numpy()
@@ -79,7 +91,7 @@ def train_and_evaluate_cod_risk(df: pd.DataFrame) -> dict[str, Any]:
     )
     clf.fit(X_train, y_train)
     raw_probs = np.asarray(clf.predict_proba(X_test), dtype=float)[:, 1]
-    # Rescale balanced-weight log-odds back to true prior prevalence for actionable risk tiers
+
     prior_odds = pos_count / max(neg_count, 1)
     raw_odds = np.clip(raw_probs, 1e-6, 1 - 1e-6) / (1.0 - np.clip(raw_probs, 1e-6, 1 - 1e-6))
     adj_odds = raw_odds * prior_odds
@@ -88,12 +100,10 @@ def train_and_evaluate_cod_risk(df: pd.DataFrame) -> dict[str, Any]:
     pr_auc = round(float(average_precision_score(y_test, probs)), 4)
     roc_auc = round(float(roc_auc_score(y_test, probs)), 4)
 
-    # Recall at top 10% highest-risk orders
     top_k = max(1, int(0.10 * len(probs)))
     top_idx = np.argsort(probs)[::-1][:top_k]
     recall_top_10 = round(float(np.sum(y_test[top_idx]) / max(int(np.sum(y_test)), 1)), 4)
 
-    # SHAP feature importance on a sample of 1,000 test rows
     shap_sample = X_test.iloc[: min(1000, len(X_test))]
     explainer = shap.TreeExplainer(clf)
     shap_vals = explainer.shap_values(shap_sample)
