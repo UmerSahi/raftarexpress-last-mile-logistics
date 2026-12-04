@@ -435,7 +435,7 @@
             </div>
             <div class="panel">
               <div class="panel-head">
-                <h2>Trade-Off: Cost (km) vs Fairness (Gini &times;100)</h2>
+                <h2>Trade-Off: Cost (km) vs On-Time % vs Fairness (Gini &times;100)</h2>
                 <span class="panel-hint">Cost-First vs Balanced vs SLA vs Fairness</span>
               </div>
               <div class="chart-box"><canvas id="chart-vrp-tradeoff"></canvas></div>
@@ -455,6 +455,7 @@
                     <th class="num">Total km</th>
                     <th class="num">Time (m)</th>
                     <th class="num">On-Time %</th>
+                    <th class="num">Express %</th>
                     <th class="num">Gini</th>
                   </tr>
                 </thead>
@@ -473,6 +474,7 @@
                     <th>Regime</th>
                     <th class="num">Total km</th>
                     <th class="num">On-Time %</th>
+                    <th class="num">Express %</th>
                     <th class="num">Gini</th>
                     <th class="num">Span (km)</th>
                   </tr>
@@ -614,6 +616,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="/static/app.js?v=20261204"></script>
+  <script src="/static/app.js?v=20261204b"></script>
 </body>
 </html>

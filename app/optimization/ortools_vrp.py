@@ -1,4 +1,4 @@
-"""Google OR-Tools VRP solver (CVRP, VRPTW, PDP, shifts, breaks, and search strategies)."""
+"""Google OR-Tools VRP solver with solver-enforced prayer breaks, CVRP, VRPTW, PDP, and shifts."""
 
 from __future__ import annotations
 
@@ -24,14 +24,14 @@ def solve_ortools_vrp(
     instance: VRPInstance,
     first_solution: str = "PATH_CHEAPEST_ARC",
     metaheuristic: str = "GUIDED_LOCAL_SEARCH",
-    time_limit_s: int = 4,
+    time_limit_s: int = 5,
     time_limit_ms: int | None = None,
     tw_penalty_per_min: int = 80,
     global_span_coeff: int = 0,
     enforce_hard_tw: bool = False,
     solver_label: str | None = None,
 ) -> VRPSolution:
-    """Solve CVRP + VRPTW + PDP + Shifts using Google OR-Tools."""
+    """Solve CVRP + VRPTW + PDP + Shifts + Solver-Enforced Prayer Breaks using Google OR-Tools."""
     n_nodes = len(instance.stops)
     n_vehicles = len(instance.vehicles)
 
@@ -47,13 +47,12 @@ def solve_ortools_vrp(
     dist_cb_idx = routing.RegisterTransitCallback(dist_cb)
     routing.SetArcCostEvaluatorOfAllVehicles(dist_cb_idx)
 
-    # Distance dimension for optional fairness span balancing
-    routing.AddDimension(dist_cb_idx, 0, 200_000, True, "Distance")
+    routing.AddDimension(dist_cb_idx, 0, 250_000, True, "Distance")
     dist_dim = routing.GetDimensionOrDie("Distance")
     if global_span_coeff > 0:
         dist_dim.SetGlobalSpanCostCoefficient(global_span_coeff)
 
-    # 2. Capacity Dimension (25 kg bike limit, scaled to grams = x100)
+    # 2. Capacity Dimension (25 kg bike limit, scaled x100)
     def demand_cb(from_index: int) -> int:
         node = manager.IndexToNode(from_index)
         return int(round(max(0.0, instance.stops[node].weight_kg) * 100))
@@ -62,7 +61,7 @@ def solve_ortools_vrp(
     capacities = [int(round(v.capacity_kg * 100)) for v in instance.vehicles]
     routing.AddDimensionWithVehicleCapacity(demand_cb_idx, 0, capacities, True, "Capacity")
 
-    # 3. Time Window & Shift Dimension
+    # 3. Time Window, Shift & Solver-Enforced Prayer Break Dimension
     def time_cb(from_index: int, to_index: int) -> int:
         f = manager.IndexToNode(from_index)
         t = manager.IndexToNode(to_index)
@@ -71,7 +70,7 @@ def solve_ortools_vrp(
 
     time_cb_idx = routing.RegisterTransitCallback(time_cb)
     max_shift = max(v.shift_end_min for v in instance.vehicles)
-    routing.AddDimension(time_cb_idx, 60, max_shift + 120, False, "Time")
+    routing.AddDimension(time_cb_idx, 60, max_shift + 180, False, "Time")
     time_dim = routing.GetDimensionOrDie("Time")
 
     for node_idx, stop in enumerate(instance.stops):
@@ -81,15 +80,26 @@ def solve_ortools_vrp(
         if enforce_hard_tw:
             time_dim.CumulVar(idx).SetRange(stop.tw_start_min, stop.tw_end_min)
         else:
-            time_dim.CumulVar(idx).SetRange(stop.tw_start_min, max_shift + 120)
-            penalty = tw_penalty_per_min * (2 if stop.is_express else 1)
-            time_dim.SetCumulVarSoftUpperBound(idx, stop.tw_end_min, penalty)
+            time_dim.CumulVar(idx).SetRange(stop.tw_start_min, max_shift + 180)
+            if tw_penalty_per_min > 0:
+                penalty = tw_penalty_per_min * (3 if stop.is_express else 1)
+                time_dim.SetCumulVarSoftUpperBound(idx, stop.tw_end_min, penalty)
 
+    node_visit_transit = [int(round(s.service_min)) for s in instance.stops]
     for v_idx, veh in enumerate(instance.vehicles):
         start_idx = routing.Start(v_idx)
         end_idx = routing.End(v_idx)
         time_dim.CumulVar(start_idx).SetRange(veh.shift_start_min, veh.shift_start_min + 30)
-        time_dim.CumulVar(end_idx).SetRange(veh.shift_start_min, veh.shift_end_min + 60)
+        time_dim.CumulVar(end_idx).SetRange(veh.shift_start_min, veh.shift_end_min + 120)
+        if veh.has_prayer_break:
+            break_iv = routing.solver().FixedDurationIntervalVar(
+                veh.break_start_min,
+                veh.break_start_min + 20,
+                veh.break_duration_min,
+                False,
+                f"prayer_break_{v_idx}",
+            )
+            time_dim.SetBreakIntervalsOfVehicle([break_iv], v_idx, node_visit_transit)
 
     # 4. Pickup & Delivery Precedence
     for p_node, d_node in instance.pickup_delivery_pairs:

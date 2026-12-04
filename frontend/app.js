@@ -482,13 +482,13 @@ async function loadDay3VRP() {
   try {
     const res = await fetch("/analytics/day3").then((r) => r.json());
     const d3 = res.data;
-    document.getElementById("vrp-km-save").textContent = `-${d3.km_reduction_vs_rider_baseline_pct}%`;
-    document.getElementById("vrp-target-note").textContent = d3.target_15pct_achieved
-      ? "Target >= 15%: ACHIEVED"
-      : "Target >= 15%: Not met";
+    const vs2opt = d3.km_reduction_vs_2opt_pct != null ? d3.km_reduction_vs_2opt_pct : d3.km_reduction_vs_rider_baseline_pct;
+    document.getElementById("vrp-km-save").textContent = `-${vs2opt}%`;
+    document.getElementById("vrp-target-note").textContent =
+      `vs 2-Opt (-${d3.km_reduction_vs_rider_baseline_pct}% vs FIFO) · ${d3.target_15pct_achieved ? "Target >= 15%: ACHIEVED" : "Target >= 15%: Not met"}`;
     document.getElementById("vrp-stops").textContent = d3.total_stops_after_cod_gate;
     document.getElementById("vrp-cod-held").textContent =
-      `Held high-risk COD: ${d3.held_unconfirmed_cod_orders.length}`;
+      `Deferred high-risk COD: ${d3.held_unconfirmed_cod_orders.length}`;
     document.getElementById("vrp-pdp").textContent = d3.pdp_pairs_count;
     document.getElementById("vrp-stability").textContent = `${d3.rolling_horizon.mean_stability_pct}%`;
 
@@ -499,6 +499,7 @@ async function loadDay3VRP() {
           <td class="num">${r.total_km}</td>
           <td class="num">${r.total_time_min}</td>
           <td class="num">${r.on_time_pct}%</td>
+          <td class="num">${r.express_on_time_pct != null ? r.express_on_time_pct + "%" : "—"}</td>
           <td class="num">${r.workload_gini}</td>
         </tr>`
       )
@@ -510,6 +511,7 @@ async function loadDay3VRP() {
           <td>${t.regime}</td>
           <td class="num">${t.total_km}</td>
           <td class="num">${t.on_time_pct}%</td>
+          <td class="num">${t.express_on_time_pct != null ? t.express_on_time_pct + "%" : "—"}</td>
           <td class="num">${t.workload_gini}</td>
           <td class="num">${t.max_min_span_km}</td>
         </tr>`
@@ -546,6 +548,7 @@ async function loadDay3VRP() {
         labels: d3.fairness_tradeoff.map((t) => t.regime),
         datasets: [
           { label: "Total km", data: d3.fairness_tradeoff.map((t) => t.total_km), backgroundColor: "#181a18" },
+          { label: "On-Time %", data: d3.fairness_tradeoff.map((t) => t.on_time_pct), backgroundColor: "#1e6b43" },
           {
             label: "Gini (x100)",
             data: d3.fairness_tradeoff.map((t) => Number((t.workload_gini * 100).toFixed(2))),

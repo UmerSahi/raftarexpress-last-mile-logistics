@@ -1,78 +1,150 @@
 {
   "instance_name": "Lahore-Gulberg-54stops-4riders-cod-gated",
-  "total_stops_after_cod_gate": 51,
+  "total_stops_after_cod_gate": 46,
   "held_unconfirmed_cod_orders": [
-    "ORD-036",
-    "ORD-037",
-    "ORD-048"
+    "ORD-00-0000014",
+    "ORD-00-0000115",
+    "ORD-00-0000133",
+    "ORD-00-0000136",
+    "ORD-00-0000149",
+    "ORD-00-0000153",
+    "ORD-00-0000206",
+    "ORD-00-0000212"
   ],
-  "pdp_pairs_count": 2,
+  "deferred_cod_queue": [
+    {
+      "label": "ORD-00-0000014",
+      "cod_risk_score": 0.162,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    },
+    {
+      "label": "ORD-00-0000115",
+      "cod_risk_score": 0.241,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    },
+    {
+      "label": "ORD-00-0000133",
+      "cod_risk_score": 0.174,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    },
+    {
+      "label": "ORD-00-0000136",
+      "cod_risk_score": 0.145,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    },
+    {
+      "label": "ORD-00-0000149",
+      "cod_risk_score": 0.197,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    },
+    {
+      "label": "ORD-00-0000153",
+      "cod_risk_score": 0.255,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    },
+    {
+      "label": "ORD-00-0000206",
+      "cod_risk_score": 0.179,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    },
+    {
+      "label": "ORD-00-0000212",
+      "cod_risk_score": 0.14,
+      "action": "Hold for IVR/WhatsApp COD confirmation or digital prepayment"
+    }
+  ],
+  "pdp_pairs_count": 6,
+  "scenario_18_parcel": {
+    "instance_name": "Lahore-Gulberg-18stops-1riders",
+    "n_parcels": 18,
+    "n_express_before_1pm": 3,
+    "bike_capacity_kg": 25.0,
+    "road_network_matrix": true,
+    "rider_baseline_km": 105.59,
+    "two_opt_km": 55.28,
+    "ortools_km": 59.92,
+    "km_reduction_vs_rider_pct": 43.25,
+    "km_reduction_vs_2opt_pct": -8.39,
+    "ortools_on_time_pct": 100.0,
+    "ortools_express_on_time_pct": 100.0
+  },
   "baseline_vs_ortools": [
     {
       "solver": "Rider-Chosen (FIFO)",
-      "total_km": 304.41,
-      "total_time_min": 944.0,
+      "total_km": 203.35,
+      "total_time_min": 646.0,
       "on_time_pct": 100.0,
+      "express_on_time_pct": 100.0,
       "tw_violations": 0,
       "capacity_violations": 0,
-      "workload_gini": 0.1516,
-      "max_min_span_km": 58.7,
+      "workload_gini": 0.0478,
+      "max_min_span_km": 12.74,
       "unassigned_stops": 0
     },
     {
       "solver": "Nearest Neighbour",
-      "total_km": 109.11,
-      "total_time_min": 425.0,
-      "on_time_pct": 100.0,
-      "tw_violations": 0,
+      "total_km": 74.47,
+      "total_time_min": 328.0,
+      "on_time_pct": 97.83,
+      "express_on_time_pct": 88.89,
+      "tw_violations": 1,
       "capacity_violations": 0,
-      "workload_gini": 0.4562,
-      "max_min_span_km": 44.99,
+      "workload_gini": 0.349,
+      "max_min_span_km": 14.74,
       "unassigned_stops": 0
     },
     {
       "solver": "Nearest Neighbour + 2-Opt",
-      "total_km": 95.45,
-      "total_time_min": 389.0,
-      "on_time_pct": 100.0,
-      "tw_violations": 0,
+      "total_km": 69.2,
+      "total_time_min": 314.0,
+      "on_time_pct": 95.65,
+      "express_on_time_pct": 77.78,
+      "tw_violations": 2,
       "capacity_violations": 0,
-      "workload_gini": 0.4141,
-      "max_min_span_km": 31.33,
+      "workload_gini": 0.3421,
+      "max_min_span_km": 12.75,
       "unassigned_stops": 0
     },
     {
       "solver": "OR-Tools (GLS)",
-      "total_km": 84.39,
-      "total_time_min": 367.0,
+      "total_km": 68.77,
+      "total_time_min": 315.0,
       "on_time_pct": 100.0,
+      "express_on_time_pct": 100.0,
       "tw_violations": 0,
       "capacity_violations": 0,
-      "workload_gini": 0.3274,
-      "max_min_span_km": 13.07,
+      "workload_gini": 0.3452,
+      "max_min_span_km": 13.09,
       "unassigned_stops": 0
     },
     {
       "solver": "OR-Tools (Sim. Annealing)",
-      "total_km": 85.95,
-      "total_time_min": 369.0,
-      "on_time_pct": 98.04,
-      "tw_violations": 1,
+      "total_km": 72.9,
+      "total_time_min": 322.0,
+      "on_time_pct": 93.48,
+      "express_on_time_pct": 66.67,
+      "tw_violations": 3,
       "capacity_violations": 0,
-      "workload_gini": 0.3332,
-      "max_min_span_km": 14.3,
+      "workload_gini": 0.4342,
+      "max_min_span_km": 26.85,
       "unassigned_stops": 0
     }
   ],
-  "km_reduction_vs_rider_baseline_pct": 72.28,
-  "km_reduction_vs_nn_pct": 22.66,
-  "target_15pct_achieved": true,
+  "km_reduction_vs_rider_baseline_pct": 66.18,
+  "km_reduction_vs_nn_pct": 7.65,
+  "km_reduction_vs_2opt_pct": 0.62,
+  "target_15pct_achieved": false,
   "rolling_horizon": {
-    "directional_sector_counts": {
-      "sector_0": 12,
-      "sector_1": 7,
-      "sector_2": 15,
-      "sector_3": 14
+    "directional_batching": {
+      "sector_counts": {
+        "sector_0": 17,
+        "sector_1": 7,
+        "sector_2": 15,
+        "sector_3": 9
+      },
+      "non_batched_km": 223.88,
+      "directional_batched_km": 149.21,
+      "batched_km_reduction_pct": 33.35
     },
     "rolling_horizon_ticks": [
       {
@@ -80,90 +152,173 @@
         "minute": 0,
         "active_orders": 32,
         "locked_in_flight": 0,
-        "cancelled_order": null,
-        "total_km": 58.31,
+        "cancellations_handled": 0,
+        "failed_requeued_stop": 0,
+        "total_km": 52.28,
         "on_time_pct": 100.0,
         "route_stability_pct": 100.0
       },
       {
         "tick": 1,
         "minute": 5,
-        "active_orders": 35,
-        "locked_in_flight": 6,
-        "cancelled_order": 4,
-        "total_km": 64.14,
+        "active_orders": 34,
+        "locked_in_flight": 16,
+        "cancellations_handled": 2,
+        "failed_requeued_stop": 24,
+        "total_km": 54.69,
         "on_time_pct": 100.0,
-        "route_stability_pct": 48.39
+        "route_stability_pct": 96.67
       },
       {
         "tick": 2,
         "minute": 10,
-        "active_orders": 38,
-        "locked_in_flight": 9,
-        "cancelled_order": 33,
-        "total_km": 67.21,
+        "active_orders": 36,
+        "locked_in_flight": 19,
+        "cancellations_handled": 2,
+        "failed_requeued_stop": 38,
+        "total_km": 65.71,
         "on_time_pct": 100.0,
-        "route_stability_pct": 38.24
+        "route_stability_pct": 93.75
       },
       {
         "tick": 3,
         "minute": 15,
-        "active_orders": 41,
-        "locked_in_flight": 12,
-        "cancelled_order": 27,
-        "total_km": 73.97,
+        "active_orders": 38,
+        "locked_in_flight": 22,
+        "cancellations_handled": 2,
+        "failed_requeued_stop": 7,
+        "total_km": 70.15,
         "on_time_pct": 100.0,
-        "route_stability_pct": 51.35
+        "route_stability_pct": 70.59
       },
       {
         "tick": 4,
         "minute": 20,
-        "active_orders": 44,
-        "locked_in_flight": 15,
-        "cancelled_order": 23,
-        "total_km": 78.18,
-        "on_time_pct": 100.0,
-        "route_stability_pct": 47.5
+        "active_orders": 40,
+        "locked_in_flight": 27,
+        "cancellations_handled": 2,
+        "failed_requeued_stop": 48,
+        "total_km": 82.43,
+        "on_time_pct": 97.5,
+        "route_stability_pct": 80.56
       }
     ],
-    "mean_stability_pct": 46.37
+    "mean_stability_pct": 85.39
   },
   "fairness_tradeoff": [
     {
       "regime": "Cost-First",
-      "total_km": 89.61,
-      "total_time_min": 378.0,
-      "on_time_pct": 98.04,
-      "tw_violations": 1,
-      "workload_gini": 0.3303,
-      "max_min_span_km": 14.4
+      "total_km": 68.77,
+      "total_time_min": 315.0,
+      "on_time_pct": 100.0,
+      "express_on_time_pct": 100.0,
+      "tw_violations": 0,
+      "workload_gini": 0.3452,
+      "max_min_span_km": 13.09
     },
     {
       "regime": "Balanced",
-      "total_km": 93.65,
-      "total_time_min": 388.0,
+      "total_km": 91.32,
+      "total_time_min": 367.0,
       "on_time_pct": 100.0,
+      "express_on_time_pct": 100.0,
       "tw_violations": 0,
-      "workload_gini": 0.0197,
-      "max_min_span_km": 2.42
+      "workload_gini": 0.0131,
+      "max_min_span_km": 1.46
     },
     {
       "regime": "SLA-First (Express)",
-      "total_km": 93.02,
-      "total_time_min": 391.0,
-      "on_time_pct": 100.0,
-      "tw_violations": 0,
-      "workload_gini": 0.077,
-      "max_min_span_km": 9.43
+      "total_km": 115.53,
+      "total_time_min": 427.0,
+      "on_time_pct": 97.83,
+      "express_on_time_pct": 88.89,
+      "tw_violations": 1,
+      "workload_gini": 0.0486,
+      "max_min_span_km": 7.3
     },
     {
       "regime": "Fairness-First",
-      "total_km": 105.28,
-      "total_time_min": 416.0,
+      "total_km": 90.42,
+      "total_time_min": 365.0,
       "on_time_pct": 100.0,
+      "express_on_time_pct": 100.0,
       "tw_violations": 0,
-      "workload_gini": 0.0016,
-      "max_min_span_km": 0.21
+      "workload_gini": 0.0213,
+      "max_min_span_km": 2.47
     }
-  ]
+  ],
+  "citywide_12_hub_benchmark": {
+    "hubs_count": 12,
+    "total_stops": 216,
+    "total_riders_simulated": 24,
+    "fleet_scale_target_riders": 800,
+    "two_opt_total_km": 495.35,
+    "ortools_total_km": 425.93,
+    "km_saved": 69.42,
+    "km_reduction_vs_2opt_pct": 14.01,
+    "extrapolated_800_rider_km_saved": 2314.0,
+    "solve_wall_time_s": 12.23,
+    "hub_summaries": [
+      {
+        "hub_name": "Lahore-DHA-18stops-2riders",
+        "two_opt_km": 55.66,
+        "ortools_km": 46.31
+      },
+      {
+        "hub_name": "Lahore-Gulberg-18stops-2riders",
+        "two_opt_km": 48.91,
+        "ortools_km": 44.58
+      },
+      {
+        "hub_name": "Lahore-Johar Town-18stops-2riders",
+        "two_opt_km": 39.01,
+        "ortools_km": 35.3
+      },
+      {
+        "hub_name": "Lahore-Model Town-18stops-2riders",
+        "two_opt_km": 43.05,
+        "ortools_km": 34.5
+      },
+      {
+        "hub_name": "Lahore-Bahria Town-18stops-2riders",
+        "two_opt_km": 31.59,
+        "ortools_km": 32.99
+      },
+      {
+        "hub_name": "Lahore-Cantt-18stops-2riders",
+        "two_opt_km": 31.23,
+        "ortools_km": 27.32
+      },
+      {
+        "hub_name": "Lahore-Iqbal Town-18stops-2riders",
+        "two_opt_km": 25.66,
+        "ortools_km": 25.66
+      },
+      {
+        "hub_name": "Lahore-Walled City-18stops-2riders",
+        "two_opt_km": 28.6,
+        "ortools_km": 28.17
+      },
+      {
+        "hub_name": "Lahore-Township-18stops-2riders",
+        "two_opt_km": 47.48,
+        "ortools_km": 38.54
+      },
+      {
+        "hub_name": "Lahore-Shahdara-18stops-2riders",
+        "two_opt_km": 49.08,
+        "ortools_km": 40.46
+      },
+      {
+        "hub_name": "Lahore-Shadman-18stops-2riders",
+        "two_opt_km": 38.31,
+        "ortools_km": 34.8
+      },
+      {
+        "hub_name": "Lahore-Sabzazar-18stops-2riders",
+        "two_opt_km": 56.77,
+        "ortools_km": 37.3
+      }
+    ]
+  }
 }
