@@ -190,6 +190,7 @@ mypy app scripts
 - [docs/VRP_FORMULATION.md](docs/VRP_FORMULATION.md)
 - [docs/API_AND_USER_GUIDES.md](docs/API_AND_USER_GUIDES.md)
 - [docs/DEMO_AND_SLIDE_DECK.md](docs/DEMO_AND_SLIDE_DECK.md)
+- [docs/RaftarExpress_CEO_Capstone_Deck.pptx](docs/RaftarExpress_CEO_Capstone_Deck.pptx) (12-slide Executive PowerPoint Deck)
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md)
 - [ASSUMPTIONS.md](ASSUMPTIONS.md)
 - [reports/EDA_INSIGHTS.md](reports/EDA_INSIGHTS.md)
