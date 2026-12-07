@@ -22,10 +22,14 @@ const VIEW_TITLES = {
   vrp: "VRP & Dispatch Optimization (Day 3)",
   simrl: "Digital Twin & RL Dispatch (Day 4)",
   agents: "UrduLish Agent & Ops Copilot (Day 4)",
+  liveops: "Live Operations Map, Rider & Customer Tracking (Day 5)",
+  impact: "CEO Impact Evaluation, A/B Design & Live Demo (Day 5)",
 };
 
 let routeMap = null;
 let routeLayer = null;
+let liveOpsMap = null;
+let liveOpsLayer = null;
 const chartRegistry = {};
 
 function renderChart(id, config) {
@@ -55,6 +59,10 @@ function switchView(viewId) {
   if (viewId === "routing") {
     initRouteMap();
   }
+  if (viewId === "liveops") {
+    initLiveOpsMap();
+    refreshRealtimeState();
+  }
 }
 
 document.querySelectorAll(".nav-item").forEach((btn) => {
@@ -63,7 +71,7 @@ document.querySelectorAll(".nav-item").forEach((btn) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-  const keys = { "1": "overview", "2": "maps", "3": "routing", "4": "addresses", "5": "models", "6": "vrp", "7": "simrl", "8": "agents" };
+  const keys = { "1": "overview", "2": "maps", "3": "routing", "4": "addresses", "5": "models", "6": "vrp", "7": "simrl", "8": "agents", "9": "liveops", "0": "impact" };
   if (keys[e.key]) switchView(keys[e.key]);
 });
 
@@ -765,3 +773,358 @@ async function runLiveMLPredict() {
 
 document.getElementById("run-ml-predict-btn")?.addEventListener("click", runLiveMLPredict);
 runLiveMLPredict().catch(() => {});
+
+// --- DAY 5: LIVE OPS MAP, RIDER APP, CUSTOMER TRACKING, CEO IMPACT & 8-STEP DEMO ---
+function initLiveOpsMap() {
+  if (liveOpsMap) {
+    setTimeout(() => liveOpsMap.invalidateSize(), 120);
+    return;
+  }
+  const el = document.getElementById("liveops-map");
+  if (!el || typeof L === "undefined") return;
+  liveOpsMap = L.map("liveops-map").setView([31.505, 74.33], 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: "&copy; OpenStreetMap",
+  }).addTo(liveOpsMap);
+  liveOpsLayer = L.layerGroup().addTo(liveOpsMap);
+}
+
+function renderFleetOnMap(snap) {
+  if (!snap) return;
+  document.getElementById("rt-fleet-total").textContent = snap.total_riders ?? 800;
+  document.getElementById("rt-active-riders").textContent = snap.active_riders ?? "—";
+  document.getElementById("rt-store-backend").textContent = `State store: ${snap.store_backend || "in-memory"}`;
+  document.getElementById("rt-pings-total").textContent = snap.total_pings_processed ?? 0;
+  document.getElementById("rt-geofences").textContent = snap.geofence_triggers ?? 0;
+
+  if (liveOpsLayer) {
+    liveOpsLayer.clearLayers();
+    (snap.hubs || []).forEach((h) => {
+      L.circleMarker([h.latitude, h.longitude], {
+        radius: 6,
+        color: "#181a18",
+        fillColor: "#181a18",
+        fillOpacity: 0.9,
+      })
+        .bindPopup(`Hub: ${h.hub_name}`)
+        .addTo(liveOpsLayer);
+    });
+    (snap.riders || []).forEach((r) => {
+      const col = r.status === "arriving" ? "#1e6b43" : r.status === "en_route" ? "#c8431d" : "#5a5e58";
+      L.circleMarker([r.latitude, r.longitude], {
+        radius: r.active_order_id ? 6 : 4,
+        color: col,
+        fillColor: col,
+        fillOpacity: 0.85,
+      })
+        .bindPopup(`${r.name} · ${r.status} · ${r.speed_kmh} km/h`)
+        .addTo(liveOpsLayer);
+    });
+    (snap.orders || []).forEach((o) => {
+      if (o.status !== "delivered") {
+        L.circle([o.dest_latitude, o.dest_longitude], {
+          radius: 150,
+          color: "#1e6b43",
+          weight: 1.5,
+          fillOpacity: 0.08,
+        })
+          .bindPopup(`${o.order_id} (${o.eta_range})`)
+          .addTo(liveOpsLayer);
+      }
+    });
+  }
+}
+
+async function refreshRealtimeState() {
+  try {
+    const res = await fetch("/realtime/state?sample_riders=80").then((r) => r.json());
+    renderFleetOnMap(res.data);
+    await refreshRiderView();
+    await refreshCustomerTrack();
+  } catch {
+    // optional
+  }
+}
+
+async function refreshRiderView() {
+  const rid = document.getElementById("rider-select")?.value;
+  if (!rid) return;
+  try {
+    const res = await fetch(`/realtime/rider/${rid}`).then((r) => r.json());
+    document.getElementById("rider-app-box").textContent = JSON.stringify(res.data, null, 2);
+  } catch {
+    document.getElementById("rider-app-box").textContent = "Rider state unavailable.";
+  }
+}
+
+async function refreshCustomerTrack() {
+  const oid = (document.getElementById("track-ord-input")?.value || "ORD-1001").trim();
+  try {
+    const res = await fetch(`/realtime/track/${encodeURIComponent(oid)}`).then((r) => r.json());
+    document.getElementById("cust-track-box").textContent = JSON.stringify(res.data, null, 2);
+  } catch {
+    document.getElementById("cust-track-box").textContent = `Order ${oid} not found.`;
+  }
+}
+
+function initLiveOpsUI() {
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  try {
+    const ws = new WebSocket(`${proto}//${location.host}/ws/tracking`);
+    ws.onopen = () => {
+      document.getElementById("rt-ws-status").textContent = "WebSocket: LIVE (/ws/tracking)";
+    };
+    ws.onmessage = (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        if (msg.snapshot) renderFleetOnMap(msg.snapshot);
+        if (msg.type && msg.type !== "heartbeat") {
+          const log = document.getElementById("rt-stream-log");
+          log.textContent = `[${new Date().toLocaleTimeString()}] ${msg.type}: ${JSON.stringify(msg).slice(0, 140)}\n` + log.textContent.slice(0, 500);
+        }
+      } catch {
+        // ignore parse errors
+      }
+    };
+    ws.onerror = () => {
+      document.getElementById("rt-ws-status").textContent = "WebSocket fallback: REST polling";
+    };
+  } catch {
+    document.getElementById("rt-ws-status").textContent = "WebSocket fallback: REST polling";
+  }
+
+  document.getElementById("rt-tick-btn")?.addEventListener("click", async () => {
+    const res = await fetch("/realtime/tick?n_riders=80", { method: "POST" }).then((r) => r.json());
+    document.getElementById("rt-stream-log").textContent =
+      `Tick: ${res.data.ticks_processed} pings, ${res.data.geofence_hits.length} geofence triggers\n` +
+      document.getElementById("rt-stream-log").textContent.slice(0, 500);
+    await refreshRealtimeState();
+  });
+
+  document.getElementById("rt-dispatch-btn")?.addEventListener("click", async () => {
+    const randId = `ORD-${Math.floor(2000 + Math.random() * 7900)}`;
+    const res = await fetch("/realtime/dispatch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        order_id: randId,
+        customer_name: "Demo Customer",
+        area: "Gulberg III",
+        address: "Main Boulevard, Gulberg III, Lahore",
+        dest_latitude: 31.5112 + (Math.random() - 0.5) * 0.02,
+        dest_longitude: 74.3425 + (Math.random() - 0.5) * 0.02,
+        weight_kg: 1.9,
+        cod_amount_pkr: 2450,
+      }),
+    }).then((r) => r.json());
+    document.getElementById("track-ord-input").value = randId;
+    document.getElementById("rt-stream-log").textContent =
+      `Dispatched ${randId} -> ${res.data.assigned_rider_id} in ${res.data.dispatch_latency_ms} ms (ETA ${res.data.eta_range})\n` +
+      document.getElementById("rt-stream-log").textContent.slice(0, 500);
+    await refreshRealtimeState();
+  });
+
+  document.getElementById("rider-select")?.addEventListener("change", refreshRiderView);
+  document.getElementById("rider-ping-btn")?.addEventListener("click", async () => {
+    const rid = document.getElementById("rider-select").value;
+    const rRes = await fetch(`/realtime/rider/${rid}`).then((r) => r.json());
+    const ord = rRes.data.active_order;
+    const rdr = rRes.data.rider;
+    const lat = ord ? ord.dest_latitude - 0.0002 : rdr.latitude + 0.0004;
+    const lon = ord ? ord.dest_longitude - 0.0002 : rdr.longitude + 0.0004;
+    await fetch("/realtime/ping", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rider_id: rid, latitude: lat, longitude: lon, speed_kmh: 22.0 }),
+    });
+    await refreshRealtimeState();
+  });
+  document.getElementById("rider-deliver-btn")?.addEventListener("click", async () => {
+    const rid = document.getElementById("rider-select").value;
+    await fetch(`/realtime/rider/${rid}/deliver`, { method: "POST" });
+    await refreshRealtimeState();
+  });
+  document.getElementById("track-ord-btn")?.addEventListener("click", refreshCustomerTrack);
+  refreshRealtimeState();
+}
+
+async function loadDay5Impact() {
+  try {
+    const res = await fetch("/analytics/day5").then((r) => r.json());
+    const d5 = res.data;
+    const sav = d5.savings_pkr || {};
+    const lt = d5.load_test || {};
+    const ab = d5.ab_test_design || {};
+
+    document.getElementById("d5-pkr-full").textContent = `PKR ${(sav.total_monthly_full_pkr / 1e6).toFixed(2)}M`;
+    document.getElementById("d5-pkr-cons").textContent =
+      `50% Pilot: PKR ${(sav.total_monthly_conservative_50pct_pkr / 1e6).toFixed(2)}M/mo`;
+    document.getElementById("d5-km-saved").textContent = `${Number(sav.daily_km_saved || 0).toLocaleString()} km`;
+    document.getElementById("d5-fuel-saved").textContent =
+      `Fuel: ${Number(sav.monthly_fuel_litres_saved || 0).toLocaleString()} L/mo`;
+    document.getElementById("d5-ping-tput").textContent =
+      `${Number(lt.achieved_ping_throughput_per_s || 0).toLocaleString()} pings/s`;
+    document.getElementById("d5-disp-lat").textContent =
+      `Dispatch p95: ${lt.dispatch_latency_ms?.p95 ?? "—"} ms (${lt.sla_passed ? "PASSED" : "FAIL"})`;
+    document.getElementById("d5-ab-days").textContent = `${ab.recommended_duration_days || 7} Days`;
+    document.getElementById("d5-ab-sample").textContent =
+      `${Number(ab.clustered_orders_per_arm || 0).toLocaleString()} ord/arm · MDE ${ab.mde_late_rate_pp}pp`;
+
+    document.querySelector("#d5-cmp-table tbody").innerHTML = (d5.comparison_table || [])
+      .map(
+        (r) => `<tr>
+          <td>${r.metric}</td>
+          <td class="num">${r.current_ops}</td>
+          <td class="num">${r.raftarexpress}</td>
+          <td class="num"><strong>${r.delta}</strong></td>
+        </tr>`
+      )
+      .join("");
+
+    const c = chartGridColors();
+    renderChart("chart-d5-savings", {
+      type: "bar",
+      data: {
+        labels: ["Fuel Saved", "Failed COD Saved", "Fleet Capacity"],
+        datasets: [
+          {
+            label: "Full Rollout (PKR M/mo)",
+            data: [sav.monthly_fuel_pkr / 1e6, sav.monthly_cod_pkr / 1e6, sav.monthly_fleet_capacity_pkr / 1e6].map((v) =>
+              Number(v.toFixed(2))
+            ),
+            backgroundColor: "#1e6b43",
+          },
+          {
+            label: "50% Pilot (PKR M/mo)",
+            data: [sav.monthly_fuel_pkr / 2e6, sav.monthly_cod_pkr / 2e6, sav.monthly_fleet_capacity_pkr / 2e6].map(
+              (v) => Number(v.toFixed(2))
+            ),
+            backgroundColor: "#c8431d",
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { ticks: { color: c.tick }, grid: { display: false } },
+          y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+        },
+      },
+    });
+
+    renderChart("chart-d5-load", {
+      type: "bar",
+      data: {
+        labels: ["GPS Pings/sec (x1k scale)", "Dispatches/sec"],
+        datasets: [
+          {
+            label: "Required SLA Rate",
+            data: [Number(((lt.required_sustained_ping_rate_per_s || 80) / 1000).toFixed(3)), lt.required_peak_dispatch_rate_per_s || 0.87],
+            backgroundColor: "#5a5e58",
+          },
+          {
+            label: "Achieved Rate",
+            data: [Number(((lt.achieved_ping_throughput_per_s || 0) / 1000).toFixed(2)), lt.achieved_dispatch_throughput_per_s || 0],
+            backgroundColor: "#1e6b43",
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { ticks: { color: c.tick }, grid: { display: false } },
+          y: { ticks: { color: c.tick }, grid: { color: c.grid } },
+        },
+      },
+    });
+  } catch {
+    // Day 5 metrics optional
+  }
+}
+
+async function runDemoStep(step) {
+  const out = document.getElementById("demo-output-box");
+  if (step === "1") {
+    const r = await fetch("/addresses/resolve", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ raw_address: "Ghar # 24, Gali 8, DHA Phase 6, LUMS ke paas, Lhr" }),
+    }).then((res) => res.json());
+    return `[1. Messy Address Geocoded]\nLat/Lon: ${r.latitude}, ${r.longitude} · Method: ${r.resolution_method} · Conf: ${r.confidence_score}\nParsed: ${JSON.stringify(r.parsed_components)}`;
+  }
+  if (step === "2") {
+    const r = await fetch("/ml/predict-eta", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ road_distance_km: 6.2, hour: 19, is_rain: false, stops_ahead: 3 }),
+    }).then((res) => res.json());
+    return `[2. Conformal ETA Range]\nCustomer Window: ${r.customer_range_msg} (${r.confidence_level}) | P10=${r.p10_min}m, P50=${r.p50_min}m, P90=${r.p90_min}m`;
+  }
+  if (step === "3") {
+    const r = await fetch("/analytics/day2").then((res) => res.json());
+    const df = r.data.demand_forecast || {};
+    return `[3. Tomorrow's 24h H3 Demand Heatmap]\nForecasted Cells: ${df.h3_cells_forecasted} Lahore Res-8 Hexagons | LightGBM WAPE: ${df.wape_comparison?.overall?.lightgbm_wape_pct}% (Seasonal Naive: ${df.wape_comparison?.overall?.seasonal_naive_wape_pct}%) | Rain WAPE: ${df.wape_comparison?.rain_days?.lightgbm_wape_pct}%`;
+  }
+  if (step === "4") {
+    const r = await fetch("/ml/predict-cod-risk", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_value_pkr: 6800, estimated_duration_min: 38, hour: 21, is_rain: true, is_ramadan: true }),
+    }).then((res) => res.json());
+    return `[4. High-Risk COD Order Flagged]\nRisk Tier: ${r.risk_tier} (p=${(r.cod_refusal_prob * 100).toFixed(1)}%) · Recommended Action: ${r.recommended_action}`;
+  }
+  if (step === "5") {
+    const r = await fetch("/analytics/day3").then((res) => res.json());
+    const d3 = r.data;
+    return `[5. Optimized VRP Route vs Rider Baseline]\n54-Stop Hub: OR-Tools GLS (-${d3.km_reduction_vs_rider_baseline_pct}% vs Rider FIFO) | 12-Hub Fleet: -${d3.citywide_12_hub_benchmark?.km_reduction_vs_2opt_pct}% vs 2-Opt | Extrapolated 800-Rider Saved: ${d3.citywide_12_hub_benchmark?.extrapolated_800_rider_km_saved} km/day`;
+  }
+  if (step === "6") {
+    const dRes = await fetch("/realtime/dispatch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_id: "ORD-DEMO", customer_name: "CEO Demo", area: "Gulberg III", address: "Liberty Market, Lahore", dest_latitude: 31.5126, dest_longitude: 74.3436 }),
+    }).then((res) => res.json());
+    const d4 = await fetch("/analytics/day4").then((res) => res.json());
+    return `[6. Live Dispatch & RL Repositioning]\nDispatched ORD-DEMO -> ${dRes.data.assigned_rider_id} in ${dRes.data.dispatch_latency_ms} ms (ETA ${dRes.data.eta_range})\nRL Assessment: ${d4.data.rl_repositioning?.honest_assessment?.where_rl_helped}`;
+  }
+  if (step === "7") {
+    const r = await fetch("/agents/customer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "Mera parcel ORD-1001 kahan hai?" }),
+    }).then((res) => res.json());
+    return `[7. UrduLish Customer Agent (Grounded)]\nReply: ${r.reply}\nTool Used: ${r.tool_used}`;
+  }
+  if (step === "8") {
+    const r = await fetch("/analytics/day5").then((res) => res.json());
+    const s = r.data.savings_pkr || {};
+    return `[8. Monthly PKR Savings Summary (25,000 Orders/Day)]\nFull Rollout: PKR ${Number(s.total_monthly_full_pkr).toLocaleString()}/month (PKR ${Number(s.total_annual_full_pkr).toLocaleString()}/year)\n50% Conservative Pilot: PKR ${Number(s.total_monthly_conservative_50pct_pkr).toLocaleString()}/month · Load Test SLA: ${r.data.load_test?.sla_passed ? "PASSED" : "FAIL"}`;
+  }
+  return "";
+}
+
+function initDemoRunner() {
+  document.querySelectorAll(".demo-step-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const box = document.getElementById("demo-output-box");
+      box.textContent = `Running Step ${btn.dataset.step}...`;
+      box.textContent = await runDemoStep(btn.dataset.step);
+    });
+  });
+  document.getElementById("run-full-demo-btn")?.addEventListener("click", async () => {
+    const box = document.getElementById("demo-output-box");
+    box.textContent = "Running full 8-step Executive Demo...\n\n";
+    const results = [];
+    for (let i = 1; i <= 8; i++) {
+      results.push(await runDemoStep(String(i)));
+    }
+    box.textContent = results.join("\n\n");
+  });
+}
+
+initLiveOpsUI();
+loadDay5Impact();
+initDemoRunner();

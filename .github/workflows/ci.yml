@@ -26,7 +26,7 @@ jobs:
         run: ruff check app scripts tests dashboard
 
       - name: Type-check core modules with MyPy
-        run: mypy app/core app/address_intelligence app/geospatial app/optimization app/simulation app/agents
+        run: mypy app/core app/address_intelligence app/geospatial app/optimization app/simulation app/agents app/realtime
 
       - name: Run Pytest suite
         run: pytest -q

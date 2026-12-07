@@ -3,15 +3,16 @@
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.dependencies import get_routing_engine
-from app.api.routes import addresses, agents, analytics, ml, routing
+from app.api.routes import addresses, agents, analytics, ml, realtime, routing
 from app.api.schemas import HealthResponse
 from app.core.config import get_settings
 from app.database.session import check_database_health
 from app.geospatial.routing_engine import RoutingEngine
+from app.realtime.state_store import get_state_store
 
 settings = get_settings()
 
@@ -26,6 +27,7 @@ app.include_router(addresses.router)
 app.include_router(analytics.router)
 app.include_router(agents.router)
 app.include_router(ml.router)
+app.include_router(realtime.router)
 
 _FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 if _FRONTEND_DIR.exists():
@@ -77,3 +79,28 @@ def health_check(routing_engine: RoutingEngine = Depends(get_routing_engine)) ->
         database_connected=bool(db_status.get("connected", False)),
         routing_backend=routing_engine.backend.name,
     )
+
+
+@app.get("/metrics", response_class=PlainTextResponse, include_in_schema=False)
+def prometheus_metrics() -> str:
+    """Expose Prometheus-compatible operational metrics for monitoring."""
+    store = get_state_store()
+    snap = store.get_fleet_snapshot(sample_riders=10)
+    lines = [
+        "# HELP raftarexpress_riders_total Total tracked fleet riders.",
+        "# TYPE raftarexpress_riders_total gauge",
+        f"raftarexpress_riders_total {snap['total_riders']}",
+        "# HELP raftarexpress_riders_active Currently active en-route or arriving riders.",
+        "# TYPE raftarexpress_riders_active gauge",
+        f"raftarexpress_riders_active {snap['active_riders']}",
+        "# HELP raftarexpress_gps_pings_total Total GPS pings ingested.",
+        "# TYPE raftarexpress_gps_pings_total counter",
+        f"raftarexpress_gps_pings_total {snap['total_pings_processed']}",
+        "# HELP raftarexpress_dispatches_total Total real-time order dispatches completed.",
+        "# TYPE raftarexpress_dispatches_total counter",
+        f"raftarexpress_dispatches_total {snap['total_dispatches_processed']}",
+        "# HELP raftarexpress_geofence_triggers_total Total 150m arrival geofence triggers.",
+        "# TYPE raftarexpress_geofence_triggers_total counter",
+        f"raftarexpress_geofence_triggers_total {snap['geofence_triggers']}",
+    ]
+    return "\n".join(lines) + "\n"

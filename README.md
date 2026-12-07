@@ -127,6 +127,19 @@ python -m scripts.load_database
 
 # 5. Run Geospatial EDA & generate H3 heatmaps
 python -m scripts.run_eda
+
+# 6. Days 2–5: ML Models, OR-Tools VRP, Digital Twin/RL, & Capstone Load Test + Impact
+python -m scripts.run_day2_models
+python -m scripts.run_day3_vrp
+python -m scripts.run_day4_sim_rl
+python -m scripts.run_day5_capstone
+```
+
+### 5.4 Full Docker Stack (PostGIS + Redis + Redpanda/Kafka + OSRM + Prometheus)
+```bash
+docker compose up -d postgres redis api dashboard
+# Optional profiles for local OSRM, Kafka streaming & Prometheus monitoring:
+docker compose --profile osrm --profile streaming --profile monitoring up -d
 ```
 
 ### 5.4 Start API & Dashboard
@@ -172,8 +185,15 @@ mypy app scripts
 
 ## 7. Documentation Index
 - [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
-- [ARCHITECTURE.md](ARCHITECTURE.md)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- [docs/MODEL_CARDS.md](docs/MODEL_CARDS.md)
+- [docs/VRP_FORMULATION.md](docs/VRP_FORMULATION.md)
+- [docs/API_AND_USER_GUIDES.md](docs/API_AND_USER_GUIDES.md)
+- [docs/DEMO_AND_SLIDE_DECK.md](docs/DEMO_AND_SLIDE_DECK.md)
 - [DATA_DICTIONARY.md](DATA_DICTIONARY.md)
 - [ASSUMPTIONS.md](ASSUMPTIONS.md)
 - [reports/EDA_INSIGHTS.md](reports/EDA_INSIGHTS.md)
 - [reports/DAY2_EVALUATION_REPORT.md](reports/DAY2_EVALUATION_REPORT.md)
+- [reports/DAY3_VRP_REPORT.md](reports/DAY3_VRP_REPORT.md)
+- [reports/DAY4_SIM_RL_REPORT.md](reports/DAY4_SIM_RL_REPORT.md)
+- [reports/DAY5_CAPSTONE_REPORT.md](reports/DAY5_CAPSTONE_REPORT.md)

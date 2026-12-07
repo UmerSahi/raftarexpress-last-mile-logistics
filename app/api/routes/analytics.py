@@ -165,3 +165,15 @@ def get_day4_sim_rl() -> AnalyticsSummaryResponse:
             detail="Day 4 metrics not found. Run `python -m scripts.run_day4_sim_rl` first.",
         )
     return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))
+
+
+@router.get("/day5", response_model=AnalyticsSummaryResponse)
+def get_day5_capstone() -> AnalyticsSummaryResponse:
+    """Return Day 5 real-time load test, financial impact (PKR), and A/B test design."""
+    path = get_settings().reports_dir / "metrics" / "day5_capstone.json"
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Day 5 capstone metrics not found. Run `python -m scripts.run_day5_capstone` first.",
+        )
+    return AnalyticsSummaryResponse(status="ok", data=json.loads(path.read_text(encoding="utf-8")))

@@ -1,0 +1,123 @@
+{
+  "load_test": {
+    "target_daily_orders": 25000,
+    "target_riders": 800,
+    "ping_interval_s": 10,
+    "required_sustained_ping_rate_per_s": 80.0,
+    "required_avg_dispatch_rate_per_s": 0.29,
+    "required_peak_dispatch_rate_per_s": 0.87,
+    "total_gps_pings_executed": 4000,
+    "gps_ping_wall_time_s": 0.0272,
+    "achieved_ping_throughput_per_s": 146977.2,
+    "ping_latency_ms": {
+      "p50": 0.0062,
+      "p95": 0.0072,
+      "p99": 0.0139
+    },
+    "total_dispatches_executed": 800,
+    "dispatch_wall_time_s": 0.4194,
+    "achieved_dispatch_throughput_per_s": 1907.3,
+    "dispatch_latency_ms": {
+      "p50": 0.571,
+      "p95": 0.8091,
+      "p99": 0.9701
+    },
+    "geofences_triggered_in_test": 25,
+    "ping_headroom_factor": 1837.2,
+    "dispatch_headroom_factor": 2197.2,
+    "sla_passed": true
+  },
+  "assumptions": {
+    "daily_orders": 25000,
+    "monthly_orders": 750000,
+    "petrol_pkr_per_litre": 260.0,
+    "motorbike_km_per_litre": 45.0,
+    "cod_return_cost_pkr": 180.0,
+    "rider_monthly_cost_pkr": 42000.0
+  },
+  "comparison_table": [
+    {
+      "metric": "Distance per Order (km)",
+      "current_ops": 8.053,
+      "raftarexpress": 5.678,
+      "delta": "-29.5%",
+      "source": "Day 4 SimPy 10-Day Benchmark (Greedy vs Hungarian)"
+    },
+    {
+      "metric": "Multi-Stop Routing (12 Hubs vs 2-Opt)",
+      "current_ops": "495.4 km",
+      "raftarexpress": "425.9 km",
+      "delta": "-14.01%",
+      "source": "Day 3 OR-Tools GLS across 12 Lahore Hubs"
+    },
+    {
+      "metric": "Monthly Fleet Fuel (Litres)",
+      "current_ops": 134217,
+      "raftarexpress": 94633,
+      "delta": "-39,583 L/mo",
+      "source": "25k ord/day @ 45.0 km/L, PKR 260/L"
+    },
+    {
+      "metric": "Simulated On-Time Delivery %",
+      "current_ops": "98.4%",
+      "raftarexpress": "99.37%",
+      "delta": "+0.97 pp",
+      "source": "Day 4 Digital Twin (60d Historical Late Rate: 9.81%)"
+    },
+    {
+      "metric": "ETA Accuracy (Within +-5 min)",
+      "current_ops": "65.93% (MAE 4.972m)",
+      "raftarexpress": "78.64% (MAE 3.428m)",
+      "delta": "+12.71 pp",
+      "source": "Day 2 LightGBM Quantile + Conformal Calibration"
+    },
+    {
+      "metric": "Failed COD Refusal Rate",
+      "current_ops": "4.48%",
+      "raftarexpress": "3.85%",
+      "delta": "-0.63 pp (2.8% gated)",
+      "source": "Day 2 COD Risk Confirmation Gate"
+    },
+    {
+      "metric": "Riders Needed (25k orders/day)",
+      "current_ops": "800 riders (63.31% util)",
+      "raftarexpress": "607 active + 193 peak buffer",
+      "delta": "-193 riders / +24.1% cap",
+      "source": "Day 4 Utilisation Reduction + JIT Prep Wait (-2.26m/ord)"
+    }
+  ],
+  "savings_pkr": {
+    "daily_km_saved": 59375.0,
+    "monthly_km_saved": 1781250.0,
+    "monthly_fuel_litres_saved": 39583.0,
+    "monthly_fuel_pkr": 10291667,
+    "monthly_cod_pkr": 578340,
+    "monthly_fleet_capacity_pkr": 8106000,
+    "total_monthly_full_pkr": 18976007,
+    "total_annual_full_pkr": 227712080,
+    "total_monthly_conservative_50pct_pkr": 9488003,
+    "total_annual_conservative_50pct_pkr": 113856040
+  },
+  "ab_test_design": {
+    "design_type": "Cluster-Randomized Temporal Switchback (12 Lahore Hubs x 2-Hour Windows)",
+    "washout_period_min": 20,
+    "primary_metrics": [
+      "km per completed order",
+      "late delivery rate (%)"
+    ],
+    "mde_late_rate_pp": 1.5,
+    "alpha": 0.05,
+    "power": 0.8,
+    "unadjusted_orders_per_arm": 5741,
+    "switchback_design_effect": 2.2,
+    "clustered_orders_per_arm": 12631,
+    "recommended_duration_days": 7,
+    "guardrails": [
+      "Express (<1 PM) On-Time % >= 95.0%",
+      "Conformal 80% ETA Interval Coverage >= 78.0%",
+      "Rider Workload Gini <= 0.15",
+      "Zero Unverified Agent ETAs (100% tool-grounded)"
+    ],
+    "rollback_trigger": "Auto-revert switchback block to greedy baseline if Late Rate spikes > +2.0 pp or p95 dispatch latency > 250 ms over 15 min."
+  }
+}

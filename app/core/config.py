@@ -80,6 +80,11 @@ class Settings(BaseSettings):
     ramadan_start_day: int = 45
     ramadan_end_day: int = 59
 
+    # Real-Time Streaming & State Store (Day 5)
+    redis_url: str = ""
+    kafka_bootstrap_servers: str = ""
+    geofence_radius_m: float = 150.0
+
     @property
     def effective_database_url(self) -> str:
         """Return explicit DATABASE_URL or construct one from Postgres components."""

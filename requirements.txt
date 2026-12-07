@@ -54,3 +54,6 @@ ortools>=9.11.0
 simpy>=4.1.0
 gymnasium>=1.0.0
 torch>=2.2.0
+
+# Real-Time State & Streaming (Day 5)
+redis>=5.0.0

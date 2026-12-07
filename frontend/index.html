@@ -30,6 +30,8 @@
         <button class="nav-item" data-view="vrp"><span class="kbd">6</span>VRP &amp; Dispatch OR</button>
         <button class="nav-item" data-view="simrl"><span class="kbd">7</span>Sim &amp; RL Dispatch</button>
         <button class="nav-item" data-view="agents"><span class="kbd">8</span>AI Agents &amp; Copilot</button>
+        <button class="nav-item" data-view="liveops"><span class="kbd">9</span>Live Ops &amp; Apps</button>
+        <button class="nav-item" data-view="impact"><span class="kbd">0</span>CEO Impact &amp; Demo</button>
       </nav>
 
       <div class="rail-footer">
@@ -610,12 +612,163 @@
             </div>
           </div>
         </section>
+
+        <!-- VIEW 9: LIVE OPS MAP, RIDER APP & CUSTOMER TRACKING (DAY 5) -->
+        <section class="view" id="view-liveops">
+          <div class="kpi-strip">
+            <div class="kpi kpi-lit">
+              <div class="kpi-label">Live Fleet Tracked</div>
+              <div class="kpi-val mono" id="rt-fleet-total">800</div>
+              <div class="kpi-note" id="rt-ws-status">WebSocket: Connecting...</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Active En-Route Riders</div>
+              <div class="kpi-val mono" id="rt-active-riders">—</div>
+              <div class="kpi-note" id="rt-store-backend">State store: Redis / Memory</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">GPS Pings Ingested</div>
+              <div class="kpi-val mono" id="rt-pings-total">—</div>
+              <div class="kpi-note">10s cadence · Kafka topics live</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">150m Geofence Triggers</div>
+              <div class="kpi-val mono" id="rt-geofences">—</div>
+              <div class="kpi-note">Auto-arrival &amp; ETA push</div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Operations Live Map (12 Hubs + Fleet + Geofences)</h2>
+                <span class="panel-hint">Real-time WebSocket stream</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <button class="btn-primary" id="rt-tick-btn" type="button">Simulate Fleet Tick (10s)</button>
+                <button class="btn-secondary" id="rt-dispatch-btn" type="button">Dispatch New Order</button>
+              </div>
+              <div id="liveops-map" style="height:310px; border-radius:6px; border:1px solid var(--line);"></div>
+              <pre class="code-box" id="rt-stream-log" style="max-height:115px; margin-top:10px;">Listening on /ws/tracking...</pre>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Rider Mobile App View</h2>
+                <span class="panel-hint">25 kg bike limit · 30m Zuhr break</span>
+              </div>
+              <div class="addr-form" style="margin-bottom:8px;">
+                <select id="rider-select">
+                  <option value="RDR-0142">RDR-0142 (Kamran · DHA Phase 6)</option>
+                  <option value="RDR-0088">RDR-0088 (Bilal · Johar Town)</option>
+                  <option value="RDR-0311">RDR-0311 (Usman · Gulberg III)</option>
+                  <option value="RDR-0001">RDR-0001 (Kamran · Model Town)</option>
+                </select>
+                <button class="btn-primary" id="rider-ping-btn" type="button">Ping Closer</button>
+                <button class="btn-secondary" id="rider-deliver-btn" type="button">Mark Delivered</button>
+              </div>
+              <pre class="code-box" id="rider-app-box" style="min-height:145px;">Loading rider state...</pre>
+
+              <div class="panel-head" style="margin-top:14px;">
+                <h2>Customer Tracking Page</h2>
+                <span class="panel-hint">Live ETA push · Never invented</span>
+              </div>
+              <div class="addr-form" style="margin-bottom:8px;">
+                <input id="track-ord-input" type="text" value="ORD-1001" />
+                <button class="btn-primary" id="track-ord-btn" type="button">Track Order</button>
+              </div>
+              <pre class="code-box" id="cust-track-box" style="min-height:115px;">Loading ORD-1001 tracking...</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 10: CEO IMPACT EVALUATION, A/B DESIGN & 10-MIN EXECUTIVE DEMO (DAY 5) -->
+        <section class="view" id="view-impact">
+          <div class="kpi-strip">
+            <div class="kpi kpi-lit">
+              <div class="kpi-label">Est. Monthly Savings (Full)</div>
+              <div class="kpi-val mono" id="d5-pkr-full">—</div>
+              <div class="kpi-note" id="d5-pkr-cons">Conservative 50% Pilot: —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Daily Distance Saved (25k Ord)</div>
+              <div class="kpi-val mono" id="d5-km-saved">—</div>
+              <div class="kpi-note" id="d5-fuel-saved">Monthly Fuel: —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Load Test: 800 Riders @ 10s</div>
+              <div class="kpi-val mono" id="d5-ping-tput">—</div>
+              <div class="kpi-note" id="d5-disp-lat">Dispatch p95: —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Switchback A/B Test Power</div>
+              <div class="kpi-val mono" id="d5-ab-days">—</div>
+              <div class="kpi-note" id="d5-ab-sample">12 Hubs x 2h windows</div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Monthly Financial Savings (PKR Millions)</h2>
+                <span class="panel-hint">Full Rollout vs 50% Conservative Pilot</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-d5-savings"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Real-Time Engine Headroom (Required vs Achieved)</h2>
+                <span class="panel-hint">25,000 orders/day &amp; 800 riders</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-d5-load"></canvas></div>
+            </div>
+          </div>
+
+          <div class="split-grid" style="margin-bottom: 16px;">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Current Operations vs RaftarExpress Impact</h2>
+                <span class="panel-hint">Grounded in measured Day 1-4 benchmarks</span>
+              </div>
+              <table class="data-table" id="d5-cmp-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th class="num">Current Ops</th>
+                    <th class="num">RaftarExpress</th>
+                    <th class="num">Impact Delta</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>10-Minute Executive Demo Walkthrough</h2>
+                <span class="panel-hint">All 8 capstone scenarios live via API</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <button class="btn-primary" id="run-full-demo-btn" type="button">Run Full 8-Step Live Demo</button>
+                <button class="chip demo-step-btn" data-step="1">1. Address</button>
+                <button class="chip demo-step-btn" data-step="2">2. ETA Range</button>
+                <button class="chip demo-step-btn" data-step="3">3. Demand Heat</button>
+                <button class="chip demo-step-btn" data-step="4">4. COD Risk</button>
+                <button class="chip demo-step-btn" data-step="5">5. VRP Route</button>
+                <button class="chip demo-step-btn" data-step="6">6. Dispatch+RL</button>
+                <button class="chip demo-step-btn" data-step="7">7. UrduLish</button>
+                <button class="chip demo-step-btn" data-step="8">8. PKR Savings</button>
+              </div>
+              <pre class="code-box" id="demo-output-box" style="min-height:220px;">Click "Run Full 8-Step Live Demo" or any single step above for the CEO presentation.</pre>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="/static/app.js?v=20261204b"></script>
+  <script src="/static/app.js?v=20261207"></script>
 </body>
 </html>
